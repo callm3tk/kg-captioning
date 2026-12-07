@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Visual Genome Dataset
+/data/raw/
+/data/images/
+/data/processed/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
