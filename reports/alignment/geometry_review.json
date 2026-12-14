@@ -1,0 +1,848 @@
+[
+  {
+    "vg_image_id": 285814,
+    "coco_id": 374325,
+    "vg_size": [
+      1024,
+      768
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      334,
+      500
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 10,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2407358,
+    "coco_id": 19501,
+    "vg_size": [
+      500,
+      334
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 19,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2406924,
+    "coco_id": 331289,
+    "vg_size": [
+      500,
+      281
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      425
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 28,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2406035,
+    "coco_id": 534593,
+    "vg_size": [
+      500,
+      315
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      381
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 14,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2405856,
+    "coco_id": 410573,
+    "vg_size": [
+      500,
+      375
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      375,
+      500
+    ],
+    "geometry": "possible_rotation",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 34,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2404911,
+    "coco_id": 105784,
+    "vg_size": [
+      281,
+      500
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      480,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 29,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2393845,
+    "coco_id": 576111,
+    "vg_size": [
+      500,
+      331
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      461,
+      459
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 24,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2392326,
+    "coco_id": 162104,
+    "vg_size": [
+      500,
+      357
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      399
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 21,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2387845,
+    "coco_id": 580334,
+    "vg_size": [
+      500,
+      333
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      573,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 17,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2385437,
+    "coco_id": 210346,
+    "vg_size": [
+      393,
+      500
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      515,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 44,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2382758,
+    "coco_id": 386426,
+    "vg_size": [
+      500,
+      385
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      501
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 9,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2380583,
+    "coco_id": 33695,
+    "vg_size": [
+      500,
+      396
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      481
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 30,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2380556,
+    "coco_id": 271452,
+    "vg_size": [
+      500,
+      282
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 17,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2380454,
+    "coco_id": 128667,
+    "vg_size": [
+      500,
+      334
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      423
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 54,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2376370,
+    "coco_id": 81102,
+    "vg_size": [
+      500,
+      286
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      427
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 85,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2376083,
+    "coco_id": 524723,
+    "vg_size": [
+      500,
+      281
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 52,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2374141,
+    "coco_id": 183407,
+    "vg_size": [
+      500,
+      298
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 67,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2370578,
+    "coco_id": 529433,
+    "vg_size": [
+      500,
+      300
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      603,
+      452
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 49,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2367835,
+    "coco_id": 79710,
+    "vg_size": [
+      392,
+      361
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      492
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 38,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2367712,
+    "coco_id": 470097,
+    "vg_size": [
+      500,
+      419
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      512
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 56,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2363932,
+    "coco_id": 289621,
+    "vg_size": [
+      500,
+      331
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 18,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2361150,
+    "coco_id": 271814,
+    "vg_size": [
+      500,
+      333
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      420
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 52,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2361115,
+    "coco_id": 444199,
+    "vg_size": [
+      336,
+      500
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 36,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2360598,
+    "coco_id": 51783,
+    "vg_size": [
+      500,
+      353
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      427
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 17,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2359014,
+    "coco_id": 542818,
+    "vg_size": [
+      500,
+      281
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 59,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2354559,
+    "coco_id": 339031,
+    "vg_size": [
+      500,
+      316
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      499
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 48,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2353515,
+    "coco_id": 370466,
+    "vg_size": [
+      500,
+      192
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      253
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 73,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2350972,
+    "coco_id": 215709,
+    "vg_size": [
+      500,
+      281
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      425
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 26,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2349010,
+    "coco_id": 103341,
+    "vg_size": [
+      500,
+      375
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      497,
+      500
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 53,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2348507,
+    "coco_id": 255149,
+    "vg_size": [
+      333,
+      500
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      480,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 38,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2345225,
+    "coco_id": 28156,
+    "vg_size": [
+      327,
+      500
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      427,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 6,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2344531,
+    "coco_id": 522996,
+    "vg_size": [
+      298,
+      500
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      450,
+      338
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 32,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2343894,
+    "coco_id": 316016,
+    "vg_size": [
+      500,
+      329
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      371
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 81,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2342245,
+    "coco_id": 256481,
+    "vg_size": [
+      500,
+      333
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      640,
+      480
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 31,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2339427,
+    "coco_id": 231668,
+    "vg_size": [
+      500,
+      333
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      500,
+      375
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 92,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2336785,
+    "coco_id": 532471,
+    "vg_size": [
+      500,
+      277
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      478
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 32,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2330726,
+    "coco_id": 387597,
+    "vg_size": [
+      500,
+      321
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      326
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 28,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2327582,
+    "coco_id": 288659,
+    "vg_size": [
+      500,
+      331
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      451
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 9,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2326312,
+    "coco_id": 279804,
+    "vg_size": [
+      500,
+      383
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      478
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 15,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2326067,
+    "coco_id": 331998,
+    "vg_size": [
+      331,
+      500
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      454,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 50,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2323682,
+    "coco_id": 185432,
+    "vg_size": [
+      500,
+      333
+    ],
+    "coco_split": "val2014",
+    "coco_size": [
+      401,
+      500
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 45,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2320919,
+    "coco_id": 232292,
+    "vg_size": [
+      500,
+      289
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      361
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 41,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2319951,
+    "coco_id": 504169,
+    "vg_size": [
+      500,
+      375
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      379
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 19,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2317213,
+    "coco_id": 556695,
+    "vg_size": [
+      500,
+      380
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      375,
+      500
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 56,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2317211,
+    "coco_id": 451515,
+    "vg_size": [
+      331,
+      500
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      500,
+      357
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 49,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2414439,
+    "coco_id": 503606,
+    "vg_size": [
+      500,
+      281
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      640,
+      424
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 59,
+    "spatial_status": "unknown"
+  },
+  {
+    "vg_image_id": 2411666,
+    "coco_id": 310300,
+    "vg_size": [
+      500,
+      334
+    ],
+    "coco_split": "train2014",
+    "coco_size": [
+      346,
+      640
+    ],
+    "geometry": "aspect_mismatch",
+    "flickr": "same",
+    "caption_count": 5,
+    "object_count": 21,
+    "spatial_status": "unknown"
+  }
+]
