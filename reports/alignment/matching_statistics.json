@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "no_coco_id": 56579,
+    "flickr_same": 50918,
+    "spatial_candidate": 50871,
+    "duplicate_group": 580,
+    "spatial_unknown": 47
+  },
+  "geometry": {
+    "same_size": 5860,
+    "resize_candidate": 45011,
+    "aspect_mismatch": 46,
+    "possible_rotation": 1
+  },
+  "vg_boxes": {
+    "valid": 1792342,
+    "outside": 3
+  },
+  "unique_vg_ids_in_coco": 51208,
+  "singleton_matches": 50918,
+  "coco_without_vg": 72079,
+  "reference_captions": 254733
+}

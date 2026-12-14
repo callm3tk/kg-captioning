@@ -1,0 +1,50 @@
+{
+  "files": {
+    "data/raw/image_data.json": {
+      "bytes": 17612822,
+      "sha256": "93d0053d7e8f451497646fa513e8fb9b1a889df6e757010b88e51e2e21803487",
+      "source": "https://visualgenome.org/api/v0/api_readme",
+      "version": "local VG; original release unverified"
+    },
+    "data/raw/scene_graphs.json": {
+      "bytes": 739377199,
+      "sha256": "f643b279b68b6bb2ba7476343d81d2055474bb1cb67ecaf71c166256810a5190",
+      "source": "https://visualgenome.org/api/v0/api_readme",
+      "version": "local VG; original release unverified"
+    },
+    "data/processed/normalized/full/graphs.jsonl": {
+      "bytes": 1041167325,
+      "sha256": "dfbd6a4e2f99e14e9afd902f13dce305ec8555c325a571ea5e79ce0a4a4f51eb",
+      "source": "scripts/normalize_graph.py",
+      "version": "local VG normalized full"
+    },
+    "data/raw/coco/annotations_trainval2014.zip": {
+      "bytes": 252872794,
+      "sha256": "031296bbc80c45a1d1f76bf9a90ead27e94e99ec629208449507a4917a3bf009",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip",
+      "version": "COCO 2014 trainval"
+    },
+    "data/raw/coco/captions_train2014.json": {
+      "bytes": 66782097,
+      "sha256": "dd8c9636dc11740f956e36728866ea0c4ebe4988dcbdc5e712b7c2267f152d12",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip#annotations/captions_train2014.json",
+      "version": "COCO 2014 trainval"
+    },
+    "data/raw/coco/captions_val2014.json": {
+      "bytes": 32421077,
+      "sha256": "7da4cc45cb76ee1642d163e846e1e0a33feffac2e841c9c426d585ea499165a4",
+      "source": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip#annotations/captions_val2014.json",
+      "version": "COCO 2014 trainval"
+    },
+    "data/raw/coco_entities/coco_entities_release.json": {
+      "bytes": 423402848,
+      "sha256": "d2ca9d08290a1e0d50574aee4d30f61ae3be8840ebb8840dcfb85d23ded9ab88",
+      "source": "https://ailb-web.ing.unimore.it/publicfiles/drive/show-control-and-tell/coco_entities_release.json",
+      "version": "COCO Entities release 2019-05-20"
+    }
+  },
+  "coco_s3_etag": "0a379cfc70b0e71301e0f377548639bd",
+  "entities_release_page": "https://github.com/aimagelab/show-control-and-tell#coco-entities-1",
+  "canonical_coco_url": "https://images.cocodataset.org/annotations/annotations_trainval2014.zip",
+  "note": "Local SHA256 fingerprints. VG URL is documentation only. No original VG download log."
+}

@@ -1,0 +1,23 @@
+{
+  "singleton_images": 50918,
+  "reference_captions": 254733,
+  "methods": {
+    "exact": 25939,
+    "normalized": 214934,
+    "unmatched": 13658,
+    "collision": 202
+  },
+  "coverage": {
+    "grounded": 240869,
+    "multiple_boxes": 206564,
+    "partly_unlinked": 157297,
+    "no_entity_image": 80,
+    "nonunique_normalized_key": 222
+  },
+  "intersection": {
+    "entities_images": 123169,
+    "entities_in_coco": 123169,
+    "entities_in_singleton_vg_coco": 50902,
+    "singleton_images_with_matched_caption": 50898
+  }
+}

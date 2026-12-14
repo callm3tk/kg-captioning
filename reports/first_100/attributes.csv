@@ -1,0 +1,588 @@
+﻿label,count
+white,361
+black,225
+red,103
+blue,94
+brown,85
+green,83
+yellow,69
+wooden,69
+grey,68
+silver,58
+wood,44
+tall,41
+empty,38
+small,38
+gray,37
+on,36
+parked,34
+metal,33
+indoors,33
+here,28
+large,27
+off,25
+hanging,25
+walking,20
+glass,20
+sitting,19
+dark,19
+clean,18
+long,18
+plastic,17
+brick,15
+clear,15
+open,15
+square,14
+shiny,13
+tan,13
+closed,13
+daytime,13
+orange,12
+framed,12
+round,12
+outdoors,11
+beige,10
+pink,10
+old,10
+tiled,10
+colorful,10
+purple,9
+cream,9
+big,9
+lit,9
+present,9
+metallic,9
+sunny,9
+outdoor,8
+stone,8
+gold,8
+standing,7
+steel,7
+computer,7
+short,7
+working,7
+wet,7
+desk,7
+circular,6
+stacked,6
+decorative,6
+bright,6
+rectangular,6
+new,6
+student,6
+cluttered,5
+full,5
+busy,5
+cast,5
+four,5
+striped,5
+colored,5
+light,5
+leg,5
+pointed,5
+curved,4
+leather,4
+chrome,4
+arranged,4
+locked,4
+leaning,4
+dirty,4
+folded,4
+flat,4
+wide,4
+plaid,4
+blonde,4
+in photo,4
+huge,4
+driving,4
+potted,4
+license,4
+sliced,4
+electrical,3
+drawn,3
+stuffed,3
+granite,3
+used,3
+young,3
+smiling,3
+ceramic,3
+blank,3
+printed,3
+golden,3
+light brown,3
+shut,3
+indoor,3
+looking,3
+woman's,3
+maroon,3
+growing,3
+faded,3
+high,3
+light colored,3
+upholstered,3
+tiles,3
+decorated,3
+thin,3
+plugged in,3
+staples,3
+on the side,3
+filled,3
+balding,3
+asian,3
+stainless steel,3
+paper,3
+far away,2
+raised,2
+switched off,2
+turned off,2
+hanged,2
+plush,2
+tied,2
+water,2
+fresh,2
+fruit,2
+unused,2
+for listening,2
+cream colored,2
+office,2
+laying,2
+pair,2
+shining,2
+table,2
+ream,2
+brass,2
+beautiful,2
+bald,2
+concrete,2
+one,2
+hung,2
+modernistic,2
+coke,2
+cable,2
+pointing,2
+hardwood,2
+tufted,2
+paved,2
+tree shadow,2
+several,2
+drinking,2
+painted,2
+in room,2
+tile,2
+woven,2
+neat,2
+weathered,2
+low,2
+calm,2
+carpeted,2
+inside,2
+cushioned,2
+set,2
+automatic,2
+crt,2
+angled,2
+picture,2
+kitchen,2
+iron,2
+wicker,2
+creme,2
+floral,2
+side by side,2
+rectangle,2
+moving,2
+numerous,2
+multistory,2
+crossing,2
+street,2
+rolled,2
+loose,2
+piled,2
+row,2
+oval,2
+illuminated,2
+cement,2
+counter,2
+skinny,2
+roasted,2
+dark brown,2
+brown.,2
+white.,2
+lacy,2
+gauze,2
+window,2
+velvet,2
+oval shaped,2
+floor,2
+flat screen,2
+floor lamp,2
+sidewalk,1
+chained,1
+made of bricks,1
+sparse,1
+"lit ""walk""",1
+multi-line phone,1
+data line,1
+computer tower,1
+slender,1
+cloth,1
+forward,1
+sliding,1
+designed,1
+poster,1
+art,1
+woods,1
+cream colour,1
+mini-split,1
+liquid,1
+utensil,1
+salad,1
+potholder,1
+pot holder,1
+carrots,1
+raw,1
+whole,1
+uneaten,1
+unpeeled,1
+sauce,1
+push button,1
+turned on,1
+for computer,1
+seated,1
+on top,1
+youn,1
+using,1
+man's,1
+tupperware,1
+taped,1
+stack,1
+smaller,1
+rolling,1
+laptop,1
+recycling,1
+on desk,1
+beanie,1
+greenish,1
+cork,1
+scattered,1
+cardboard,1
+extension cord,1
+a screen,1
+push buttoned,1
+corded,1
+unframed,1
+flat screened,1
+central processing unit,1
+file,1
+spiral,1
+ballpoint,1
+not on,1
+shaded,1
+completed,1
+glued,1
+assembled,1
+pad,1
+opened,1
+torn open,1
+cd disk,1
+reusable,1
+mouse,1
+turned,1
+dell,1
+no parking,1
+parking,1
+directional arrow,1
+distance,1
+construction,1
+held,1
+gree,1
+alphabet,1
+white computer,1
+on edge,1
+soda,1
+book,1
+monitor,1
+lunch,1
+screen,1
+cables,1
+wire,1
+well lit,1
+pale white,1
+keyboard,1
+socket,1
+landline,1
+typing,1
+photo,1
+adult,1
+bare foot,1
+little,1
+sleeveless,1
+green plaid,1
+hers,1
+light blonde,1
+wood grained,1
+elderly,1
+ivory,1
+female,1
+waiting,1
+four-car,1
+manicured,1
+to the right,1
+carless,1
+tarmaced,1
+in the corner,1
+cloudy,1
+for utilities,1
+grouped,1
+exiting,1
+brunette,1
+talking,1
+close,1
+on the ground,1
+being cast,1
+parking sign,1
+all over,1
+business sign,1
+taken outdoors,1
+pharmacy sign,1
+near street,1
+front right wheel,1
+narrow,1
+nearby,1
+still,1
+reading,1
+outdoor eating,1
+cobblestone,1
+in background,1
+horse,1
+statue,1
+sculpture,1
+in image,1
+in picture,1
+for newspapers,1
+domed,1
+turned away,1
+ladder backed,1
+dining table,1
+smooth,1
+with edge,1
+slightly lowered,1
+three,1
+air,1
+heat register,1
+dining room,1
+taupe,1
+timeless,1
+scary,1
+drooping,1
+ivory colored,1
+checked,1
+multi-colored,1
+full length,1
+hazy,1
+few,1
+beached,1
+blue art,1
+background,1
+tube style,1
+nighttime,1
+night,1
+white yellow,1
+television,1
+literature,1
+toaster,1
+stainless,1
+single handled,1
+marbled,1
+refrigerator,1
+wall,1
+potato masher,1
+a group,1
+together,1
+collection,1
+whisky,1
+navy blue,1
+desktop computer,1
+telephone,1
+compact,1
+well-lit,1
+lying,1
+antique,1
+laidout,1
+time,1
+metalic,1
+enamel,1
+mounted,1
+electric,1
+sun,1
+source,1
+side-by-side,1
+freezer,1
+china,1
+serving pieces,1
+artificial,1
+five,1
+clay,1
+flowered,1
+stucco,1
+scene,1
+dominant,1
+brick\,1
+flowering,1
+mustard yellow,1
+microwave oven,1
+power outlet,1
+almost empty,1
+unplugged,1
+match box,1
+cabinet,1
+interior,1
+ready,1
+industrial,1
+older type,1
+plugged,1
+dry erase board,1
+down,1
+movie screen,1
+whiteboard,1
+dark grey,1
+dark green,1
+pedestrian line,1
+dark yellow,1
+many,1
+cursive,1
+dressed,1
+tinted,1
+left turn,1
+far,1
+american,1
+flying,1
+manhole,1
+crosswalk,1
+raining,1
+on street,1
+business,1
+elevated,1
+carrying,1
+saying,1
+directional,1
+four door,1
+dry,1
+stepping,1
+espn,1
+crowded,1
+taken,1
+along,1
+waving,1
+porcelain,1
+remote control,1
+corner,1
+highlighter,1
+unarranged,1
+untidy,1
+blakc,1
+masking,1
+out,1
+six,1
+a long street pavement,1
+man,1
+woman,1
+khaki,1
+being carried,1
+colorful public bus,1
+white and red,1
+public,1
+large amount,1
+in middle,1
+boxed in,1
+to bridge,1
+red white and green,1
+red and blue,1
+red and white,1
+8477 cjv,1
+elite,1
+victorian,1
+rear view,1
+globe,1
+cracked,1
+multi colored,1
+arched,1
+2 door,1
+pickup,1
+side,1
+off-white,1
+paneled,1
+back,1
+print,1
+stove,1
+vent,1
+flowers,1
+island,1
+l-shaped,1
+grilled,1
+cooked,1
+reaching,1
+parted,1
+wavy,1
+white haired,1
+gray haired,1
+long stemmed,1
+lavender,1
+steel gray,1
+covered,1
+pearl,1
+bar,1
+four legged,1
+flat.,1
+on.,1
+projected.,1
+large.,1
+handing,1
+native american,1
+patterned,1
+maple,1
+indexed,1
+turquoise,1
+cards,1
+staked,1
+gold framed,1
+wrought iron,1
+burgundy,1
+off white,1
+built in,1
+subway,1
+flourescent,1
+rippled,1
+splashing,1
+swimming,1
+formation,1
+peeking,1
+hunched,1
+glowing,1
+lace,1
+pale,1
+botanical,1
+pale blue,1
+dark blue,1
+puffy,1
+for flower,1
+zebra skin,1
+zebra hide,1
+widescreen,1
+circuluar,1
+zebra print,1
+locker style,1
+shelving,1
+standard,1
+furry,1
+spidery,1
+unevenly shaped,1
+suede,1
+older,1
+light fixture,1
+television set,1
+fancy,1
+contained,1
+food,1
+multicolored,1
+xbox,1
+gaming,1

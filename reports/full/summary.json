@@ -1,0 +1,143 @@
+{
+  "records": 108077,
+  "missing_image_id": 0,
+  "duplicate_image_records": 0,
+  "objects": 3802374,
+  "missing_object_id": 0,
+  "duplicate_object_ids": 0,
+  "unlabeled_objects": 0,
+  "objects_with_attributes": 1674166,
+  "raw_relationships": 2316104,
+  "invalid_relationships": 198,
+  "duplicate_triples": 290960,
+  "unique_valid_triples": 2024946,
+  "images_with_repeated_labels": 94067,
+  "images_with_multiple_person_candidates": 37389,
+  "images_with_different_degrees": 103994,
+  "images_without_valid_triples": 3225,
+  "images": 108077,
+  "duplicate_examples": [
+    {
+      "image_id": 1,
+      "triple": [
+        1058529,
+        "wears",
+        5048
+      ],
+      "ids": [
+        15928,
+        15937
+      ]
+    },
+    {
+      "image_id": 1,
+      "triple": [
+        1058529,
+        "has",
+        1058511
+      ],
+      "ids": [
+        15932,
+        15939
+      ]
+    },
+    {
+      "image_id": 1,
+      "triple": [
+        1058544,
+        "near",
+        1058545
+      ],
+      "ids": [
+        3186260,
+        3186262
+      ]
+    },
+    {
+      "image_id": 2,
+      "triple": [
+        1023836,
+        "parked on",
+        1023841
+      ],
+      "ids": [
+        15948,
+        15969
+      ]
+    },
+    {
+      "image_id": 3,
+      "triple": [
+        1060253,
+        "next to",
+        1060286
+      ],
+      "ids": [
+        15977,
+        15988
+      ]
+    },
+    {
+      "image_id": 3,
+      "triple": [
+        1060269,
+        "with",
+        1060277
+      ],
+      "ids": [
+        3187827,
+        3187832
+      ]
+    },
+    {
+      "image_id": 3,
+      "triple": [
+        1060281,
+        "next to",
+        1060242
+      ],
+      "ids": [
+        3187834,
+        3187842
+      ]
+    },
+    {
+      "image_id": 4,
+      "triple": [
+        1060311,
+        "against",
+        1060318
+      ],
+      "ids": [
+        16000,
+        16001
+      ]
+    },
+    {
+      "image_id": 4,
+      "triple": [
+        1060318,
+        "on",
+        1060310
+      ],
+      "ids": [
+        15999,
+        3187852
+      ]
+    },
+    {
+      "image_id": 5,
+      "triple": [
+        5142,
+        "on",
+        1060359
+      ],
+      "ids": [
+        16007,
+        16011
+      ]
+    }
+  ],
+  "objects_per_image": 35.182,
+  "unique_triples_per_image": 18.736
+}

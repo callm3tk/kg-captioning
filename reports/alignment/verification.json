@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "Nguồn và checksum": "PASS",
+    "Schema ba nguồn": "PASS",
+    "Giao ID và phân hoạch VG": "PASS",
+    "ID và caption trùng": "PASS",
+    "Phân bố số caption": "PASS",
+    "Coverage và caption chưa ghép": "PASS",
+    "Kiểm kê box và ngoại lệ": "PASS",
+    "Kích thước và tỷ lệ": "PASS",
+    "Cách ly nhóm trùng": "PASS",
+    "Truy vết caption và nguồn": "PASS",
+    "Báo cáo và test biên": "PASS",
+    "Đầu vào khớp manifest sau xử lý": "PASS"
+  },
+  "tests": 9,
+  "unique_ids_all_three_before_quarantine": 51192,
+  "singleton_caption_histogram": {
+    "5": 50778,
+    "6": 137,
+    "7": 3
+  },
+  "grounded": 240869,
+  "multi": 206564,
+  "matched_without_grounding": 4
+}
