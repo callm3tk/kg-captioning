@@ -221,11 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Visual Genome Dataset
+# Visual Genome & Generated Artifacts (large local files)
 /data/raw/
 /data/images/
 /data/processed/
+*.sqlite
+*.sqlite3
+*.db
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Local tool caches, IDE, and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
 
 # Python
 .venv/
