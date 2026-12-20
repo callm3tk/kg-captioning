@@ -62,6 +62,66 @@ ATTR_CANON = {
     'coloured': 'colored',
 }
 
+APPAREL_ITEM_NOUNS = {
+    'shirt', 't-shirt', 'tshirt', 'tee', 'jacket', 'coat', 'sweater',
+    'hoodie', 'vest', 'suit', 'dress', 'skirt', 'pants', 'pant', 'jeans',
+    'jean', 'shorts', 'short', 'trousers', 'trouser', 'shoes', 'shoe',
+    'sneakers', 'sneaker', 'boots', 'boot', 'sandals', 'sandal', 'socks',
+    'sock', 'hat', 'cap', 'baseball cap', 'baseball hat', 'helmet', 'glasses',
+    'sunglasses', 'eyeglasses', 'goggles', 'tie', 'scarf', 'gloves', 'glove',
+    'belt', 'watch', 'backpack', 'bag', 'purse', 'clothing', 'clothes',
+    'outfit', 'uniform', 'wetsuit', 'swimsuit', 'apron',
+}
+ANIMAL_NOUNS = {
+    'dog', 'cat', 'horse', 'cow', 'sheep', 'bird', 'bird of prey', 'duck',
+    'elephant', 'giraffe', 'zebra', 'bear', 'lion', 'tiger', 'monkey',
+    'deer', 'goat', 'pig', 'chicken', 'swan', 'eagle', 'hawk', 'owl', 'calf',
+}
+PART_COMPONENT_NOUNS = {
+    'burner', 'knob', 'knobs', 'handle', 'handles', 'wheel', 'wheels', 'tire',
+    'tires', 'window', 'windows', 'windshield', 'mirror', 'headlight',
+    'headlights', 'taillight', 'bumper', 'door', 'seat', 'seats', 'wing',
+    'wings', 'tail', 'beak', 'ear', 'ears', 'eye', 'eyes', 'leg', 'legs',
+    'arm', 'arms', 'hand', 'hands', 'foot', 'feet', 'head', 'neck', 'mane',
+    'belly', 'chest', 'whiskers', 'horn', 'horns', 'fin', 'branch', 'branches',
+    'leaf', 'leaves', 'trunk', 'stem', 'petal', 'petals', 'roof', 'chimney',
+    'frame', 'strap', 'straps', 'button', 'buttons', 'pocket', 'pockets',
+    'sleeve', 'sleeves', 'collar', 'zipper', 'buckle', 'lace', 'laces',
+    'keyboard', 'screen', 'keys', 'key', 'cord', 'lid', 'spout', 'rim',
+    'blade', 'spoke', 'spokes', 'pedal', 'pedals', 'chain', 'handlebar',
+    'exhaust', 'water line', 'faucet', 'cushion', 'cushions', 'pillow',
+    'pillows', 'shelf', 'drawer', 'pedestal', 'letter', 'letters', 'number',
+    'numbers', 'signage', 'stripe', 'stripes', 'logo', 'design', 'shadow',
+    'reflection', 'part', 'front', 'back', 'side', 'top',
+}
+PLURAL_TO_SINGULAR_CANON = {
+    'shorts': 'shorts', 'pants': 'pants', 'jeans': 'jeans', 'trousers': 'trousers',
+    'sunglasses': 'sunglasses', 'eyeglasses': 'eyeglasses', 'goggles': 'goggles',
+    'scissors': 'scissors', 'men': 'man', 'women': 'woman', 'children': 'child',
+    'people': 'person', 'boys': 'boy', 'girls': 'girl', 'birds': 'bird',
+    'horses': 'horse', 'sheep': 'sheep', 'burners': 'burner', 'knobs': 'knob',
+    'dishes': 'dish', 'trees': 'tree', 'clouds': 'cloud', 'windows': 'window',
+    'shoes': 'shoe', 'glasses': 'glass', 'wheels': 'wheel', 'tires': 'tire',
+    'leaves': 'leaf', 'rocks': 'rock', 'stones': 'stone', 'mountains': 'mountain',
+    'hills': 'hill', 'buildings': 'building', 'flowers': 'flower', 'skis': 'ski',
+    'socks': 'sock', 'magnets': 'magnet', 'handles': 'handle', 'wings': 'wing',
+    'keys': 'key', 'giraffes': 'giraffe', 'bears': 'bear', 'plates': 'plate',
+    'boxes': 'box', 'spectators': 'person',
+}
+ADAPTIVE_BONUS_SCALE = {
+    'dynamic_action': 1.0,
+    'posture_action': 0.75,
+    'verbal_says': 0.75,
+    'passive_participle': 0.75,
+    'action_finite': 0.75,
+    'specific_spatial': 0.60,
+    'apparel_state': 0.55,
+    'general_spatial': 0.45,
+    'possessive': 0.25,
+    'low_priority': 0.15,
+    'other_relation': 0.30,
+}
+
 # Baseline predicate sets (preserved for E0/E1/E3 reproducibility).
 ACTION_VERBS = {
     'wear', 'hold', 'ride', 'carrying', 'eating', 'watching', 'playing', 'crossing',
@@ -191,7 +251,7 @@ def _attr_group(attr):
     return 'other'
 
 
-def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_diminutive_filter=False):
+def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_diminutive_filter=False, lexical_fix=False):
     """Select up to max_attrs clean, non-redundant, non-contradictory modifiers."""
     lbl_lower = label.lower().strip()
     lbl_tokens = set(re.findall(r'[a-z]+', lbl_lower))
@@ -214,8 +274,9 @@ def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_
         attr = ' '.join(str(raw).lower().split())
         if not attr:
             continue
-        canon = ATTR_CANON.get(attr, attr)
-        if attr in NOISE_ATTRIBUTES or canon in NOISE_ATTRIBUTES:
+        clean_check = re.sub(r'[.,;:!?]+$', '', attr).strip() if lexical_fix else attr
+        canon = ATTR_CANON.get(clean_check, clean_check)
+        if not clean_check or attr in NOISE_ATTRIBUTES or canon in NOISE_ATTRIBUTES:
             dropped.append({'attr': raw, 'reason': 'noise_attribute'})
             continue
         if any(ch in attr for ch in ('"', "'", ':', '/', '\\', ';')):
@@ -270,7 +331,79 @@ def _is_background_label(lbl):
     return lbl in META_SCENE_LABELS or lbl in SCENE_STUFF_LABELS
 
 
-def _edge_score(edge, rank_pos, obj_map, primary_id, selection_mode='baseline'):
+def _canon_pred_core(predicate):
+    p = re.sub(r'^(?:is|are)\s+', '', predicate.strip().lower())
+    p = re.sub(r'\s+(?:a|an|the)$', '', p)
+    return {'wearing': 'wear', 'holding': 'hold', 'riding': 'ride'}.get(p, p)
+
+
+def _spatial_family_pred(predicate):
+    """Collapse posture+spatial variants like 'sitting on top of' -> 'on top of' when comparing target-locked pairs."""
+    p = _canon_pred_core(predicate)
+    for base in ('on top of', 'in front of', 'next to', 'sitting on', 'standing on', 'lying on', 'laying on'):
+        if p == base:
+            return 'on top of' if base == 'sitting on top of' else p
+    m = re.match(r'^(?:sitting|standing|lying|laying|parked|resting|hanging)\s+(on top of|in front of|on|in|at|by|near|beside|under|over|next to)$', p)
+    if m:
+        return m.group(1)
+    return p
+
+
+def _canon_label_core(label):
+    l = ' '.join(str(label).lower().split()).rstrip('.,;:')
+    if l in PLURAL_TO_SINGULAR_CANON:
+        return PLURAL_TO_SINGULAR_CANON[l]
+    if len(l) > 4 and l.endswith('s') and not l.endswith(('ss', 'us', 'is', 'bus', 'gas', 'glass', 'grass', 'dress')):
+        return l[:-1]
+    return l
+
+
+def _relation_semantic_kind(pred, s_lbl, o_lbl, cat):
+    """Distinguish part-whole, clothing, social association, interaction, spatial, and generic possession."""
+    p = _canon_pred_core(pred)
+    cs = _canon_label_core(s_lbl)
+    co = _canon_label_core(o_lbl)
+    if cat in ('dynamic_action', 'posture_action', 'verbal_says', 'passive_participle', 'action_finite'):
+        return 'interaction'
+    if cat == 'apparel_state' or (p in ('has', 'with') and co in APPAREL_ITEM_NOUNS):
+        return 'clothing'
+    if p == 'with' and (cs == co or (cs in HUMAN_NOUNS and co in HUMAN_NOUNS) or (cs in ANIMAL_NOUNS and co in ANIMAL_NOUNS)):
+        return 'social_association'
+    if p in ('has', 'with', 'of', 'part of') and (co in PART_COMPONENT_NOUNS or p == 'part of'):
+        return 'part_whole'
+    if cat in ('specific_spatial', 'general_spatial'):
+        return 'spatial'
+    return 'possessive_assoc'
+
+
+def _box_iou_simple(b1, b2):
+    if not isinstance(b1, dict) or not isinstance(b2, dict):
+        return 0.0
+    w1, h1 = b1.get('w', 0), b1.get('h', 0)
+    w2, h2 = b2.get('w', 0), b2.get('h', 0)
+    if min(w1, h1, w2, h2) <= 0:
+        return 0.0
+    x1 = max(b1['x'], b2['x'])
+    y1 = max(b1['y'], b2['y'])
+    x2 = min(b1['x'] + w1, b2['x'] + w2)
+    y2 = min(b1['y'] + h1, b2['y'] + h2)
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    union = w1 * h1 + w2 * h2 - inter
+    return inter / union if union > 0 else 0.0
+
+
+def _adaptive_prim_bonus(cat, sem_kind, is_subj, is_obj, o_is_bg, *, adaptive=False):
+    raw_bon = 1.5 if is_subj else ((0.0 if o_is_bg else 0.7) if is_obj else 0.0)
+    if not adaptive or raw_bon == 0.0:
+        return raw_bon
+    if sem_kind == 'part_whole':
+        scale = 0.10
+    else:
+        scale = ADAPTIVE_BONUS_SCALE.get(cat, 0.30)
+    return raw_bon * scale
+
+
+def _edge_score(edge, rank_pos, obj_map, primary_id, selection_mode='baseline', adaptive_primary_bonus=False):
     s_id, p, o_id = edge['subject_id'], edge['predicate'], edge['object_id']
     if s_id == o_id:
         return -1e9, 'self_loop', 0.0
@@ -281,11 +414,16 @@ def _edge_score(edge, rank_pos, obj_map, primary_id, selection_mode='baseline'):
 
     if selection_mode == 'salience':
         cat, base_score = classify_predicate_salience(p)
+        sem_kind = _relation_semantic_kind(p, s_lbl, o_lbl, cat)
         score = base_score
-        if s_id == primary_id:
-            score += 1.5
-        elif o_id == primary_id:
-            score += 0.0 if _is_background_label(o_lbl) else 0.7
+        bon = _adaptive_prim_bonus(
+            cat, sem_kind,
+            s_id == primary_id,
+            o_id == primary_id,
+            _is_background_label(o_lbl),
+            adaptive=adaptive_primary_bonus,
+        )
+        score += bon
 
         n_objs = max(1, len(rank_pos))
         s_norm = 1.0 - (rank_pos[s_id] / n_objs)
@@ -361,6 +499,11 @@ def select_content(
     *,
     selection_mode='salience',
     age_diminutive_filter=False,
+    semantic_redundancy_penalty=False,
+    part_whole_penalty=False,
+    adaptive_primary_bonus=False,
+    diversity_gain=False,
+    lexical_fix=False,
 ):
     """Select ranked objects, multiple non-duplicate relations, and clean attributes with fact IDs."""
     image_id = ranked_graph['image_id']
@@ -373,6 +516,13 @@ def select_content(
         ranking_method=ranked_graph.get('method'),
         ranking_config_hash=ranked_graph.get('config_hash'),
         selection_mode=selection_mode,
+        refinement_flags=dict(
+            semantic_redundancy_penalty=semantic_redundancy_penalty,
+            part_whole_penalty=part_whole_penalty,
+            adaptive_primary_bonus=adaptive_primary_bonus,
+            diversity_gain=diversity_gain,
+            lexical_fix=lexical_fix,
+        ),
     )
 
     if not objects or not ranking:
@@ -391,6 +541,7 @@ def select_content(
             fact_provenance={},
             clause_order=[],
             dropped_duplicates=[],
+            candidate_trace=[],
         )
 
     obj_map = {o['object_id']: o for o in objects}
@@ -414,6 +565,7 @@ def select_content(
             fact_provenance={},
             clause_order=[],
             dropped_duplicates=[],
+            candidate_trace=[],
         )
 
     concrete_rows = [
@@ -449,7 +601,14 @@ def select_content(
 
     scored_edges = []
     for edge in relationships:
-        sc, cat, base_sc = _edge_score(edge, rank_pos, obj_map, primary_id, selection_mode=selection_mode)
+        sc, cat, base_sc = _edge_score(
+            edge,
+            rank_pos,
+            obj_map,
+            primary_id,
+            selection_mode=selection_mode,
+            adaptive_primary_bonus=adaptive_primary_bonus,
+        )
         if sc > -1e8:
             scored_edges.append((sc, cat, base_sc, edge))
 
@@ -469,18 +628,129 @@ def select_content(
     chosen_edges = []
     chosen_entity_ids = []
     says_quoted_targets = set()
+    candidate_trace = []
+    attrs_cache = {}
+
+    def _edge_attrs(edge):
+        key = (edge['subject_id'], edge['predicate'], edge['object_id'])
+        if key not in attrs_cache:
+            sid, oid = edge['subject_id'], edge['object_id']
+            s_lbl = obj_map[sid]['label'].lower().strip()
+            o_lbl = obj_map[oid]['label'].lower().strip()
+            s_attrs, _ = select_attributes(
+                s_lbl,
+                obj_map[sid].get('attributes', []),
+                blocked_words=[edge['predicate']],
+                age_diminutive_filter=age_diminutive_filter,
+                lexical_fix=lexical_fix,
+            )
+            o_attrs, _ = select_attributes(
+                o_lbl,
+                obj_map[oid].get('attributes', []),
+                blocked_words=[edge['predicate']],
+                age_diminutive_filter=age_diminutive_filter,
+                lexical_fix=lexical_fix,
+            )
+            attrs_cache[key] = (set(s_attrs), set(o_attrs), s_attrs, o_attrs)
+        return attrs_cache[key]
 
     def _surface_sig(edge):
         sid, oid = edge['subject_id'], edge['object_id']
         p_clean = re.sub(r'\s+(?:a|an)$', '', re.sub(r'^(?:is|are)\s+', '', edge['predicate'].strip().lower()))
         s_lbl = obj_map[sid]['label'].lower().strip()
         o_lbl = obj_map[oid]['label'].lower().strip()
-        s_attrs, _ = select_attributes(s_lbl, obj_map[sid].get('attributes', []), blocked_words=[edge['predicate']], age_diminutive_filter=age_diminutive_filter)
-        o_attrs, _ = select_attributes(o_lbl, obj_map[oid].get('attributes', []), blocked_words=[edge['predicate']], age_diminutive_filter=age_diminutive_filter)
+        _, _, s_attrs, o_attrs = _edge_attrs(edge)
         return (' '.join([*s_attrs, s_lbl]), p_clean, ' '.join([*o_attrs, o_lbl]))
 
+    def _sem_kind_and_whole(edge, cat):
+        s_lbl = obj_map[edge['subject_id']]['label'].lower().strip()
+        o_lbl = obj_map[edge['object_id']]['label'].lower().strip()
+        sk = _relation_semantic_kind(edge['predicate'], s_lbl, o_lbl, cat)
+        cp = _canon_pred_core(edge['predicate'])
+        whole_id = edge['object_id'] if cp in ('of', 'part of') else edge['subject_id']
+        return sk, whole_id
+
+    def _edge_init_bonus(edge, cat):
+        if selection_mode != 'salience':
+            return 3.0 if edge['subject_id'] == primary_id else (2.4 if edge['object_id'] == primary_id else 0.0)
+        s_lbl = obj_map[edge['subject_id']]['label'].lower().strip()
+        o_lbl = obj_map[edge['object_id']]['label'].lower().strip()
+        sk = _relation_semantic_kind(edge['predicate'], s_lbl, o_lbl, cat)
+        return _adaptive_prim_bonus(
+            cat, sk,
+            edge['subject_id'] == primary_id,
+            edge['object_id'] == primary_id,
+            _is_background_label(o_lbl),
+            adaptive=adaptive_primary_bonus,
+        )
+
+    def _sem_redundancy_pen(cand):
+        if not semantic_redundancy_penalty or not chosen_edges:
+            return 0.0, None
+        c_sid, c_oid = cand['subject_id'], cand['object_id']
+        c_cp = _canon_pred_core(cand['predicate'])
+        c_sp = _spatial_family_pred(cand['predicate'])
+        c_cs = _canon_label_core(obj_map[c_sid]['label'])
+        c_co = _canon_label_core(obj_map[c_oid]['label'])
+        c_sa, c_oa, _, _ = _edge_attrs(cand)
+        best_pen, best_tag = 0.0, None
+        for prev in chosen_edges:
+            p_sid, p_oid = prev['subject_id'], prev['object_id']
+            p_cp = _canon_pred_core(prev['predicate'])
+            p_sp = _spatial_family_pred(prev['predicate'])
+            p_cs = _canon_label_core(obj_map[p_sid]['label'])
+            p_co = _canon_label_core(obj_map[p_oid]['label'])
+            p_sa, p_oa, _, _ = _edge_attrs(prev)
+            # 1. Same canonical subject ID + canonical predicate + canonical object label (e.g. burner vs gas burner)
+            if c_sid == p_sid and c_cp == p_cp and c_co == p_co:
+                iou_o = _box_iou_simple(obj_map[c_oid].get('bbox'), obj_map[p_oid].get('bbox'))
+                if iou_o >= 0.45:
+                    pen, tag = 3.5, 'sem_dup_same_subj_high_iou_obj'
+                elif (c_oa <= p_oa) or (p_oa <= c_oa):
+                    pen, tag = 2.8, 'sem_dup_same_subj_noncontrasting_attrs'
+                else:
+                    pen, tag = 0.7, 'sem_dup_same_subj_contrasting_attrs'
+            # 2. Same canonical subject label + spatial/core predicate + same object ID (e.g. 2 cable boxes on tv)
+            elif c_oid == p_oid and c_cs == p_cs and (c_cp == p_cp or c_sp == p_sp):
+                iou_s = _box_iou_simple(obj_map[c_sid].get('bbox'), obj_map[p_sid].get('bbox'))
+                if iou_s >= 0.45:
+                    pen, tag = 3.2, 'sem_dup_same_obj_high_iou_subj'
+                elif (c_sa <= p_sa) or (p_sa <= c_sa):
+                    pen, tag = 2.2, 'sem_dup_same_obj_noncontrasting_attrs'
+                else:
+                    pen, tag = 0.6, 'sem_dup_same_obj_contrasting_attrs'
+            # 3. Same semantic triple type (e.g. giraffe eating hay x3) across distinct boxes
+            elif (c_cs, c_cp, c_co) == (p_cs, p_cp, p_co):
+                s_contrast = bool(c_sa - p_sa) and bool(p_sa - c_sa)
+                o_contrast = bool(c_oa - p_oa) and bool(p_oa - c_oa)
+                if s_contrast or o_contrast:
+                    pen, tag = 0.5, 'sem_dup_pattern_contrasting_attrs'
+                else:
+                    pen, tag = 2.0, 'sem_dup_same_triple_pattern'
+            else:
+                pen, tag = 0.0, None
+            if pen > best_pen:
+                best_pen, best_tag = pen, tag
+        return best_pen, best_tag
+
+    def _pw_pen(cand, cat):
+        if not part_whole_penalty or not chosen_edges:
+            return 0.0, None
+        sk, whole_id = _sem_kind_and_whole(cand, cat)
+        if sk != 'part_whole':
+            return 0.0, None
+        prior_pw = sum(
+            1
+            for e, rel in zip(chosen_edges, selected_relations)
+            if _sem_kind_and_whole(e, rel['predicate_category']) == ('part_whole', whole_id)
+        )
+        if prior_pw >= 1:
+            return 2.2 * prior_pw, f'part_whole_diminishing_x{prior_pw}'
+        return 0.0, None
+
     if scored_edges:
-        best_score, best_cat, _, best_edge = scored_edges[0]
+        best_score, best_cat, best_base_sc, best_edge = scored_edges[0]
+        init_best_bon = _edge_init_bonus(best_edge, best_cat)
         if primary_id not in (best_edge['subject_id'], best_edge['object_id']):
             if selection_mode == 'salience' and not _is_background_label(obj_map[best_edge['subject_id']]['label'].lower().strip()):
                 primary_id = best_edge['subject_id']
@@ -491,10 +761,23 @@ def select_content(
                     else best_edge['object_id']
                 )
             primary_reason = 'promoted_top_connected_entity'
+            init_best_bon = _edge_init_bonus(best_edge, best_cat)
 
         rel_reason = (
             'top_ranked_as_subject' if best_edge['subject_id'] == primary_id
             else 'top_ranked_as_object_direction_preserved'
+        )
+        best_bd = dict(
+            base_score=round(best_score - init_best_bon, 4),
+            cat_base=round(best_base_sc, 4),
+            primary_bonus=round(init_best_bon, 4),
+            semantic_redundancy_penalty=0.0,
+            part_whole_penalty=0.0,
+            information_gain=0.0,
+            diversity_bonus=0.0,
+            final_score=round(best_score, 4),
+            decision='selected',
+            reason=rel_reason,
         )
         chosen_edges.append(best_edge)
         selected_relations.append(dict(
@@ -507,6 +790,16 @@ def select_content(
             score=round(best_score, 6),
             sources=best_edge.get('sources', []),
             selection_reason=rel_reason,
+            score_breakdown=best_bd,
+        ))
+        candidate_trace.append(dict(
+            subject_id=best_edge['subject_id'],
+            subject_label=obj_map[best_edge['subject_id']]['label'],
+            predicate=best_edge['predicate'],
+            object_id=best_edge['object_id'],
+            object_label=obj_map[best_edge['object_id']]['label'],
+            predicate_category=best_cat,
+            **best_bd,
         ))
         if best_edge['predicate'].strip().lower() == 'says':
             says_quoted_targets.add(best_edge['object_id'])
@@ -517,7 +810,7 @@ def select_content(
         seen_surface_triples = {_surface_sig(best_edge)}
         remaining = list(scored_edges[1:])
 
-        # Suppress duplicates first cleanly; in salience mode re-rank remaining edges iteratively for diversity.
+        # Suppress exact/surface duplicates first; in salience mode re-rank iteratively.
         valid_pool = []
         for sc, cat, base_sc, cand in remaining:
             is_dup, dup_reason = _is_duplicate_edge(cand, best_edge)
@@ -542,7 +835,6 @@ def select_content(
 
         while valid_pool and len(selected_relations) < max_relations:
             if selection_mode == 'salience':
-                # Diversity-aware iterative scoring over remaining candidates.
                 chosen_bg_targets = {
                     e['object_id'] for e in chosen_edges
                     if _is_background_label(obj_map[e['object_id']]['label'].lower().strip())
@@ -553,41 +845,139 @@ def select_content(
                 chosen_dyn_subjects = {
                     r['subject_id'] for r in selected_relations if r['predicate_category'] == 'dynamic_action'
                 }
+                chosen_sp = {(e['subject_id'], _canon_pred_core(e['predicate'])) for e in chosen_edges}
+                used_types = {_canon_label_core(obj_map[eid]['label']) for eid in chosen_entity_ids}
+                prim_mentions = sum(1 for e in chosen_edges if primary_id in (e['subject_id'], e['object_id']))
 
-                def _adj_score(item):
-                    sc, cat, _, cand, _ = item
-                    adj = sc
-                    connected = cand['subject_id'] in chosen_entity_ids or cand['object_id'] in chosen_entity_ids
-                    top_ranked = rank_pos[cand['subject_id']] < 5 or rank_pos[cand['object_id']] < 5
+                def _eval_cand(item):
+                    sc, cat, base_sc, cand, _ = item
+                    sid, oid = cand['subject_id'], cand['object_id']
+                    init_bon = _edge_init_bonus(cand, cat)
+                    base_no_bon = sc - init_bon
+
+                    if adaptive_primary_bonus and init_bon > 0.0:
+                        if prim_mentions == 0:
+                            decay = 1.0
+                        elif prim_mentions == 1:
+                            decay = 0.70 if cat == 'dynamic_action' else 0.35
+                        else:
+                            decay = 0.40 if cat == 'dynamic_action' else 0.0
+                        prim_bon = init_bon * decay
+                    else:
+                        prim_bon = init_bon
+
+                    div_bonus = 0.0
+                    info_gain = 0.0
+                    connected = sid in chosen_entity_ids or oid in chosen_entity_ids
+                    top_ranked = rank_pos[sid] < 5 or rank_pos[oid] < 5
                     if not (connected or top_ranked) and cat != 'dynamic_action':
-                        adj -= 3.0
-                    if cand['object_id'] in chosen_bg_targets:
-                        adj -= 1.8
+                        div_bonus -= 3.0
+                    if oid in chosen_bg_targets:
+                        div_bonus -= 1.8
                     if cat == 'apparel_state':
                         ok_mod, mod_mode = _can_pair_secondary(best_edge, cand)
                         if chosen_apparel_count >= 1:
-                            adj -= 1.4
+                            div_bonus -= 1.4
                         elif not (ok_mod and mod_mode == 'subject_modifier_before_primary'):
-                            adj -= 0.5
-                    if cat == 'dynamic_action' and cand['subject_id'] not in chosen_dyn_subjects:
-                        adj += 0.9
+                            div_bonus -= 0.5
+                    if cat == 'dynamic_action' and sid not in chosen_dyn_subjects:
+                        div_bonus += 0.9
+
+                    sem_pen, sem_tag = _sem_redundancy_pen(cand)
+                    pw_pen, pw_tag = _pw_pen(cand, cat)
+
+                    if diversity_gain:
+                        sk, _ = _sem_kind_and_whole(cand, cat)
+                        if (
+                            sem_pen == 0.0
+                            and cat not in ('dynamic_action', 'apparel_state')
+                            and (sid, _canon_pred_core(cand['predicate'])) in chosen_sp
+                        ):
+                            div_bonus -= 1.2
+                        if base_sc >= 2.2 and sk != 'part_whole':
+                            ent_gain = 0.0
+                            type_gain = 0.0
+                            for eid in (sid, oid):
+                                elbl = obj_map[eid]['label'].lower().strip()
+                                if _is_background_label(elbl):
+                                    continue
+                                if eid not in chosen_entity_ids:
+                                    ent_gain += 0.30 if rank_pos[eid] < 10 else 0.15
+                                if _canon_label_core(elbl) not in used_types:
+                                    type_gain = 0.35
+                            info_gain = min(0.50, ent_gain) + type_gain
+
+                    final_adj = base_no_bon + prim_bon + info_gain + div_bonus - sem_pen - pw_pen
                     return (
-                        -adj,
-                        rank_pos[cand['subject_id']],
-                        rank_pos[cand['object_id']],
-                        cand['predicate'],
-                        cand['subject_id'],
-                        cand['object_id'],
+                        final_adj,
+                        dict(
+                            base_score=round(base_no_bon, 4),
+                            cat_base=round(base_sc, 4),
+                            primary_bonus=round(prim_bon, 4),
+                            semantic_redundancy_penalty=round(sem_pen, 4),
+                            part_whole_penalty=round(pw_pen, 4),
+                            information_gain=round(info_gain, 4),
+                            diversity_bonus=round(div_bonus, 4),
+                            final_score=round(final_adj, 4),
+                            sem_tag=sem_tag,
+                            pw_tag=pw_tag,
+                        ),
                     )
 
-                valid_pool.sort(key=_adj_score)
-                sc, cat, base_sc, cand, cand_surface = valid_pool.pop(0)
+                scored_pool = []
+                for item in valid_pool:
+                    adj_val, bd = _eval_cand(item)
+                    scored_pool.append((adj_val, bd, item))
+                scored_pool.sort(
+                    key=lambda x: (
+                        -x[0],
+                        rank_pos[x[2][3]['subject_id']],
+                        rank_pos[x[2][3]['object_id']],
+                        x[2][3]['predicate'],
+                        x[2][3]['subject_id'],
+                        x[2][3]['object_id'],
+                    )
+                )
+                adj_val, bd, top_item = scored_pool[0]
+                valid_pool = [x[2] for x in scored_pool[1:]]
+                sc, cat, base_sc, cand, cand_surface = top_item
                 connected = cand['subject_id'] in chosen_entity_ids or cand['object_id'] in chosen_entity_ids
                 top_ranked = rank_pos[cand['subject_id']] < 5 or rank_pos[cand['object_id']] < 5
                 if not (connected or top_ranked) and cat != 'dynamic_action':
+                    if len(candidate_trace) < 12:
+                        candidate_trace.append(dict(
+                            subject_id=cand['subject_id'], subject_label=obj_map[cand['subject_id']]['label'],
+                            predicate=cand['predicate'], object_id=cand['object_id'], object_label=obj_map[cand['object_id']]['label'],
+                            predicate_category=cat, decision='rejected_disconnected_low_rank', reason='not_connected_or_top5',
+                            **{k: v for k, v in bd.items() if k not in ('sem_tag', 'pw_tag')},
+                        ))
                     continue
+                if diversity_gain and adj_val < 1.2:
+                    if len(candidate_trace) < 12:
+                        rej_reason = bd.get('sem_tag') or bd.get('pw_tag') or 'below_utility_threshold'
+                        candidate_trace.append(dict(
+                            subject_id=cand['subject_id'], subject_label=obj_map[cand['subject_id']]['label'],
+                            predicate=cand['predicate'], object_id=cand['object_id'], object_label=obj_map[cand['object_id']]['label'],
+                            predicate_category=cat, decision='rejected_low_utility', reason=rej_reason,
+                            **{k: v for k, v in bd.items() if k not in ('sem_tag', 'pw_tag')},
+                        ))
+                    break
             else:
                 sc, cat, base_sc, cand, cand_surface = valid_pool.pop(0)
+                init_bon = _edge_init_bonus(cand, cat)
+                bd = dict(
+                    base_score=round(sc - init_bon, 4),
+                    cat_base=round(base_sc, 4),
+                    primary_bonus=round(init_bon, 4),
+                    semantic_redundancy_penalty=0.0,
+                    part_whole_penalty=0.0,
+                    information_gain=0.0,
+                    diversity_bonus=0.0,
+                    final_score=round(sc, 4),
+                    sem_tag=None,
+                    pw_tag=None,
+                )
+                adj_val = sc
                 connected = cand['subject_id'] in chosen_entity_ids or cand['object_id'] in chosen_entity_ids
                 top_ranked = rank_pos[cand['subject_id']] < 5 or rank_pos[cand['object_id']] < 5
                 if not (connected or top_ranked):
@@ -624,6 +1014,8 @@ def select_content(
                 )
             )
             idx = len(selected_relations) + 1
+            clean_bd = {k: v for k, v in bd.items() if k not in ('sem_tag', 'pw_tag')}
+            clean_bd.update(decision='selected', reason=sel_reason)
             chosen_edges.append(cand)
             seen_surface_triples.add(cand_surface)
             selected_relations.append(dict(
@@ -633,15 +1025,44 @@ def select_content(
                 predicate=cand['predicate'],
                 object_id=cand['object_id'],
                 predicate_category=cat,
-                score=round(sc, 6),
+                score=round(adj_val if selection_mode == 'salience' else sc, 6),
                 sources=cand.get('sources', []),
                 selection_reason=sel_reason,
+                score_breakdown=clean_bd,
+            ))
+            candidate_trace.append(dict(
+                subject_id=cand['subject_id'],
+                subject_label=obj_map[cand['subject_id']]['label'],
+                predicate=cand['predicate'],
+                object_id=cand['object_id'],
+                object_label=obj_map[cand['object_id']]['label'],
+                predicate_category=cat,
+                **clean_bd,
             ))
             if cand['predicate'].strip().lower() == 'says':
                 says_quoted_targets.add(cand['object_id'])
             for eid in (cand['subject_id'], cand['object_id']):
                 if eid not in chosen_entity_ids:
                     chosen_entity_ids.append(eid)
+
+        # Record top rejected remaining candidates for technical inspection without changing selection.
+        for sc_rem, cat_rem, base_rem, cand_rem, _ in valid_pool[:8]:
+            if len(candidate_trace) >= 15:
+                break
+            if selection_mode == 'salience':
+                adj_r, bd_r = _eval_cand((sc_rem, cat_rem, base_rem, cand_rem, None))
+                rej_reason = bd_r.get('sem_tag') or bd_r.get('pw_tag') or 'outranked_by_max_relations'
+                candidate_trace.append(dict(
+                    subject_id=cand_rem['subject_id'],
+                    subject_label=obj_map[cand_rem['subject_id']]['label'],
+                    predicate=cand_rem['predicate'],
+                    object_id=cand_rem['object_id'],
+                    object_label=obj_map[cand_rem['object_id']]['label'],
+                    predicate_category=cat_rem,
+                    decision='rejected',
+                    reason=rej_reason,
+                    **{k: v for k, v in bd_r.items() if k not in ('sem_tag', 'pw_tag')},
+                ))
 
         # Keep primary_object_id consistent with the top chosen relation's subject if primary_id wasn't used.
         if primary_id not in chosen_entity_ids and selected_relations:
@@ -710,6 +1131,7 @@ def select_content(
                 obj.get('attributes', []),
                 blocked_words=blocked_preds,
                 age_diminutive_filter=age_diminutive_filter,
+                lexical_fix=lexical_fix,
             )
 
         entities[str(oid)] = dict(
@@ -778,6 +1200,7 @@ def select_content(
         fact_provenance=fact_provenance,
         clause_order=clause_order,
         dropped_duplicates=dropped_duplicates,
+        candidate_trace=candidate_trace,
     )
 
 
@@ -800,6 +1223,11 @@ def run(args):
                     max_relations=args.max_relations,
                     selection_mode=args.selection_mode,
                     age_diminutive_filter=args.age_diminutive_filter,
+                    semantic_redundancy_penalty=args.semantic_redundancy_penalty,
+                    part_whole_penalty=args.part_whole_penalty,
+                    adaptive_primary_bonus=args.adaptive_primary_bonus,
+                    diversity_gain=args.diversity_gain,
+                    lexical_fix=args.lexical_fix,
                 )
                 out.write(json.dumps(plan, ensure_ascii=False, separators=(',', ':')) + '\n')
                 stats['images'] += 1
@@ -841,6 +1269,11 @@ def main():
     parser.add_argument('--max-relations', type=int, default=3)
     parser.add_argument('--selection-mode', choices=('baseline', 'salience'), default='salience')
     parser.add_argument('--age-diminutive-filter', action='store_true')
+    parser.add_argument('--semantic-redundancy-penalty', action='store_true')
+    parser.add_argument('--part-whole-penalty', action='store_true')
+    parser.add_argument('--adaptive-primary-bonus', action='store_true')
+    parser.add_argument('--diversity-gain', action='store_true')
+    parser.add_argument('--lexical-fix', action='store_true')
     args = parser.parse_args()
     run(args)
 

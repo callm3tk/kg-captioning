@@ -6,7 +6,7 @@
 | KG Normalization | Graph gốc | Graph chuẩn hóa, nguồn của từng cạnh, danh sách lỗi |
 | Object Ranking | Graph chuẩn hóa và kích thước VG | Ranked KG (`OR0–OR5`, `OR5I`) có điểm, thứ hạng và đặc trưng |
 | Entity Deduplication | Ranked KG | Ranked KG đã gom cụm box đồng sở chỉ (`alias_object_ids`, `dedup_summary`), remap cạnh và bảo toàn `sources[]` |
-| Content Selection | Ranked KG (sau Dedup) | Tập dữ kiện đa quan hệ ưu tiên hành động (`salience`, `fact_id`), thuộc tính sạch và thứ tự diễn đạt |
+| Content Selection | Ranked KG (sau Dedup) | Tập dữ kiện đa quan hệ (`S0` hoặc `S1–S4`: phạt trùng ngữ nghĩa, phạt lặp bộ phận, thưởng chủ thể thích nghi, Information Gain & đa dạng thực thể, `score_breakdown`, `candidate_trace`), thuộc tính sạch và thứ tự diễn đạt |
 | Template Rule | Loại dữ kiện và điều kiện ngữ pháp | Thư viện 21 mẫu tổng quát, điều kiện áp dụng và quy tắc hình thái |
 | Fragment Generation | Kế hoạch nội dung và Template Rule | Các câu/cụm thành phần (`generated_fragments`) kèm `rule_id` và `fact_ids` |
 | Content Aggregation | Các fragment thành phần | Câu ghép/đa câu mạch lạc, đồng sở chỉ theo `object_id`, bảo toàn toàn bộ dữ kiện |

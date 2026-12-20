@@ -82,8 +82,17 @@ def run_pipeline(args):
                     max_relations=args.max_relations,
                     selection_mode=args.selection_mode,
                     age_diminutive_filter=args.grammar_fix,
+                    semantic_redundancy_penalty=args.semantic_redundancy_penalty,
+                    part_whole_penalty=args.part_whole_penalty,
+                    adaptive_primary_bonus=args.adaptive_primary_bonus,
+                    diversity_gain=args.diversity_gain,
+                    lexical_fix=args.lexical_fix,
                 )
-                fragments, applied_rules = generate_fragments(plan, grammar_fix=args.grammar_fix)
+                fragments, applied_rules = generate_fragments(
+                    plan,
+                    grammar_fix=args.grammar_fix,
+                    lexical_fix=args.lexical_fix,
+                )
                 elapsed = round(time.perf_counter() - t0, 6)
                 k1 = aggregate_content(
                     plan,
@@ -91,6 +100,7 @@ def run_pipeline(args):
                     applied_rules,
                     ranked_graph=ranked,
                     processing_time=elapsed,
+                    coord_with_fix=args.coord_with_fix,
                 )
 
                 f_rank.write(json.dumps(ranked, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -116,6 +126,12 @@ def run_pipeline(args):
             dedup=args.dedup,
             selection_mode=args.selection_mode,
             grammar_fix=args.grammar_fix,
+            semantic_redundancy_penalty=args.semantic_redundancy_penalty,
+            part_whole_penalty=args.part_whole_penalty,
+            adaptive_primary_bonus=args.adaptive_primary_bonus,
+            diversity_gain=args.diversity_gain,
+            coord_with_fix=args.coord_with_fix,
+            lexical_fix=args.lexical_fix,
             max_relations=args.max_relations,
             weights=weights(args.method, args.alpha, custom_weights=custom_weights),
             counts=dict(stats),
@@ -150,11 +166,31 @@ def main():
     parser.add_argument('--dedup', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument('--selection-mode', choices=('baseline', 'salience'), default='salience')
     parser.add_argument('--grammar-fix', action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument('--semantic-redundancy-penalty', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--part-whole-penalty', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--adaptive-primary-bonus', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--diversity-gain', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--coord-with-fix', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--lexical-fix', action=argparse.BooleanOptionalAction, default=False)
+    parser.add_argument('--preset-config', choices=('S0', 'S1', 'S2', 'S3', 'S4', 'S5'))
     parser.add_argument('--image-ids', type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--limit', type=int)
     mode.add_argument('--full', action='store_true')
     args = parser.parse_args()
+    if args.preset_config:
+        lvl = int(args.preset_config[1:])
+        args.method = 'OR5I'
+        args.dedup = True
+        args.selection_mode = 'salience'
+        args.grammar_fix = True
+        args.max_relations = 3
+        args.semantic_redundancy_penalty = lvl >= 1
+        args.part_whole_penalty = lvl >= 2
+        args.adaptive_primary_bonus = lvl >= 3
+        args.diversity_gain = lvl >= 4
+        args.coord_with_fix = lvl >= 5
+        args.lexical_fix = lvl >= 5
     if args.limit is not None and args.limit < 1:
         parser.error('--limit must be positive')
     run_pipeline(args)

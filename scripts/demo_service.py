@@ -32,8 +32,67 @@ OFFICIAL_MAX_RELATIONS = 3
 OFFICIAL_DEDUP = True
 OFFICIAL_SELECTION_MODE = 'salience'
 OFFICIAL_GRAMMAR_FIX = True
+OFFICIAL_REFINEMENT_PRESET = 'S5'
+
+REFINEMENT_PRESETS = {
+    'S0': dict(
+        label='K1 S0 — Original checkpoint (v0.1.0-k1)',
+        semantic_redundancy_penalty=False,
+        part_whole_penalty=False,
+        adaptive_primary_bonus=False,
+        diversity_gain=False,
+        coord_with_fix=False,
+        lexical_fix=False,
+    ),
+    'S1': dict(
+        label='S1 — + Semantic Redundancy Penalty',
+        semantic_redundancy_penalty=True,
+        part_whole_penalty=False,
+        adaptive_primary_bonus=False,
+        diversity_gain=False,
+        coord_with_fix=False,
+        lexical_fix=False,
+    ),
+    'S2': dict(
+        label='S2 — + Part-Whole Repetition Penalty',
+        semantic_redundancy_penalty=True,
+        part_whole_penalty=True,
+        adaptive_primary_bonus=False,
+        diversity_gain=False,
+        coord_with_fix=False,
+        lexical_fix=False,
+    ),
+    'S3': dict(
+        label='S3 — + Adaptive Primary Object Bonus',
+        semantic_redundancy_penalty=True,
+        part_whole_penalty=True,
+        adaptive_primary_bonus=True,
+        diversity_gain=False,
+        coord_with_fix=False,
+        lexical_fix=False,
+    ),
+    'S4': dict(
+        label='S4 — + Entity Diversity & Information Gain',
+        semantic_redundancy_penalty=True,
+        part_whole_penalty=True,
+        adaptive_primary_bonus=True,
+        diversity_gain=True,
+        coord_with_fix=False,
+        lexical_fix=False,
+    ),
+    'S5': dict(
+        label='K1 — Recommended configuration (S5)',
+        semantic_redundancy_penalty=True,
+        part_whole_penalty=True,
+        adaptive_primary_bonus=True,
+        diversity_gain=True,
+        coord_with_fix=True,
+        lexical_fix=True,
+    ),
+}
 
 DEMO_CASE_LABELS = {
+    2410985: 'Case Study S0→S5 — Cảnh bếp tĩnh (khử lặp burner, tăng đa dạng sink/plant/refrigerator)',
     2410878: 'Thành công — Đồ ăn/Bữa ăn (hand holding napkin, man wearing sweater)',
     2404638: 'Thành công — Phối hợp cùng vị từ + Đồng sở chỉ (The bird of prey)',
     61512: 'Thành công — Đa câu không gian + Hành động (horse nudging horse)',
@@ -188,8 +247,23 @@ def run_k1_pipeline_for_graph(
     dedup=OFFICIAL_DEDUP,
     selection_mode=OFFICIAL_SELECTION_MODE,
     grammar_fix=OFFICIAL_GRAMMAR_FIX,
+    refinement_preset=OFFICIAL_REFINEMENT_PRESET,
+    semantic_redundancy_penalty=None,
+    part_whole_penalty=None,
+    adaptive_primary_bonus=None,
+    diversity_gain=None,
+    coord_with_fix=None,
+    lexical_fix=None,
 ):
-    """Execute the official K1 pipeline end-to-end reusing existing repository modules only."""
+    """Execute the K1 pipeline end-to-end reusing existing repository modules only."""
+    p_cfg = REFINEMENT_PRESETS.get(refinement_preset, REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET])
+    sem_pen = p_cfg['semantic_redundancy_penalty'] if semantic_redundancy_penalty is None else bool(semantic_redundancy_penalty)
+    pw_pen = p_cfg['part_whole_penalty'] if part_whole_penalty is None else bool(part_whole_penalty)
+    adap_bon = p_cfg['adaptive_primary_bonus'] if adaptive_primary_bonus is None else bool(adaptive_primary_bonus)
+    div_gain = p_cfg['diversity_gain'] if diversity_gain is None else bool(diversity_gain)
+    cw_fix = p_cfg['coord_with_fix'] if coord_with_fix is None else bool(coord_with_fix)
+    lex_fix = p_cfg['lexical_fix'] if lexical_fix is None else bool(lexical_fix)
+
     stage_status = {}
     timings_ms = {}
     norm_issues = []
@@ -232,12 +306,17 @@ def run_k1_pipeline_for_graph(
         max_relations=max_relations,
         selection_mode=selection_mode,
         age_diminutive_filter=grammar_fix,
+        semantic_redundancy_penalty=sem_pen,
+        part_whole_penalty=pw_pen,
+        adaptive_primary_bonus=adap_bon,
+        diversity_gain=div_gain,
+        lexical_fix=lex_fix,
     )
     timings_ms['content_selection'] = round((time.perf_counter() - t2) * 1000.0, 3)
     stage_status['Content Selection'] = plan['plan_type'] if plan['status'] == 'ok' else (plan['error_reason'] or 'error')
 
     t3 = time.perf_counter()
-    fragments, applied_rules = generate_fragments(plan, grammar_fix=grammar_fix)
+    fragments, applied_rules = generate_fragments(plan, grammar_fix=grammar_fix, lexical_fix=lex_fix)
     timings_ms['fragment_generation'] = round((time.perf_counter() - t3) * 1000.0, 3)
     used_fallback_rule = any(r['rule_id'] == 'TR_REL_FALLBACK' for r in applied_rules)
     if not fragments:
@@ -258,6 +337,7 @@ def run_k1_pipeline_for_graph(
         applied_rules,
         ranked_graph=ranked,
         processing_time=total_sec,
+        coord_with_fix=cw_fix,
     )
     timings_ms['content_aggregation'] = round((time.perf_counter() - t4) * 1000.0, 3)
     timings_ms['total'] = round(sum(timings_ms.values()), 3)
@@ -279,6 +359,15 @@ def run_k1_pipeline_for_graph(
         'k1_result': k1_result,
         'timings_ms': timings_ms,
         'stage_status': stage_status,
+        'refinement_flags': {
+            'preset': refinement_preset,
+            'semantic_redundancy_penalty': sem_pen,
+            'part_whole_penalty': pw_pen,
+            'adaptive_primary_bonus': adap_bon,
+            'diversity_gain': div_gain,
+            'coord_with_fix': cw_fix,
+            'lexical_fix': lex_fix,
+        },
         'is_experimental': not (
             method == OFFICIAL_METHOD
             and custom_weights is None
@@ -286,6 +375,12 @@ def run_k1_pipeline_for_graph(
             and selection_mode == OFFICIAL_SELECTION_MODE
             and grammar_fix == OFFICIAL_GRAMMAR_FIX
             and max_relations == OFFICIAL_MAX_RELATIONS
+            and sem_pen == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['semantic_redundancy_penalty']
+            and pw_pen == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['part_whole_penalty']
+            and adap_bon == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['adaptive_primary_bonus']
+            and div_gain == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['diversity_gain']
+            and cw_fix == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['coord_with_fix']
+            and lex_fix == REFINEMENT_PRESETS[OFFICIAL_REFINEMENT_PRESET]['lexical_fix']
         ),
     }
 
@@ -325,8 +420,14 @@ def build_export_payload(bundle, vg_meta):
         'configuration': {
             'ranking_method': bundle['ranked_graph']['method'],
             'weights': bundle['ranked_graph']['weights'],
+            'refinement_flags': bundle['refinement_flags'],
             'is_experimental_config': bundle['is_experimental'],
-            'official_config': {'method': OFFICIAL_METHOD, 'alpha': OFFICIAL_ALPHA, 'weights': OFFICIAL_WEIGHTS},
+            'official_config': {
+                'method': OFFICIAL_METHOD,
+                'alpha': OFFICIAL_ALPHA,
+                'weights': OFFICIAL_WEIGHTS,
+                'refinement_preset': OFFICIAL_REFINEMENT_PRESET,
+            },
         },
         'timings_ms': bundle['timings_ms'],
         'stage_status': bundle['stage_status'],

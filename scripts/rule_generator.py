@@ -131,9 +131,17 @@ def choose_indefinite_article(phrase):
     return 'a'
 
 
-def resolve_surface_label(entity, *, grammar_fix=False):
+LEXICAL_SURFACE_FIX = {
+    'halfeaten': 'half-eaten',
+    'camoflaged': 'camouflaged',
+}
+
+
+def resolve_surface_label(entity, *, grammar_fix=False, lexical_fix=False):
     """Return surface noun label, repairing VG singularized pluralia-tantum when grammar_fix=True."""
     label = clean_label_surface(entity['label'])
+    if lexical_fix and label in LEXICAL_SURFACE_FIX:
+        label = LEXICAL_SURFACE_FIX[label]
     if not grammar_fix or not label:
         return label
     tokens = label.split()
@@ -148,9 +156,9 @@ def resolve_surface_label(entity, *, grammar_fix=False):
     return label
 
 
-def format_np(entity, capitalize=False, definite=False, *, grammar_fix=False):
+def format_np(entity, capitalize=False, definite=False, *, grammar_fix=False, lexical_fix=False):
     """Build a grammatical English noun phrase (indefinite first mention or definite coreference)."""
-    label = resolve_surface_label(entity, grammar_fix=grammar_fix)
+    label = resolve_surface_label(entity, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
     num = noun_number(label)
 
     if definite:
@@ -168,7 +176,10 @@ def format_np(entity, capitalize=False, definite=False, *, grammar_fix=False):
     attrs = []
     for attr in entity.get('selected_attributes') or []:
         a_clean = ' '.join(str(attr).lower().split())
-        if a_clean and not label.startswith(a_clean + ' ') and a_clean != label:
+        if lexical_fix:
+            a_clean = re.sub(r'[.,;:!?]+$', '', a_clean).strip()
+            a_clean = LEXICAL_SURFACE_FIX.get(a_clean, a_clean)
+        if a_clean and not label.startswith(a_clean + ' ') and a_clean != label and a_clean not in attrs:
             attrs.append(a_clean)
 
     has_det = any(label.startswith(prefix) for prefix in DETERMINER_PREFIXES) or bool(re.match(r'^\d+\b', label))
@@ -244,7 +255,7 @@ def format_sentence(text):
     return text
 
 
-def generate_fragments(plan, *, grammar_fix=False):
+def generate_fragments(plan, *, grammar_fix=False, lexical_fix=False):
     """Apply template rules per selected fact group to emit component fragments and rule traces."""
     if plan.get('status') != 'ok':
         return [], []
@@ -267,7 +278,7 @@ def generate_fragments(plan, *, grammar_fix=False):
     plan_type = plan.get('plan_type')
     if plan_type == 'no_edge_existential':
         ordered_ids = [int(k) for k in entities.keys()]
-        nps = [format_np(entities[str(eid)], capitalize=False, definite=False, grammar_fix=grammar_fix) for eid in ordered_ids]
+        nps = [format_np(entities[str(eid)], capitalize=False, definite=False, grammar_fix=grammar_fix, lexical_fix=lexical_fix) for eid in ordered_ids]
         rule = select_template(plan)
         tid = rule.template_id if rule else 'TR_EXIST_SINGLE'
         aux = be_verb(nps[0][1])
@@ -292,11 +303,11 @@ def generate_fragments(plan, *, grammar_fix=False):
             prep_surface=None,
             special_mode='existential',
             subject_np_indef=nps[0][0],
-            subject_np_def=format_np(entities[str(obj_ids[0])], capitalize=False, definite=True, grammar_fix=grammar_fix)[0],
+            subject_np_def=format_np(entities[str(obj_ids[0])], capitalize=False, definite=True, grammar_fix=grammar_fix, lexical_fix=lexical_fix)[0],
             subject_number=nps[0][1],
             verb_phrase=f'There {aux}',
             object_np_indef=nps[1][0] if len(nps) > 1 else None,
-            object_np_def=format_np(entities[str(obj_ids[1])], capitalize=False, definite=True, grammar_fix=grammar_fix)[0] if len(obj_ids) > 1 else None,
+            object_np_def=format_np(entities[str(obj_ids[1])], capitalize=False, definite=True, grammar_fix=grammar_fix, lexical_fix=lexical_fix)[0] if len(obj_ids) > 1 else None,
             object_number=nps[1][1] if len(nps) > 1 else None,
             text=text,
         ))
@@ -317,10 +328,10 @@ def generate_fragments(plan, *, grammar_fix=False):
         p_clean = clean_predicate_surface(rel['predicate'])
         tid = match_single_relation_template(rel['predicate'])
 
-        subj_indef, subj_num = format_np(subj_ent, capitalize=False, definite=False, grammar_fix=grammar_fix)
-        subj_def, _ = format_np(subj_ent, capitalize=False, definite=True, grammar_fix=grammar_fix)
-        obj_indef, obj_num = format_np(obj_ent, capitalize=False, definite=False, grammar_fix=grammar_fix)
-        obj_def, _ = format_np(obj_ent, capitalize=False, definite=True, grammar_fix=grammar_fix)
+        subj_indef, subj_num = format_np(subj_ent, capitalize=False, definite=False, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
+        subj_def, _ = format_np(subj_ent, capitalize=False, definite=True, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
+        obj_indef, obj_num = format_np(obj_ent, capitalize=False, definite=False, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
+        obj_def, _ = format_np(obj_ent, capitalize=False, definite=True, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
 
         prep_surface = PREP_SURFACE_FIX.get(p_clean, p_clean)
         special_mode = None
@@ -382,12 +393,12 @@ def generate_fragments(plan, *, grammar_fix=False):
     return fragments, applied_rules
 
 
-def generate_caption(plan, *, grammar_fix=False):
+def generate_caption(plan, *, grammar_fix=False, lexical_fix=False, coord_with_fix=False):
     """Generate Complete K1 output (Multi-rule Fragments + Content Aggregation)."""
     from content_aggregator import aggregate_content
 
-    fragments, applied_rules = generate_fragments(plan, grammar_fix=grammar_fix)
-    return aggregate_content(plan, fragments, applied_rules)
+    fragments, applied_rules = generate_fragments(plan, grammar_fix=grammar_fix, lexical_fix=lexical_fix)
+    return aggregate_content(plan, fragments, applied_rules, coord_with_fix=coord_with_fix)
 
 
 def run(args):

@@ -23,13 +23,30 @@ def _mod_ing(frag):
     return NORMALIZED_ACTION_MAP.get(p, p)
 
 
-def _try_merge_pair(f1, f2, mentioned_entities):
+def _try_merge_pair(f1, f2, mentioned_entities, *, coord_with_fix=False):
     """Attempt a semantically safe rule-based merge of two fragments."""
-    if f1['special_mode'] is not None or f2['special_mode'] is not None:
+    allowed_modes = (None, 'with') if coord_with_fix else (None,)
+    if f1['special_mode'] not in allowed_modes or f2['special_mode'] not in allowed_modes:
         return None
 
     p1 = f1['predicate_clean']
     p2 = f2['predicate_clean']
+
+    # 0. Coordinated 'with' clauses sharing subject_id (e.g. bear with X and Y).
+    if coord_with_fix and f1['special_mode'] == 'with' and f2['special_mode'] == 'with':
+        if f1['subject_id'] == f2['subject_id'] and f1['object_id'] != f2['object_id']:
+            if f1['subject_id'] in mentioned_entities:
+                subj = _np_for(f1['subject_id'], f1['subject_np_indef'], f1['subject_np_def'], mentioned_entities, capitalize=True)
+                obj1 = _np_for(f1['object_id'], f1['object_np_indef'], f1['object_np_def'], mentioned_entities)
+                obj2 = _np_for(f2['object_id'], f2['object_np_indef'], f2['object_np_def'], mentioned_entities)
+                sentence = format_sentence(f"{subj} {be_verb(f1['subject_number'])} with {obj1} and {obj2}.")
+            else:
+                subj = _np_for(f1['subject_id'], f1['subject_np_indef'], f1['subject_np_def'], mentioned_entities)
+                obj1 = _np_for(f1['object_id'], f1['object_np_indef'], f1['object_np_def'], mentioned_entities)
+                obj2 = _np_for(f2['object_id'], f2['object_np_indef'], f2['object_np_def'], mentioned_entities)
+                sentence = format_sentence(f"There {be_verb(f1['subject_number'])} {subj} with {obj1} and {obj2}.")
+            return sentence, 'TR_AGG_SHARED_PRED_COORD'
+        return None
 
     # 1. Shared subject & same safe predicate -> object NP coordination.
     if f1['subject_id'] == f2['subject_id'] and p1 == p2 and p1 in SAFE_SHARED_PRED_COORD and f1['object_id'] != f2['object_id']:
@@ -39,16 +56,21 @@ def _try_merge_pair(f1, f2, mentioned_entities):
         sentence = format_sentence(f"{subj} {f1['verb_phrase']} {obj1} and {obj2}.")
         return sentence, 'TR_AGG_SHARED_PRED_COORD'
 
-    # 2. Subject participial modifier + action/spatial clause.
+    # 2. Subject participial/prepositional modifier + action/spatial clause.
     if f1['subject_id'] == f2['subject_id']:
-        if p2 in {'wear', 'hold', 'with', 'carrying'} and p1 not in {'wear', 'hold', 'with', 'carrying', 'has', 'of', 'and', 'says'}:
+        if (p2 in {'wear', 'hold', 'with', 'carrying'} and p1 not in {'wear', 'hold', 'with', 'carrying', 'has', 'of', 'and', 'says'}) or (
+            coord_with_fix and p2 == 'with' and p1 not in {'with', 'has', 'of', 'and', 'says'}
+        ):
             subj = _np_for(f1['subject_id'], f1['subject_np_indef'], f1['subject_np_def'], mentioned_entities, capitalize=True)
             obj2 = _np_for(f2['object_id'], f2['object_np_indef'], f2['object_np_def'], mentioned_entities)
             obj1 = _np_for(f1['object_id'], f1['object_np_indef'], f1['object_np_def'], mentioned_entities)
             sentence = format_sentence(f"{subj} {_mod_ing(f2)} {obj2} {f1['verb_phrase']} {obj1}.")
             return sentence, 'TR_2REL_SUBJ_MOD_ACTION'
 
-        if p1 in {'wear', 'hold', 'with'} and p2.split()[0].endswith('ing') and p2 not in {'wearing', 'holding', 'carrying'}:
+        if p1 in {'wear', 'hold', 'with'} and (
+            (p2.split()[0].endswith('ing') and p2 not in {'wearing', 'holding', 'carrying'})
+            or (coord_with_fix and p1 == 'with' and p2 not in {'with', 'has', 'of', 'and', 'says'})
+        ):
             subj = _np_for(f1['subject_id'], f1['subject_np_indef'], f1['subject_np_def'], mentioned_entities, capitalize=True)
             obj1 = _np_for(f1['object_id'], f1['object_np_indef'], f1['object_np_def'], mentioned_entities)
             obj2 = _np_for(f2['object_id'], f2['object_np_indef'], f2['object_np_def'], mentioned_entities)
@@ -69,14 +91,18 @@ def _try_merge_pair(f1, f2, mentioned_entities):
             sentence = format_sentence(f"{subj} {f1['verb_phrase']} {obj1} and {_mod_ing(f2)} {obj2}.")
             return sentence, 'TR_2REL_SUBJ_COORD_ACTIONS'
 
-    # 3. Object location extension: (S, V1, O1) + (O1, spatial, O2).
-    if f1['object_id'] == f2['subject_id'] and f2['predicate_category'] in {'specific_spatial', 'general_spatial'}:
+    # 3. Object location/with extension: (S, V1, O1) + (O1, spatial|with, O2).
+    if f1['special_mode'] is None and f1['object_id'] == f2['subject_id'] and (
+        f2['predicate_category'] in {'specific_spatial', 'general_spatial'}
+        or (coord_with_fix and p2 == 'with')
+    ):
         if f2['object_id'] not in {f1['subject_id'], f1['object_id']}:
             if p1 != p2 and not (p1 in PROX_GROUP and p2 in PROX_GROUP):
                 subj = _np_for(f1['subject_id'], f1['subject_np_indef'], f1['subject_np_def'], mentioned_entities, capitalize=True)
                 obj1 = _np_for(f1['object_id'], f1['object_np_indef'], f1['object_np_def'], mentioned_entities)
                 obj2 = _np_for(f2['object_id'], f2['object_np_indef'], f2['object_np_def'], mentioned_entities)
-                sentence = format_sentence(f"{subj} {f1['verb_phrase']} {obj1} {f2['prep_surface']} {obj2}.")
+                prep = 'with' if p2 == 'with' else f2['prep_surface']
+                sentence = format_sentence(f"{subj} {f1['verb_phrase']} {obj1} {prep} {obj2}.")
                 return sentence, 'TR_2REL_OBJ_LOC_EXT'
 
     return None
@@ -120,7 +146,7 @@ def _render_single_fragment(frag, mentioned_entities):
     return format_sentence(f"{subj} {frag['verb_phrase']} {obj}.")
 
 
-def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, processing_time=None):
+def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, processing_time=None, *, coord_with_fix=False):
     """Aggregate rule-generated fragments into a coherent, non-redundant Complete K1 caption."""
     image_id = plan['image_id']
     ranked_objects = [
@@ -190,14 +216,19 @@ def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, process
         primary_tid = None
         # Reorder fragments safely so mergeable pairs sharing primary/anchor subject sit adjacent.
         ordered = list(fragments)
+        if coord_with_fix and len(ordered) >= 3 and ordered[2]['special_mode'] == 'with':
+            # Prevent stranding a trailing 'with' fragment when it can merge with fragment 0 before fragment 1.
+            if _try_merge_pair(ordered[0], ordered[2], set(), coord_with_fix=True) is not None:
+                ordered[1], ordered[2] = ordered[2], ordered[1]
+
         idx_scan = 0
         while idx_scan < len(ordered):
             if idx_scan + 2 < len(ordered):
                 f_cur = ordered[idx_scan]
                 # If f_cur cannot merge with idx_scan+1, check if a later fragment shares (subject_id, safe_pred) or modifier role.
-                if _try_merge_pair(f_cur, ordered[idx_scan + 1], set()) is None:
+                if _try_merge_pair(f_cur, ordered[idx_scan + 1], set(), coord_with_fix=coord_with_fix) is None:
                     for j in range(idx_scan + 2, len(ordered)):
-                        if _try_merge_pair(f_cur, ordered[j], set()) is not None:
+                        if _try_merge_pair(f_cur, ordered[j], set(), coord_with_fix=coord_with_fix) is not None:
                             ordered.insert(idx_scan + 1, ordered.pop(j))
                             break
             idx_scan += 1
@@ -205,7 +236,7 @@ def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, process
         i = 0
         while i < len(ordered):
             f1 = ordered[i]
-            merged = _try_merge_pair(f1, ordered[i + 1], mentioned_entities) if i + 1 < len(ordered) else None
+            merged = _try_merge_pair(f1, ordered[i + 1], mentioned_entities, coord_with_fix=coord_with_fix) if i + 1 < len(ordered) else None
             if merged is not None:
                 sentence, agg_tid = merged
                 fids = list(dict.fromkeys([*f1['fact_ids'], *ordered[i + 1]['fact_ids']]))

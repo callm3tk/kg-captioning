@@ -26,6 +26,7 @@ class TestResearchDemo(unittest.TestCase):
             bundle = demo_service.run_k1_pipeline_for_graph(
                 raw_graph=raw_map[vid],
                 size=(vg_meta['width'], vg_meta['height']),
+                refinement_preset='S0',
             )
             k1 = bundle['k1_result']
             cli = cli_rows[vid]
@@ -35,7 +36,32 @@ class TestResearchDemo(unittest.TestCase):
             self.assertEqual(k1['uncovered_fact_ids'], cli['uncovered_fact_ids'])
             self.assertEqual(k1['applied_rules'], cli['applied_rules'])
             self.assertEqual(k1['generated_fragments'], cli['generated_fragments'])
+            self.assertTrue(bundle['is_experimental'])
+
+    def test_recommended_s5_demo_matches_cli_and_exposes_trace(self):
+        presets = demo_service.load_demo_presets()
+        raw_map = demo_service.load_demo_raw_map()
+        meta_map = demo_service.load_vg_metadata_map()
+        s5_path = demo_service.ROOT / 'data/processed/k1/selection_ablation/S5/k1_captions.jsonl'
+        with s5_path.open('rb') as f:
+            cli_s5 = {r['image_id']: r for r in map(json.loads, f)}
+
+        for entry in presets:
+            vid = entry['image_id']
+            vg_meta = meta_map[vid]
+            bundle = demo_service.run_k1_pipeline_for_graph(
+                raw_graph=raw_map[vid],
+                size=(vg_meta['width'], vg_meta['height']),
+            )
+            k1 = bundle['k1_result']
+            cli = cli_s5[vid]
+            self.assertEqual(k1['aggregated_caption'], cli['aggregated_caption'])
+            self.assertEqual(k1['generation_status'], cli['generation_status'])
+            self.assertEqual(k1['covered_fact_ids'], cli['covered_fact_ids'])
             self.assertFalse(bundle['is_experimental'])
+            if bundle['selected_facts'].get('selected_relations'):
+                self.assertIn('score_breakdown', bundle['selected_facts']['selected_relations'][0])
+                self.assertGreaterEqual(len(bundle['selected_facts'].get('candidate_trace') or []), 1)
 
     def test_experimental_or_and_custom_weights_in_memory(self):
         raw_map = demo_service.load_demo_raw_map()

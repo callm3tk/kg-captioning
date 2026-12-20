@@ -25,8 +25,8 @@ This repository implements the deterministic Knowledge Graph (KG) captioning sta
 | **Implemented** | Dataset Exploration & VG–COCO Alignment Audit | Streams 108,077 Visual Genome graphs and verifies 50,918 unique VG–COCO image pairs (`254,733` reference captions). |
 | **Implemented** | KG Template & Normalization | Normalizes objects, attributes, bounding boxes, and merges exact duplicate triples while preserving `sources[]`. |
 | **Implemented** | Object Ranking (`OR0–OR5`, `OR5I`) & Entity Dedup | Supports six baseline ranking variants plus heuristic `OR5I` and conservative coreference clustering. |
-| **Implemented** | Content Selection, 21 Templates, Aggregation (`K1_final`) | Action-aware salience selection, rule-based fragment realization, coreferent aggregation, pluralia-tantum & redundancy fixes. |
-| **Implemented** | Interactive Streamlit Research Demo (`Demo.cmd`) | Dual-pane VG bounding box and zoom/pan graph visualizer with in-memory ranking/selection inspection and isolated COCO tab. |
+| **Implemented** | Content Selection, 21 Templates, Aggregation (`K1_final` & Refined `S5`) | Action-aware salience selection, semantic redundancy & part-whole penalties (`S1–S4`), coordinated `with` aggregation (`S5`), pluralia-tantum & grounded surface lexical fixes. |
+| **Implemented** | Interactive Streamlit Research Demo (`Demo.cmd`) | Dual-pane VG bounding box and zoom/pan graph visualizer with `S0`/`S5` preset comparison, backend relationship score breakdowns, in-memory controls, and isolated COCO tab. |
 | **Planned Work** | LLM Refinement & Fact Verification | Post-K1 lexical/syntactic smoothing constrained by `fact_provenance`, plus offline MS COCO evaluation. Not yet implemented in this checkpoint. |
 
 ## 4. Architecture Diagram
@@ -52,6 +52,7 @@ Local research inputs under `data/raw/` (excluded from Git tracking via `.gitign
 - **Visual Genome (`scene_graphs.json`, `image_data.json`, `attributes.json`, `region_descriptions.json`, `region_graphs.json`):** `108,077` scene graphs (`3,802,374` normalized objects, `2,017,965` normalized unique relationships; `3,225` graphs have zero edges).
 - **MS COCO 2014 (`data/raw/coco/captions_train2014.json`, `captions_val2014.json`):** Isolated reference annotations paired uniquely with Visual Genome via `audit_vg_coco_ids.py` and `match_vg_coco.py` (`50,918` singleton VG–COCO images, `254,733` reference captions).
 - **Development Split (`dev_500`):** Fixed manifest of 500 `val2014` Visual Genome IDs in [dev_vg_ids.json](data/manifests/dev_vg_ids.json), passing only `image_id` integers to the pipeline.
+- **Independent Validation Split (`val_500`):** Fixed manifest of 500 singleton VG–COCO `train2014` IDs in [val_vg_ids.json](data/manifests/val_vg_ids.json) (`seed=20261214`), strictly disjoint from `dev_500`, `first_100`, case studies, and the `16,749` untouched `val2014` images reserved for final downstream evaluation.
 - **Technical Smoke Split (`first_100`):** First 100 normalized Visual Genome graphs ([data/processed/normalized/first_100](data/processed/normalized/first_100/summary.json)); lacks full unique COCO pairing and is used solely for pipeline verification.
 
 ## 6. Knowledge Graph Representation
@@ -73,7 +74,7 @@ Implemented in [scripts/kg_ranking.py](scripts/kg_ranking.py) (`schema_version="
 
 Implemented via `selection_mode='salience'` in [scripts/content_selection.py](scripts/content_selection.py):
 - Categorizes predicates semantically into `dynamic_action` (`6.0–6.9`, e.g., `eating`, `riding`, `playing`, `hitting`, `holding`), `posture_action` (`4.4`, e.g., `sitting`, `standing`), `apparel_state` (`3.6`, e.g., `wearing`), `specific_spatial` (`3.5`), `general_spatial` (`2.2`), and `possessive` (`1.5`).
-- Applies asymmetric anchor bonuses (`+1.5` when `primary_object_id` is the subject; `+0.7` if it is a foreground object; `0.0` if it is a background/scene object) and diversity adjustments across iterative selection up to `max_relations=3`.
+- Applies adaptive anchor bonuses and sequential diversity/redundancy controls (`S1–S4` in [scripts/content_selection.py](scripts/content_selection.py)): canonical semantic redundancy penalty separating attributes from core triples, diminishing-returns `part_whole` penalty (`2.2 * k`), predicate-adaptive and saturation-decayed primary bonus, and bounded information gain / entity-type diversity for non-dynamic scenes up to `max_relations=3`.
 
 ## 9. Entity Deduplication
 
@@ -170,7 +171,7 @@ Features: 11 curated Visual Genome presets ([reports/k1/gvhd_demo_examples.json]
 .\.venv\Scripts\python.exe -B -X utf8 -m unittest discover -s scripts -p "test*.py" -v
 ```
 
-Covers **39 automated unit & regression tests** across `test_alignment.py` (9), `test_kg_ranking.py` (8), `test_k1_pipeline.py` (13), `test_k1_improvements.py` (5, including mandatory regression VG `2410647` and distinct nearby person anti-merge tests), and `test_demo.py` (4).
+Covers **47 automated unit & regression tests** across `test_alignment.py` (9), `test_kg_ranking.py` (8), `test_k1_pipeline.py` (13), `test_k1_improvements.py` (5), `test_demo.py` (5, checking both `S0` and `S5` CLI parity), and `test_selection_refinement.py` (7, covering VG `2410647`, VG `2410985`, contrasting bears, front/rear motorcycle wheels, part-whole suppression, coordinated `with`, and `S0` backward compatibility).
 
 ## 17. Experimental Results (`dev_500` Ablation & `first_100_final`)
 
@@ -189,18 +190,29 @@ All figures below are **development-set diagnostic proxies** computed over the 5
 - **Selected Fact Coverage & Provenance:** `100%` (`2,456/2,456` facts in `K1_final`), `0` unsupported facts, `0` relationship direction errors.
 - **Clarification on metrics:** *Dynamic Action Selection* (`236/237`) and *Provenance Coverage* (`100%`) verify structural graph-to-caption faithfulness rather than human-judged caption accuracy or naturalness. In addition, the 4-character prefix realization check (`96.20%`) misses `ride` realized morphologically as `"is riding"` across 8 `dev_500` images, while `2326240` (`wall supporting kitchen`) is the single remaining unselected dynamic-action edge.
 
-See full analyses in [reports/k1/ablation_e0_e4_report.md](reports/k1/ablation_e0_e4_report.md), [reports/k1/final_implementation_report.md](reports/k1/final_implementation_report.md), and [reports/k1/final_error_analysis.md](reports/k1/final_error_analysis.md).
+See full analyses in [reports/k1/ablation_e0_e4_report.md](reports/k1/ablation_e0_e4_report.md), [reports/k1/semantic_redundancy_audit.md](reports/k1/semantic_redundancy_audit.md), and [reports/k1/content_selection_refinement.md](reports/k1/content_selection_refinement.md).
+
+### Content Selection Refinement Ablation (`S0–S5` on `dev_500` & Independent `val_500`)
+
+Starting from checkpoint `v0.1.0-k1` (`S0` = `K1_final`), cumulative refinements `S1–S5` were evaluated over `dev_500` (`497` valid, `484` edged, `237` dynamic-action) and verified on unseen `val_500` (`498` valid, `482` edged, `233` dynamic-action):
+
+| Config | Semantic Rel Dup (`same_subj`) ↓ | Unnatural `is with` ↓ | Grammar Err ↓ | Primary-Only Rate ↓ | Unique Entity Types ↑ | Dyn Action Selection ↑ | Unsup / Dir |
+|---|---|---|---|---|---|---|---|
+| `S0` (`dev_500`, `v0.1.0-k1`) | `30/497` (`8`) | `9/497` | `1/497` | `34.9%` (`169/484`) | `4.229` | `236/237` (`99.6%`) | `0 / 0` |
+| **`S5` (`dev_500`, Recommended)** | **`12/497` (`1`)** | **`0/497`** | **`0/497`** | **`14.1%` (`68/484`)** | **`4.494`** | **`237/237` (`100%`)** | **`0 / 0`** |
+| `val_S0` (`val_500`) | `24/498` (`8`) | `4/498` | `3/498` | `31.3%` (`151/482`) | `4.288` | `233/233` (`100%`) | `0 / 0` |
+| **`val_S5` (`val_500`)** | **`10/498` (`1`)** | **`0/498`** | **`2/498`** | **`15.1%` (`73/482`)** | **`4.537`** | **`233/233` (`100%`)** | **`0 / 0`** |
 
 ## 18. Current Limitations
 
-1. **Semantic Redundancy & Content Diversity in Static Scenes (e.g., VG `2410985`):** When an indoor static scene lacks dynamic action predicates, asymmetric anchor rewards for weak possessive predicates (`with`) plus modifier-sensitive surface signatures (`burner` vs `gas burner`) can select near-duplicate parts on the primary object (`stove`) instead of distributing relations across other salient entities (`refrigerator`, `plant`, `magnet`), while `special_mode='with'` blocks coordination (`"There is a white gas stove with a burner. The stove is with a gas burner."`).
-2. **Visual Genome Label & Predicate Noise:** Single-adjective nouns (`"black"`, `"purple"`, `"white"`) and fused multi-word predicates (`"holding consoles"`) in raw VG annotations pass verbatim into rule realizations because `K1` strictly prohibits inventing external facts.
-3. **Rule Coverage Boundaries:** `3/500` `dev_500` graphs are empty (`empty_graph`), and `12/497` non-empty images still trigger `TR_REL_FALLBACK` on rare VG predicates.
+1. **Visual Genome Label & Predicate Noise:** Single-adjective nouns (`"black"`, `"purple"`, `"white"`), fused compounds (`"holding consoles"`, `"stop light light"`, `"an owl face"` → `"An an owl face"`), and truncated prepositions (`"top of"` → `"is top of"`) pass into K1 because rules strictly prohibit inventing facts outside the KG.
+2. **Repeated Dynamic Instances in Homogeneous Scenes:** Images whose VG graphs exclusively depict identical repeated actions (e.g., VG `2357082`, multiple giraffes eating hay) retain faithful repeated patterns when no secondary scene event is annotated.
+3. **Rule Coverage Boundaries:** `3/500` `dev_500` graphs (`2/500` in `val_500`) are empty (`empty_graph`), and a small fraction of rare VG predicates fall back to `TR_REL_FALLBACK`.
 
 ## 19. Research Roadmap
 
-1. **Next Stage — Static-Scene Information Gain & Redundancy Control:** Address object-type diversity and `with`-clause coordination exposed by static-scene case studies such as VG `2410985`.
-2. **LLM Refinement (Planned):** Smooth rule-generated `K1_final` captions into fluent phrasing without adding entities, attributes, or relationships absent from `selected_facts`.
+1. **Completed:** Object Ranking (`OR5I`) + Entity Deduplication + Content Selection Refinement (`S1–S4`) + Coordinated `with` Aggregation & Surface Lexical Fix (`S5`) verified across `dev_500` and independent `val_500`.
+2. **LLM Refinement (Planned):** Smooth rule-generated K1 captions into fluent phrasing without adding entities, attributes, or relationships absent from `selected_facts`.
 3. **Fact Verification & Offline MS COCO Evaluation (Planned):** Verify post-LLM outputs against `fact_provenance` and evaluate `K1` vs refined captions over the `50,918` aligned VG–COCO image pairs.
 
 ## 20. References
@@ -209,3 +221,5 @@ See full analyses in [reports/k1/ablation_e0_e4_report.md](reports/k1/ablation_e
 - **Berg et al. (2012):** *Understanding and Predicting Importance in Images*, CVPR ([paper](https://acberg.com/papers/cvpr12_importance.pdf)) — basis for geometric area and center priors.
 - **Elliott & Keller (2013):** *Image Description using Visual Dependency Representations*, EMNLP ([paper](https://aclanthology.org/D13-1128/)) — separation of content selection over visual dependencies from template realization.
 - **Chen et al. (2020):** *Say As You Wish: Fine-grained Control of Image Caption Generation with Abstract Scene Graphs*, CVPR ([paper](https://openaccess.thecvf.com/content_CVPR_2020/papers/Chen_Say_As_You_Wish_Fine-Grained_Control_of_Image_Caption_Generation_CVPR_2020_paper.pdf)) — graph connectivity and role control over scene graphs.
+- **Dale & Reiter (1995):** *Computational Interpretations of the Gricean Maxims in the Generation of Referring Expressions*, Cognitive Science 19(2), DOI: [10.1016/0364-0213(95)90018-7](https://doi.org/10.1016/0364-0213(95)90018-7) — information-parsimony basis for semantic redundancy filtering.
+- **Carbonell & Goldstein (1998):** *The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries*, SIGIR '98, DOI: [10.1145/290941.291025](https://doi.org/10.1145/290941.291025) — marginal relevance principle motivating sequential diversity and novelty scoring.

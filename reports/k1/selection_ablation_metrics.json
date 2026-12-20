@@ -1,0 +1,1215 @@
+{
+  "dev_500": {
+    "S0": {
+      "config": "S0",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 9.178,
+        "avg_caption_words": 20.167,
+        "avg_selected_relationships": 2.833
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 30,
+        "B_rate_ok": 0.0604,
+        "B_same_subj_same_pred_obj_lbl": 8,
+        "C_repeated_pattern": 203,
+        "C_rate_ok": 0.4085,
+        "D_attr_redundancy": 4,
+        "E_sentence_redundancy": 10,
+        "E_rate_ok": 0.0201,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.6281,
+        "mean_unique_entity_type_count": 4.2293,
+        "mean_unique_predicate_count": 2.4008,
+        "mean_primary_object_rel_ratio": 0.6636,
+        "primary_only_count": 169,
+        "primary_only_rate": 0.3492,
+        "mean_top3_object_coverage": 0.6446,
+        "mean_top5_object_coverage": 0.5356,
+        "mean_non_primary_rel_ratio": 0.3364,
+        "repeated_object_label_rate": 0.3099,
+        "improvable_diversity_count": 80,
+        "improvable_diversity_rate": 0.1653
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 236,
+        "dynamic_action_selection_rate": 0.9958,
+        "dynamic_action_realized_4char": 228,
+        "dynamic_action_realization_4char_rate": 0.962,
+        "dynamic_action_realized_morph": 236,
+        "dynamic_action_realization_morph_rate": 0.9958,
+        "background_primary_count": 4,
+        "background_primary_rate": 0.008,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": [
+          2326240
+        ]
+      },
+      "language": {
+        "repeated_subject_count": 88,
+        "repeated_subject_rate": 0.1771,
+        "repeated_sentence_count": 10,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 9,
+        "unnatural_with_rate": 0.0181,
+        "aggregation_success_count": 133,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2806,
+        "mean_fragment_count": 2.859,
+        "mean_sentence_count": 2.596,
+        "is_with_samples": [
+          [
+            2321076,
+            "A brown calf is standing on green grass. The calf is standing beside water. The calf is with big ears."
+          ],
+          [
+            2341383,
+            "A wooden bench is near a tan tower. A pointy postmodern clock tower is attached to a church. The tower is with a clock."
+          ],
+          [
+            2346177,
+            "A second car is on a long gray train. The train is with a yellow face. A third car is on the train."
+          ],
+          [
+            2349545,
+            "There is a perched alone bird with a yellow wing. The bird is with a black belly. A red mane is on the bird."
+          ],
+          [
+            2352557,
+            "Vases are on a clear glass table. The vases are with items. A pink chair is near the table."
+          ],
+          [
+            2369442,
+            "A boy is holding a white controller and wearing a red tshirt. The boy is with eyeglasses."
+          ],
+          [
+            2378083,
+            "A tv is above a black piano. The black piano is with white keys. The tv is mounted on a wall."
+          ],
+          [
+            2381242,
+            "Cabinets are under a white ceramic sink. A small white box is on a counter. The cabinets are with silver handles."
+          ],
+          [
+            2414669,
+            "There is a large brown bear with a walking small bear. The bear is with a standing dark brown bear."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S1": {
+      "config": "S1",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 11.264,
+        "avg_caption_words": 20.163,
+        "avg_selected_relationships": 2.833
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 12,
+        "B_rate_ok": 0.0241,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 195,
+        "C_rate_ok": 0.3924,
+        "D_attr_redundancy": 4,
+        "E_sentence_redundancy": 8,
+        "E_rate_ok": 0.0161,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.6446,
+        "mean_unique_entity_type_count": 4.2707,
+        "mean_unique_predicate_count": 2.4277,
+        "mean_primary_object_rel_ratio": 0.6615,
+        "primary_only_count": 164,
+        "primary_only_rate": 0.3388,
+        "mean_top3_object_coverage": 0.6488,
+        "mean_top5_object_coverage": 0.5397,
+        "mean_non_primary_rel_ratio": 0.3385,
+        "repeated_object_label_rate": 0.2872,
+        "improvable_diversity_count": 64,
+        "improvable_diversity_rate": 0.1322
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 236,
+        "dynamic_action_selection_rate": 0.9958,
+        "dynamic_action_realized_4char": 228,
+        "dynamic_action_realization_4char_rate": 0.962,
+        "dynamic_action_realized_morph": 236,
+        "dynamic_action_realization_morph_rate": 0.9958,
+        "background_primary_count": 4,
+        "background_primary_rate": 0.008,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": [
+          2326240
+        ]
+      },
+      "language": {
+        "repeated_subject_count": 90,
+        "repeated_subject_rate": 0.1811,
+        "repeated_sentence_count": 8,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 10,
+        "unnatural_with_rate": 0.0201,
+        "aggregation_success_count": 133,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2806,
+        "mean_fragment_count": 2.859,
+        "mean_sentence_count": 2.596,
+        "is_with_samples": [
+          [
+            2321076,
+            "A brown calf is standing on green grass. The calf is standing beside water. The calf is with big ears."
+          ],
+          [
+            2341383,
+            "A wooden bench is near a tan tower. A pointy postmodern clock tower is attached to a church. The tower is with a clock."
+          ],
+          [
+            2346177,
+            "A second car is on a long gray train. The train is with a yellow face. A third car is on the train."
+          ],
+          [
+            2349545,
+            "There is a perched alone bird with a yellow wing. The bird is with a black belly. A red mane is on the bird."
+          ],
+          [
+            2352557,
+            "Vases are on a clear glass table. The vases are with items. A pink chair is near the table."
+          ],
+          [
+            2369442,
+            "A boy is holding a white controller and wearing a red tshirt. The boy is with eyeglasses."
+          ],
+          [
+            2370718,
+            "A cable box is sitting on top of a large black tv on a black tv stand. The tv is with a spongebob."
+          ],
+          [
+            2378083,
+            "A tv is above a black piano. The black piano is with white keys. The tv is mounted on a wall."
+          ],
+          [
+            2381242,
+            "Cabinets are under a white ceramic sink. A small white box is on a counter. The cabinets are with silver handles."
+          ],
+          [
+            2414669,
+            "There is a large brown bear with a walking small bear. The bear is with a standing dark brown bear."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S2": {
+      "config": "S2",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 19.843,
+        "avg_caption_words": 20.171,
+        "avg_selected_relationships": 2.833
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 12,
+        "B_rate_ok": 0.0241,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 194,
+        "C_rate_ok": 0.3903,
+        "D_attr_redundancy": 4,
+        "E_sentence_redundancy": 8,
+        "E_rate_ok": 0.0161,
+        "F_part_whole_multi": 3,
+        "F_part_whole_overdesc": 3,
+        "F_overdesc_rate_ok": 0.006
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.6488,
+        "mean_unique_entity_type_count": 4.2748,
+        "mean_unique_predicate_count": 2.4298,
+        "mean_primary_object_rel_ratio": 0.6601,
+        "primary_only_count": 163,
+        "primary_only_rate": 0.3368,
+        "mean_top3_object_coverage": 0.6508,
+        "mean_top5_object_coverage": 0.541,
+        "mean_non_primary_rel_ratio": 0.3399,
+        "repeated_object_label_rate": 0.2872,
+        "improvable_diversity_count": 62,
+        "improvable_diversity_rate": 0.1281
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 236,
+        "dynamic_action_selection_rate": 0.9958,
+        "dynamic_action_realized_4char": 228,
+        "dynamic_action_realization_4char_rate": 0.962,
+        "dynamic_action_realized_morph": 236,
+        "dynamic_action_realization_morph_rate": 0.9958,
+        "background_primary_count": 4,
+        "background_primary_rate": 0.008,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": [
+          2326240
+        ]
+      },
+      "language": {
+        "repeated_subject_count": 90,
+        "repeated_subject_rate": 0.1811,
+        "repeated_sentence_count": 8,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 9,
+        "unnatural_with_rate": 0.0181,
+        "aggregation_success_count": 132,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2785,
+        "mean_fragment_count": 2.859,
+        "mean_sentence_count": 2.598,
+        "is_with_samples": [
+          [
+            2321076,
+            "A brown calf is standing on green grass. The calf is standing beside water. The calf is with big ears."
+          ],
+          [
+            2341383,
+            "A wooden bench is near a tan tower. A pointy postmodern clock tower is attached to a church. The tower is with a clock."
+          ],
+          [
+            2346177,
+            "A second car is on a long gray train. The train is with a yellow face. A third car is on the train."
+          ],
+          [
+            2352557,
+            "Vases are on a clear glass table. The vases are with items. A pink chair is near the table."
+          ],
+          [
+            2369442,
+            "A boy is holding a white controller and wearing a red tshirt. The boy is with eyeglasses."
+          ],
+          [
+            2370718,
+            "A cable box is sitting on top of a large black tv on a black tv stand. The tv is with a spongebob."
+          ],
+          [
+            2378083,
+            "A tv is above a black piano. The black piano is with white keys. The tv is mounted on a wall."
+          ],
+          [
+            2381242,
+            "Cabinets are under a white ceramic sink. A small white box is on a counter. The cabinets are with silver handles."
+          ],
+          [
+            2414669,
+            "There is a large brown bear with a walking small bear. The bear is with a standing dark brown bear."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S3": {
+      "config": "S3",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 11.275,
+        "avg_caption_words": 20.493,
+        "avg_selected_relationships": 2.833
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 14,
+        "B_rate_ok": 0.0282,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 188,
+        "C_rate_ok": 0.3783,
+        "D_attr_redundancy": 5,
+        "E_sentence_redundancy": 8,
+        "E_rate_ok": 0.0161,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.7955,
+        "mean_unique_entity_type_count": 4.3719,
+        "mean_unique_predicate_count": 2.4525,
+        "mean_primary_object_rel_ratio": 0.5795,
+        "primary_only_count": 91,
+        "primary_only_rate": 0.188,
+        "mean_top3_object_coverage": 0.6722,
+        "mean_top5_object_coverage": 0.5612,
+        "mean_non_primary_rel_ratio": 0.4205,
+        "repeated_object_label_rate": 0.3244,
+        "improvable_diversity_count": 52,
+        "improvable_diversity_rate": 0.1074
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 237,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 229,
+        "dynamic_action_realization_4char_rate": 0.9662,
+        "dynamic_action_realized_morph": 237,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 7,
+        "background_primary_rate": 0.0141,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 75,
+        "repeated_subject_rate": 0.1509,
+        "repeated_sentence_count": 8,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 4,
+        "unnatural_with_rate": 0.008,
+        "aggregation_success_count": 109,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.23,
+        "mean_fragment_count": 2.859,
+        "mean_sentence_count": 2.644,
+        "is_with_samples": [
+          [
+            2349545,
+            "A red mane is on a perched alone bird. The mane is on a head. The bird is with a yellow wing."
+          ],
+          [
+            2369442,
+            "A boy is holding a white controller and wearing a red tshirt. The boy is with eyeglasses."
+          ],
+          [
+            2381242,
+            "Cabinets are under a white ceramic sink. A small white box is on a counter. The cabinets are with silver handles."
+          ],
+          [
+            2414669,
+            "There is a large brown bear with a walking small bear. The bear is with a standing dark brown bear."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S4": {
+      "config": "S4",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 14.752,
+        "avg_caption_words": 20.614,
+        "avg_selected_relationships": 2.831
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 12,
+        "B_rate_ok": 0.0241,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 179,
+        "C_rate_ok": 0.3602,
+        "D_attr_redundancy": 5,
+        "E_sentence_redundancy": 7,
+        "E_rate_ok": 0.0141,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.9483,
+        "mean_unique_entity_type_count": 4.4938,
+        "mean_unique_predicate_count": 2.4773,
+        "mean_primary_object_rel_ratio": 0.5441,
+        "primary_only_count": 68,
+        "primary_only_rate": 0.1405,
+        "mean_top3_object_coverage": 0.697,
+        "mean_top5_object_coverage": 0.5914,
+        "mean_non_primary_rel_ratio": 0.4559,
+        "repeated_object_label_rate": 0.345,
+        "improvable_diversity_count": 33,
+        "improvable_diversity_rate": 0.0682
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 237,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 229,
+        "dynamic_action_realization_4char_rate": 0.9662,
+        "dynamic_action_realized_morph": 237,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 7,
+        "background_primary_rate": 0.0141,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 67,
+        "repeated_subject_rate": 0.1348,
+        "repeated_sentence_count": 7,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 3,
+        "unnatural_with_rate": 0.006,
+        "aggregation_success_count": 98,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2068,
+        "mean_fragment_count": 2.857,
+        "mean_sentence_count": 2.664,
+        "is_with_samples": [
+          [
+            2349545,
+            "A red mane is on a perched alone bird. The bird is with a yellow wing. A red bird has a red head."
+          ],
+          [
+            2381242,
+            "Cabinets are under a white ceramic sink. A small white box is on a counter. The cabinets are with silver handles."
+          ],
+          [
+            2414669,
+            "There is a large brown bear with a walking small bear. The bear is with a standing dark brown bear."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S5_agg_only": {
+      "config": "S5_agg_only",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 10.528,
+        "avg_caption_words": 20.596,
+        "avg_selected_relationships": 2.831
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 12,
+        "B_rate_ok": 0.0241,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 179,
+        "C_rate_ok": 0.3602,
+        "D_attr_redundancy": 5,
+        "E_sentence_redundancy": 7,
+        "E_rate_ok": 0.0141,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.9483,
+        "mean_unique_entity_type_count": 4.4938,
+        "mean_unique_predicate_count": 2.4773,
+        "mean_primary_object_rel_ratio": 0.5441,
+        "primary_only_count": 68,
+        "primary_only_rate": 0.1405,
+        "mean_top3_object_coverage": 0.697,
+        "mean_top5_object_coverage": 0.5914,
+        "mean_non_primary_rel_ratio": 0.4559,
+        "repeated_object_label_rate": 0.345,
+        "improvable_diversity_count": 33,
+        "improvable_diversity_rate": 0.0682
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 237,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 229,
+        "dynamic_action_realization_4char_rate": 0.9662,
+        "dynamic_action_realized_morph": 237,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 7,
+        "background_primary_rate": 0.0141,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 66,
+        "repeated_subject_rate": 0.1328,
+        "repeated_sentence_count": 7,
+        "grammar_errors": 1,
+        "grammar_error_rate": 0.002,
+        "unnatural_with_count": 0,
+        "unnatural_with_rate": 0.0,
+        "aggregation_success_count": 101,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2131,
+        "mean_fragment_count": 2.857,
+        "mean_sentence_count": 2.658,
+        "is_with_samples": [],
+        "grammar_err_samples": [
+          [
+            2376335,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A sign is casting a shadow. Lines are painted on a road. A green white. sign is on a red lettering. stop sign."
+          ]
+        ]
+      }
+    },
+    "S5": {
+      "config": "S5",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 497,
+        "empty_graphs": 3,
+        "schema_errors": 0,
+        "avg_time_ms": 9.582,
+        "avg_caption_words": 20.596,
+        "avg_selected_relationships": 2.831
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 12,
+        "B_rate_ok": 0.0241,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 179,
+        "C_rate_ok": 0.3602,
+        "D_attr_redundancy": 5,
+        "E_sentence_redundancy": 7,
+        "E_rate_ok": 0.0141,
+        "F_part_whole_multi": 5,
+        "F_part_whole_overdesc": 5,
+        "F_overdesc_rate_ok": 0.0101
+      },
+      "diversity": {
+        "edged_denom": 484,
+        "mean_unique_entity_count": 4.9483,
+        "mean_unique_entity_type_count": 4.4938,
+        "mean_unique_predicate_count": 2.4773,
+        "mean_primary_object_rel_ratio": 0.5441,
+        "primary_only_count": 68,
+        "primary_only_rate": 0.1405,
+        "mean_top3_object_coverage": 0.697,
+        "mean_top5_object_coverage": 0.5914,
+        "mean_non_primary_rel_ratio": 0.4559,
+        "repeated_object_label_rate": 0.345,
+        "improvable_diversity_count": 33,
+        "improvable_diversity_rate": 0.0682
+      },
+      "preservation": {
+        "dyn_denom": 237,
+        "dynamic_action_selected": 237,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 229,
+        "dynamic_action_realization_4char_rate": 0.9662,
+        "dynamic_action_realized_morph": 237,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 7,
+        "background_primary_rate": 0.0141,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 66,
+        "repeated_subject_rate": 0.1328,
+        "repeated_sentence_count": 7,
+        "grammar_errors": 0,
+        "grammar_error_rate": 0.0,
+        "unnatural_with_count": 0,
+        "unnatural_with_rate": 0.0,
+        "aggregation_success_count": 101,
+        "multi_rel_count": 474,
+        "aggregation_success_rate": 0.2131,
+        "mean_fragment_count": 2.857,
+        "mean_sentence_count": 2.654,
+        "is_with_samples": [],
+        "grammar_err_samples": []
+      }
+    }
+  },
+  "dev_regressions_vs_S0": {
+    "S1": {
+      "counts": {
+        "caption_changed": 24,
+        "primary_changed": 0,
+        "selected_facts_changed": 25,
+        "redundancy_decreased": 17
+      },
+      "outcomes_proxy": {
+        "unchanged": 476,
+        "improved_proxy": 17,
+        "requires_inspection": 7
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [],
+      "degraded_ids": [],
+      "inspect_ids": [
+        2347052,
+        2354363,
+        2357082,
+        2360526,
+        2368708,
+        2370718,
+        2406937
+      ]
+    },
+    "S2": {
+      "counts": {
+        "caption_changed": 27,
+        "primary_changed": 0,
+        "selected_facts_changed": 28,
+        "redundancy_decreased": 19,
+        "language_improved": 1
+      },
+      "outcomes_proxy": {
+        "unchanged": 473,
+        "improved_proxy": 19,
+        "requires_inspection": 8
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [],
+      "degraded_ids": [],
+      "inspect_ids": [
+        2347052,
+        2354363,
+        2357082,
+        2360526,
+        2368708,
+        2370718,
+        2402294,
+        2406937
+      ]
+    },
+    "S3": {
+      "counts": {
+        "caption_changed": 189,
+        "primary_changed": 30,
+        "selected_facts_changed": 195,
+        "redundancy_decreased": 17,
+        "language_improved": 5,
+        "dynamic_action_gained": 1,
+        "redundancy_increased": 3
+      },
+      "outcomes_proxy": {
+        "unchanged": 311,
+        "requires_inspection": 156,
+        "improved_proxy": 23,
+        "mixed_proxy": 7,
+        "potentially_degraded_proxy": 3
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [
+        2326240
+      ],
+      "degraded_ids": [
+        2368105,
+        2396789,
+        2409653
+      ],
+      "inspect_ids": [
+        150324,
+        285942,
+        712952,
+        713644,
+        1159887,
+        1592360,
+        1593147,
+        2315623,
+        2315818,
+        2316341,
+        2316800,
+        2317764,
+        2319715,
+        2319975,
+        2321514,
+        2321710,
+        2322129,
+        2323372,
+        2323790,
+        2325786
+      ]
+    },
+    "S4": {
+      "counts": {
+        "caption_changed": 255,
+        "primary_changed": 30,
+        "selected_facts_changed": 261,
+        "redundancy_decreased": 19,
+        "coverage_or_rels_decreased_without_red_drop": 1,
+        "language_improved": 6,
+        "dynamic_action_gained": 1,
+        "redundancy_increased": 3
+      },
+      "outcomes_proxy": {
+        "unchanged": 245,
+        "requires_inspection": 218,
+        "improved_proxy": 26,
+        "mixed_proxy": 8,
+        "potentially_degraded_proxy": 3
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [
+        2326240
+      ],
+      "degraded_ids": [
+        2355948,
+        2396789,
+        2409653
+      ],
+      "inspect_ids": [
+        150324,
+        285942,
+        712952,
+        713359,
+        713644,
+        1159450,
+        1159887,
+        1592360,
+        1593147,
+        2315623,
+        2316800,
+        2317302,
+        2317764,
+        2318775,
+        2318978,
+        2319715,
+        2319975,
+        2320187,
+        2320585,
+        2320800
+      ]
+    },
+    "S5_agg_only": {
+      "counts": {
+        "caption_changed": 257,
+        "primary_changed": 30,
+        "selected_facts_changed": 261,
+        "redundancy_decreased": 19,
+        "coverage_or_rels_decreased_without_red_drop": 1,
+        "language_improved": 9,
+        "dynamic_action_gained": 1,
+        "redundancy_increased": 3
+      },
+      "outcomes_proxy": {
+        "unchanged": 243,
+        "requires_inspection": 217,
+        "improved_proxy": 29,
+        "mixed_proxy": 8,
+        "potentially_degraded_proxy": 3
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [
+        2326240
+      ],
+      "degraded_ids": [
+        2355948,
+        2396789,
+        2409653
+      ],
+      "inspect_ids": [
+        150324,
+        285942,
+        712952,
+        713359,
+        713644,
+        1159450,
+        1159887,
+        1592360,
+        1593147,
+        2315623,
+        2316800,
+        2317302,
+        2317764,
+        2318775,
+        2318978,
+        2319715,
+        2319975,
+        2320187,
+        2320585,
+        2320800
+      ]
+    },
+    "S5": {
+      "counts": {
+        "caption_changed": 258,
+        "primary_changed": 30,
+        "selected_facts_changed": 261,
+        "redundancy_decreased": 19,
+        "coverage_or_rels_decreased_without_red_drop": 1,
+        "language_improved": 10,
+        "dynamic_action_gained": 1,
+        "redundancy_increased": 3
+      },
+      "outcomes_proxy": {
+        "unchanged": 242,
+        "requires_inspection": 217,
+        "improved_proxy": 30,
+        "mixed_proxy": 8,
+        "potentially_degraded_proxy": 3
+      },
+      "dyn_lost_ids": [],
+      "dyn_gained_ids": [
+        2326240
+      ],
+      "degraded_ids": [
+        2355948,
+        2396789,
+        2409653
+      ],
+      "inspect_ids": [
+        150324,
+        285942,
+        712952,
+        713359,
+        713644,
+        1159450,
+        1159887,
+        1592360,
+        1593147,
+        2315623,
+        2316800,
+        2317302,
+        2317764,
+        2318775,
+        2318978,
+        2319715,
+        2319975,
+        2320187,
+        2320585,
+        2320800
+      ]
+    }
+  },
+  "val_500": {
+    "val_S0": {
+      "config": "val_S0",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 498,
+        "empty_graphs": 2,
+        "schema_errors": 0,
+        "avg_time_ms": 9.066,
+        "avg_caption_words": 19.823,
+        "avg_selected_relationships": 2.7912
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 24,
+        "B_rate_ok": 0.0482,
+        "B_same_subj_same_pred_obj_lbl": 8,
+        "C_repeated_pattern": 215,
+        "C_rate_ok": 0.4317,
+        "D_attr_redundancy": 8,
+        "E_sentence_redundancy": 8,
+        "E_rate_ok": 0.0161,
+        "F_part_whole_multi": 13,
+        "F_part_whole_overdesc": 13,
+        "F_overdesc_rate_ok": 0.0261
+      },
+      "diversity": {
+        "edged_denom": 482,
+        "mean_unique_entity_count": 4.6494,
+        "mean_unique_entity_type_count": 4.2884,
+        "mean_unique_predicate_count": 2.3506,
+        "mean_primary_object_rel_ratio": 0.639,
+        "primary_only_count": 151,
+        "primary_only_rate": 0.3133,
+        "mean_top3_object_coverage": 0.6528,
+        "mean_top5_object_coverage": 0.544,
+        "mean_non_primary_rel_ratio": 0.361,
+        "repeated_object_label_rate": 0.2863,
+        "improvable_diversity_count": 84,
+        "improvable_diversity_rate": 0.1743
+      },
+      "preservation": {
+        "dyn_denom": 233,
+        "dynamic_action_selected": 233,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 227,
+        "dynamic_action_realization_4char_rate": 0.9742,
+        "dynamic_action_realized_morph": 233,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 13,
+        "background_primary_rate": 0.0261,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 70,
+        "repeated_subject_rate": 0.1406,
+        "repeated_sentence_count": 8,
+        "grammar_errors": 3,
+        "grammar_error_rate": 0.006,
+        "unnatural_with_count": 4,
+        "unnatural_with_rate": 0.008,
+        "aggregation_success_count": 126,
+        "multi_rel_count": 464,
+        "aggregation_success_rate": 0.2716,
+        "mean_fragment_count": 2.823,
+        "mean_sentence_count": 2.57,
+        "is_with_samples": [
+          [
+            2316007,
+            "Gravel is near a silver metal train. The train is with a train door. A red light is on a train."
+          ],
+          [
+            2324221,
+            "A woman is wearing a white athletic dress. A girl is in white shoes. The girl is with dark brown hair."
+          ],
+          [
+            2324486,
+            "Alot luggage is on the back of a small blue truck. The truck is with a red suitcase. Suitcases are in the truck."
+          ],
+          [
+            2380723,
+            "A pizza is on a round white plate. Melted cheese is on the pizza. The pizza is with a curled pepperoni."
+          ]
+        ],
+        "grammar_err_samples": [
+          [
+            2339130,
+            [
+              "double_article"
+            ],
+            "A colorful red kite is in the blue sky. An an owl face is on a face kite. The kite is in the sky."
+          ],
+          [
+            2346905,
+            [
+              "double_article"
+            ],
+            "A red non traditional stop sign is mounted on a pole. The stop sign is near a street. An an advertisement sign is attached to a wooden post."
+          ],
+          [
+            2415123,
+            [
+              "mid_sentence_period_in_np"
+            ],
+            "A skiing. skiing man is holding poles and wearing pants. Hands are holding the poles."
+          ]
+        ]
+      }
+    },
+    "val_S5": {
+      "config": "val_S5",
+      "reliability": {
+        "total_images": 500,
+        "successful_captions": 498,
+        "empty_graphs": 2,
+        "schema_errors": 0,
+        "avg_time_ms": 15.666,
+        "avg_caption_words": 20.265,
+        "avg_selected_relationships": 2.7871
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "B_semantic_rel_dup": 10,
+        "B_rate_ok": 0.0201,
+        "B_same_subj_same_pred_obj_lbl": 1,
+        "C_repeated_pattern": 206,
+        "C_rate_ok": 0.4137,
+        "D_attr_redundancy": 7,
+        "E_sentence_redundancy": 7,
+        "E_rate_ok": 0.0141,
+        "F_part_whole_multi": 2,
+        "F_part_whole_overdesc": 2,
+        "F_overdesc_rate_ok": 0.004
+      },
+      "diversity": {
+        "edged_denom": 482,
+        "mean_unique_entity_count": 4.9357,
+        "mean_unique_entity_type_count": 4.5373,
+        "mean_unique_predicate_count": 2.3817,
+        "mean_primary_object_rel_ratio": 0.5308,
+        "primary_only_count": 73,
+        "primary_only_rate": 0.1515,
+        "mean_top3_object_coverage": 0.7019,
+        "mean_top5_object_coverage": 0.5887,
+        "mean_non_primary_rel_ratio": 0.4692,
+        "repeated_object_label_rate": 0.3112,
+        "improvable_diversity_count": 31,
+        "improvable_diversity_rate": 0.0643
+      },
+      "preservation": {
+        "dyn_denom": 233,
+        "dynamic_action_selected": 233,
+        "dynamic_action_selection_rate": 1.0,
+        "dynamic_action_realized_4char": 227,
+        "dynamic_action_realization_4char_rate": 0.9742,
+        "dynamic_action_realized_morph": 233,
+        "dynamic_action_realization_morph_rate": 1.0,
+        "background_primary_count": 16,
+        "background_primary_rate": 0.0321,
+        "selected_fact_coverage": 1.0,
+        "unsupported_facts": 0,
+        "relationship_direction_errors": 0,
+        "provenance_coverage": 1.0,
+        "dyn_missed_ids": []
+      },
+      "language": {
+        "repeated_subject_count": 51,
+        "repeated_subject_rate": 0.1024,
+        "repeated_sentence_count": 7,
+        "grammar_errors": 2,
+        "grammar_error_rate": 0.004,
+        "unnatural_with_count": 0,
+        "unnatural_with_rate": 0.0,
+        "aggregation_success_count": 83,
+        "multi_rel_count": 464,
+        "aggregation_success_rate": 0.1789,
+        "mean_fragment_count": 2.819,
+        "mean_sentence_count": 2.653,
+        "is_with_samples": [],
+        "grammar_err_samples": [
+          [
+            2339130,
+            [
+              "double_article"
+            ],
+            "An an owl face is on a face kite. A colorful red kite is in the blue sky."
+          ],
+          [
+            2346905,
+            [
+              "double_article"
+            ],
+            "A red non traditional stop sign is mounted on a pole. An an advertisement sign is attached to a wooden post. A mirror is on the side of a parked white car."
+          ]
+        ]
+      }
+    }
+  },
+  "val_regression_S0_vs_S5": {
+    "counts": {
+      "caption_changed": 235,
+      "primary_changed": 30,
+      "selected_facts_changed": 243,
+      "redundancy_decreased": 25,
+      "language_improved": 5,
+      "redundancy_increased": 2,
+      "coverage_or_rels_decreased_without_red_drop": 1
+    },
+    "outcomes_proxy": {
+      "unchanged": 265,
+      "requires_inspection": 195,
+      "improved_proxy": 29,
+      "mixed_proxy": 9,
+      "potentially_degraded_proxy": 2
+    },
+    "dyn_lost_ids": [],
+    "dyn_gained_ids": [],
+    "degraded_ids": [
+      2337851,
+      2405919
+    ],
+    "inspect_ids": [
+      286051,
+      498180,
+      713024,
+      713126,
+      713211,
+      1592805,
+      2315430,
+      2315528,
+      2315920,
+      2316799,
+      2317161,
+      2317688,
+      2318355,
+      2318367,
+      2319517,
+      2320027,
+      2321764,
+      2321818,
+      2321912,
+      2321923
+    ]
+  }
+}

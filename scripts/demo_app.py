@@ -17,7 +17,9 @@ from demo_service import (  # noqa: E402
     OFFICIAL_GRAMMAR_FIX,
     OFFICIAL_MAX_RELATIONS,
     OFFICIAL_METHOD,
+    OFFICIAL_REFINEMENT_PRESET,
     OFFICIAL_SELECTION_MODE,
+    REFINEMENT_PRESETS,
     build_export_payload,
     find_normalized_graph,
     find_raw_graph,
@@ -144,6 +146,18 @@ def _reset_official_controls():
     st.session_state['selection_mode'] = OFFICIAL_SELECTION_MODE
     st.session_state['grammar_fix'] = OFFICIAL_GRAMMAR_FIX
     st.session_state['max_relations'] = OFFICIAL_MAX_RELATIONS
+    st.session_state['refinement_preset'] = OFFICIAL_REFINEMENT_PRESET
+    _apply_refinement_preset(OFFICIAL_REFINEMENT_PRESET)
+
+
+def _apply_refinement_preset(preset_key):
+    cfg = REFINEMENT_PRESETS[preset_key]
+    st.session_state['sem_red_pen'] = cfg['semantic_redundancy_penalty']
+    st.session_state['pw_pen'] = cfg['part_whole_penalty']
+    st.session_state['adaptive_bon'] = cfg['adaptive_primary_bonus']
+    st.session_state['div_gain'] = cfg['diversity_gain']
+    st.session_state['coord_with_fix'] = cfg['coord_with_fix']
+    st.session_state['lexical_fix'] = cfg['lexical_fix']
 
 
 def main():
@@ -181,6 +195,9 @@ def main():
         if st.button('Nạp ví dụ đã chọn', width='stretch'):
             st.session_state['active_image_id'] = chosen_preset
             st.session_state['trace_oid'] = None
+        if st.button('Nạp VG 2410985 (Case Study S0 vs S5)', width='stretch'):
+            st.session_state['active_image_id'] = 2410985
+            st.session_state['trace_oid'] = None
 
         st.markdown('**2. Tìm theo VG Image ID (108.077 ảnh)**')
         search_col1, search_col2 = st.columns([2, 1])
@@ -196,7 +213,38 @@ def main():
                     st.error('Vui lòng nhập số nguyên hợp lệ.')
 
         st.divider()
-        st.markdown('**3. Object Ranking & Selection (Thử nghiệm In-memory)**')
+        st.markdown('**3. Cấu hình K1 Content Selection (S0–S5)**')
+        preset_options = ['S5', 'S0'] if not is_tech else ['S5', 'S0', 'S1', 'S2', 'S3', 'S4']
+        cur_p = st.session_state.get('refinement_preset', OFFICIAL_REFINEMENT_PRESET)
+        if cur_p not in preset_options:
+            cur_p = 'S5'
+        chosen_p = st.selectbox(
+            'Chế độ K1',
+            options=preset_options,
+            index=preset_options.index(cur_p),
+            format_func=lambda k: REFINEMENT_PRESETS[k]['label'],
+        )
+        if chosen_p != st.session_state.get('refinement_preset'):
+            st.session_state['refinement_preset'] = chosen_p
+            _apply_refinement_preset(chosen_p)
+
+        if is_tech:
+            sem_red_pen = st.checkbox('S1: Semantic Redundancy Penalty', key='sem_red_pen')
+            pw_pen = st.checkbox('S2: Part-Whole Repetition Penalty', key='pw_pen')
+            adaptive_bon = st.checkbox('S3: Adaptive Primary Bonus', key='adaptive_bon')
+            div_gain = st.checkbox('S4: Entity Diversity & Information Gain', key='div_gain')
+            coord_with_fix = st.checkbox('S5: Coordinated with Aggregation', key='coord_with_fix')
+            lexical_fix = st.checkbox('S5: Grounded Surface Lexical Fix', key='lexical_fix')
+        else:
+            sem_red_pen = st.session_state['sem_red_pen']
+            pw_pen = st.session_state['pw_pen']
+            adaptive_bon = st.session_state['adaptive_bon']
+            div_gain = st.session_state['div_gain']
+            coord_with_fix = st.session_state['coord_with_fix']
+            lexical_fix = st.session_state['lexical_fix']
+
+        st.divider()
+        st.markdown('**4. Object Ranking & Selection (Thử nghiệm In-memory)**')
         default_method_idx = METHODS.index(st.session_state.get('method', OFFICIAL_METHOD)) if st.session_state.get('method', OFFICIAL_METHOD) in METHODS else len(METHODS) - 1
         method = st.selectbox('Phương pháp Ranking', METHODS, index=default_method_idx, key='method')
         custom_weights = None
@@ -246,7 +294,7 @@ def main():
         selection_mode = st.selectbox('Relationship Selection', ['salience', 'baseline'], key='selection_mode')
         grammar_fix = st.checkbox('Grammar & Attribute Redundancy Fix', key='grammar_fix')
         max_relations = st.slider('Số quan hệ tối đa (Content Selection)', 1, 3, key='max_relations')
-        st.button('Khôi phục cấu hình chính thức (K1 Final: OR5I + Dedup + Salience)', on_click=_reset_official_controls, width='stretch')
+        st.button('Khôi phục cấu hình chính thức (K1 Recommended S5)', on_click=_reset_official_controls, width='stretch')
 
         st.divider()
         load_full_raw = st.checkbox('Nạp Raw KG trực tiếp từ scene_graphs.json (khi tìm ID ngoài 11 mẫu)', value=False)
@@ -282,6 +330,13 @@ def main():
         dedup=dedup,
         selection_mode=selection_mode,
         grammar_fix=grammar_fix,
+        refinement_preset=st.session_state.get('refinement_preset', OFFICIAL_REFINEMENT_PRESET),
+        semantic_redundancy_penalty=sem_red_pen,
+        part_whole_penalty=pw_pen,
+        adaptive_primary_bonus=adaptive_bon,
+        diversity_gain=div_gain,
+        coord_with_fix=coord_with_fix,
+        lexical_fix=lexical_fix,
     )
     k1 = bundle['k1_result']
     plan = bundle['selected_facts']
@@ -499,6 +554,29 @@ def main():
             st.dataframe(pd.DataFrame(plan['facts']), width='stretch', hide_index=True)
         else:
             st.warning(f"Không có dữ kiện được chọn: `{plan.get('error_reason')}`")
+
+        trace_rows = plan.get('candidate_trace') or []
+        if is_tech and trace_rows:
+            st.markdown('**Chi tiết chấm điểm Relationship (`Score Breakdown` & Quyết định chọn/loại thực tế từ Backend):**')
+            trace_df = pd.DataFrame([
+                {
+                    'Subject': f"{tr['subject_label']} ({tr['subject_id']})",
+                    'Predicate': tr['predicate'],
+                    'Object': f"{tr['object_label']} ({tr['object_id']})",
+                    'Category': tr['predicate_category'],
+                    'Base Score': tr['base_score'],
+                    'Primary Bonus': tr['primary_bonus'],
+                    'Sem Red Penalty': tr['semantic_redundancy_penalty'],
+                    'Part-Whole Penalty': tr['part_whole_penalty'],
+                    'Info Gain': tr['information_gain'],
+                    'Diversity Bonus': tr['diversity_bonus'],
+                    'Final Score': tr['final_score'],
+                    'Decision': tr['decision'],
+                    'Reason': tr['reason'],
+                }
+                for tr in trace_rows
+            ])
+            st.dataframe(trace_df, width='stretch', hide_index=True)
 
         c_dup, c_attr = st.columns(2)
         with c_dup:

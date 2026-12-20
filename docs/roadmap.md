@@ -10,8 +10,9 @@
 | 4 | Entity Deduplication & Ranked KG | Đã xong ([entity_dedup.py](../scripts/entity_dedup.py)): gom cụm box đồng sở chỉ bảo thủ (`1,518` cụm trên `dev_500`, `0` unsafe merges), bảo toàn ID gốc và `sources[]`. |
 | 5 | Content Selection (Action Salience) | Đã xong ([content_selection.py](../scripts/content_selection.py)): chọn đối tượng chính, tối đa 3 quan hệ ưu tiên hành động động, lọc thuộc tính lặp và gán `fact_id`. |
 | 6 | Template Rule Library & Fragment Generation | Đã xong ([template_rules.py](../scripts/template_rules.py), [rule_generator.py](../scripts/rule_generator.py)): 21 template tổng quát và quy tắc hình thái (bao gồm sửa lỗi *pluralia tantum*). |
-| 7 | Content Aggregation & K1_final | Đã xong ([content_aggregator.py](../scripts/content_aggregator.py)): tổng hợp mệnh đề/đa câu với đồng sở chỉ theo `object_id`, kiểm chứng ablation `E0–E4` và `K1_final` ([ablation_e0_e4_report.md](../reports/k1/ablation_e0_e4_report.md), [final_implementation_report.md](../reports/k1/final_implementation_report.md)). |
-| 8 | LLM Refinement | Chờ triển khai: tinh chỉnh diễn đạt câu K1 mà không thêm dữ kiện ngoài KG. |
-| 9 | Fact Verification & Evaluation | Chờ triển khai: đối chiếu dữ kiện sau LLM và đánh giá K1 vs câu cải thiện trên MS COCO. |
+| 7 | Content Aggregation & K1 Baseline (`v0.1.0-k1`) | Đã xong ([content_aggregator.py](../scripts/content_aggregator.py)): tổng hợp mệnh đề/đa câu với đồng sở chỉ theo `object_id`, kiểm chứng ablation `E0–E4` và `K1_final` ([ablation_e0_e4_report.md](../reports/k1/ablation_e0_e4_report.md), [final_implementation_report.md](../reports/k1/final_implementation_report.md)). |
+| 8 | Content Selection Refinement (`S0–S5`) & Validation | Đã xong ([content_selection.py](../scripts/content_selection.py), [content_selection_refinement.md](../reports/k1/content_selection_refinement.md)): phạt trùng lặp ngữ nghĩa (`S1`), phạt lặp bộ phận (`S2`), thưởng chủ thể thích nghi (`S3`), đa dạng/IG (`S4`), phối hợp `with` & chuẩn hóa từ vựng bề mặt (`S5`), kiểm chứng trên `dev_500` và tập độc lập `val_500`. |
+| 9 | LLM Refinement | Chờ triển khai: tinh chỉnh diễn đạt câu K1 mà không thêm dữ kiện ngoài KG. |
+| 10 | Fact Verification & Evaluation | Chờ triển khai: đối chiếu dữ kiện sau LLM và đánh giá K1 vs câu cải thiện trên MS COCO. |
 
 Xem [thiết kế nghiên cứu](research.md) và [hợp đồng dữ liệu](architecture.md).
