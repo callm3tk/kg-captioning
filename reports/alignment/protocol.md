@@ -1,16 +1,14 @@
 # Phase 04–05 · Quy trình đối chiếu annotation
 
-Chạy lần lượt tại thư mục gốc bằng Python 3.11, ijson 3.6.0 và curl.exe. Chỉ chạy lệnh tiếp theo sau khi lệnh trước trả về 0. Kết quả dẫn xuất được ghi lại mỗi lần chạy. Không chạy đồng thời các bước.
+Cài package theo [README](../../README.md), sau đó chạy từ thư mục gốc.
 
 ```powershell
-.\.venv\Scripts\python.exe -B scripts/audit_vg_coco_ids.py
-.\.venv\Scripts\python.exe -B scripts/prepare_alignment.py
-.\.venv\Scripts\python.exe -B scripts/match_vg_coco.py
-.\.venv\Scripts\python.exe -B scripts/match_coco_captions_entities.py
-.\.venv\Scripts\python.exe -B scripts/verify_dataset_alignment.py
+python scripts/prepare_data.py
+python -m experiments.dataset.verify_dataset_alignment
+python -m unittest discover -s tests -p "test_alignment.py"
 ```
 
-Lệnh cuối chạy cả test trong `scripts/test_alignment.py`. Kết quả xem tại [alignment_audit.md](alignment_audit.md) và [verification.json](verification.json). Tệp manifest cố định nguồn và mã băm. Script dừng nếu nguồn đã đổi.
+Quy trình hiện tại tái tạo ánh xạ và văn bản COCO. Các trường grounding từ COCO Entities thuộc lần đối chiếu lịch sử, chỉ có trong dữ liệu đã lưu. Kết quả xem tại [alignment_audit.md](alignment_audit.md) và [verification.json](verification.json). Tệp manifest cố định nguồn và mã băm. Script dừng nếu nguồn đã đổi.
 
 ## Nguồn và schema quan sát được
 

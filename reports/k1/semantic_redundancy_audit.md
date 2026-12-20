@@ -2,13 +2,13 @@
 
 > **Phạm vi thực hiện:** Chỉ audit và phân tích định lượng (read-only) trên nhánh `feat/content-selection-refinement` xuất phát từ checkpoint `v0.1.0-k1` (`bc89a88`). Không thay đổi thuật toán chính thức (`OR5I`, `entity_dedup`, `content_selection`, `rule_generator`, `content_aggregator`), không sửa Web Demo, không dùng LLM và không dùng caption tham chiếu MS COCO để lựa chọn nội dung.
 
-Toàn bộ số liệu và ví dụ được xuất trực tiếp bởi [audit_semantic_redundancy.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/audit_semantic_redundancy.py) vào [semantic_redundancy_metrics.json](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/semantic_redundancy_metrics.json) và [semantic_redundancy_cases.json](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/semantic_redundancy_cases.json).
+Toàn bộ số liệu và ví dụ được xuất trực tiếp bởi [audit_semantic_redundancy.py](../../experiments/diagnostics/audit_semantic_redundancy.py) vào [semantic_redundancy_metrics.json](../../reports/k1/semantic_redundancy_metrics.json) và [semantic_redundancy_cases.json](../../reports/k1/semantic_redundancy_cases.json).
 
 ---
 
 ## 1. Phân tích cơ chế mã nguồn hiện tại & lỗ hổng kỹ thuật
 
-Qua rà soát trực tiếp [kg_ranking.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/kg_ranking.py), [entity_dedup.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/entity_dedup.py), [content_selection.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_selection.py), [rule_generator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/rule_generator.py), [content_aggregator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_aggregator.py), [evaluate_k1_ablation.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/evaluate_k1_ablation.py) và [run_k1_pipeline.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/run_k1_pipeline.py):
+Qua rà soát trực tiếp [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py), [entity_dedup.py](../../src/kg_captioning/graph/entity_dedup.py), [content_selection.py](../../src/kg_captioning/selection/content_selection.py), [rule_generator.py](../../src/kg_captioning/generation/rule_generator.py), [content_aggregator.py](../../src/kg_captioning/generation/content_aggregator.py), [evaluate_k1_ablation.py](../../experiments/ablation/evaluate_k1_ablation.py) và [run_k1_pipeline.py](../../src/kg_captioning/pipeline.py):
 
 1. **`_edge_score` & Primary Object Bonus (`content_selection.py` L273–304):**
    - Trong chế độ `salience`, điểm cạnh gồm: `cat_base` (`dynamic_action=6.0..6.9`, `posture=4.4`, `verbal_says=4.4`, `apparel=3.6`, `specific_spatial=3.5`, `general_spatial=2.2`, `possessive=1.5`) + `+1.5` nếu `subject_id == primary_id` (hoặc `+0.7` nếu `object_id == primary_id` là foreground, `0.0` nếu background) + `1.2*s_norm + 0.8*o_norm` + `+0.5` nếu cả hai là foreground (trừ `-1.0` nếu đích nền + `general_spatial`, `-4.0` nếu nhãn meta, `-1.5` nếu cùng nhãn).
@@ -111,7 +111,7 @@ Kiểm kê toàn bộ **500 ảnh** trong `dev_vg_ids.json`:
 ## 4. Độ tin cậy của Metric (`redundancy_errors = 0` cũ vs thực tế)
 
 Báo cáo ablation trước đây ghi nhận **`K1_final` đạt `redundancy_count = 0` (`0.00%`)**, nhưng ảnh `2410985` vẫn xuất hiện `"There is a white gas stove with a burner. The stove is with a gas burner."`. Lý do:
-- **Metric cũ trong [evaluate_k1_ablation.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/evaluate_k1_ablation.py#L137-L138) chỉ kiểm tra:**
+- **Metric cũ trong [evaluate_k1_ablation.py](../../experiments/ablation/evaluate_k1_ablation.py#L137-L138) chỉ kiểm tra:**
   `len(sents) != len(set(sents))` (hai câu **giống hệt từng ký tự** sau khi lowercase) HOẶC regex `\byoung little\b`.
 - **Vì sao metric cũ bỏ lọt `2410985`:** Hai câu `"There is a white gas stove with a burner."` và `"The stove is with a gas burner."` **khác cấu trúc bề mặt hoàn toàn** (một bên `"There is ... with a burner"`, bên kia `"The stove is with a gas burner"`), nên phép so sánh chuỗi nguyên câu hoàn toàn mù trước sự lặp ngữ nghĩa.
 - **Metric mới khắc phục được gì:** Metric `B_semantic_rel_dup`, `C_repeated_pattern`, `F_part_whole_overdesc`, và `repeated_subj_pred` kiểm tra trực tiếp ở **tầng cấu trúc KG đã chọn** (cùng `canonical_label`, cùng `canonical_predicate`), nên bắt chính xác `2410985`, `2349545` (`bird with wing/belly`), `2361074` (`player hold bat` ×2), `2392372` (`waiting for bus` ×3), `2357082` (`giraffe eating hay` ×3).
@@ -125,7 +125,7 @@ Báo cáo ablation trước đây ghi nhận **`K1_final` đạt `redundancy_cou
 
 1. **VG `2410647` *(bắt buộc — Đạt)*:** `E0` bỏ sót hành động, chọn `stadium`; `K1_final` đạt `"A young boy is eating a halfeaten hotdog. A man is writing with a green pen. Spectators are watching a game."` (`boy 212746` hạng #1, 3 quan hệ hành động tách biệt). *(Region descriptions xác nhận cảnh tập trung vào cậu bé ăn hotdog và người đàn ông ghi điểm).*
 2. **VG `2410985` *(bắt buộc — Lỗi dư thừa `with` + thiếu đa dạng)*:** `K1_final`: `"There is a white gas stove with a burner. The stove is with a gas burner. A shiny silver teakettle is on the stove."` (`E0`: có `refrigerator`, `stove`, `kitchen`). Region descriptions (50 vùng) ghi nhận rõ `plant on top of refrigerator`, `magnets on refrigerator door`, `dirty dishes in sink`, `teakettle on stove` — nhiều thực thể nổi bật bị `stove --with--> burner` (2 lần: `5.4048`, `5.3857`) đẩy khỏi top-3 (`primary_bonus=+1.5`).
-3. **Các trường hợp `semantic_redundancy` nổi bật (10 ảnh trích từ [semantic_redundancy_cases.json](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/semantic_redundancy_cases.json)):**
+3. **Các trường hợp `semantic_redundancy` nổi bật (10 ảnh trích từ [semantic_redundancy_cases.json](../../reports/k1/semantic_redundancy_cases.json)):**
    - `2349545`: `"There is a perched alone bird with a yellow wing. The bird is with a black belly. A red mane is on the bird."` — **song sinh y hệt lỗi `2410985`** (`bird --with--> wing` `5.2846`, `bird --with--> belly` `5.2231`, đẩy `bird --on--> tree` xuống dưới).
    - `2361074`: `"A player holding a black bat is casting a shadow. The player is holding a bat."` — lặp `(player, hold, bat)` 2 lần vì khác attribute `black`, bỏ `player wear shirt`.
    - `2340944`: `"A light is falling in a plate. Cooked orange food is on a clear round plate. The food is on a clear plate."` — lặp `(food, on, plate)` chỉ khác `'round'`.
@@ -142,7 +142,7 @@ Báo cáo ablation trước đây ghi nhận **`K1_final` đạt `redundancy_cou
    - `2370718`: `"A cable box is sitting on top of a large black tv on a black tv stand. A cable box is on top of the tv."` (lặp `cable box on top of tv` từ 2 box box `cable box`, bỏ sót `spongebob wear hat`).
    - **Lặp hợp lệ / có chủ đích (đối chứng để tránh over-penalty):** `2414669` (`large brown bear` với 2 con gấu con `walking small bear` & `standing dark brown bear`), `2385306` (`wheel on front of motorcycle` + `wheel on back of motorcycle`).
 
-*(42 ca đầy đủ kèm top-5 ranking, điểm counterfactual, notable dropped edges, provenance, region descriptions và MS COCO references đối chứng nằm tại [semantic_redundancy_cases.json](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/semantic_redundancy_cases.json).)*
+*(42 ca đầy đủ kèm top-5 ranking, điểm counterfactual, notable dropped edges, provenance, region descriptions và MS COCO references đối chứng nằm tại [semantic_redundancy_cases.json](../../reports/k1/semantic_redundancy_cases.json).)*
 
 ---
 

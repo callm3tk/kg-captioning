@@ -8,11 +8,11 @@ Pipeline chính thức đến K1 hiện gồm 8 bước hoàn toàn xác định
 KG Template → KG Normalization → Object Ranking (OR5I) → Entity Deduplication → Relationship Importance & Content Selection (Salience) → Template Rule (21 rules) → Fragment Generation → Content Aggregation → Complete K1 Caption
 ```
 
-Cấu hình **K1 cuối cùng (`K1_final`)** được chọn dựa trên kết quả thực nghiệm ablation `E0–E4` (chi tiết trong [ablation_e0_e4_report.md](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/ablation_e0_e4_report.md)):
-- **Object Ranking (`OR5I`):** Trọng số `(area_salience=0.15, center=0.15, relative_degree=0.40, fg_prior=0.30)`. Giữ nguyên `OR0–OR5` trong [kg_ranking.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/kg_ranking.py) để tái lập `E0_baseline`.
-- **Entity Deduplication (`dedup=True`):** Triển khai trong [entity_dedup.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/entity_dedup.py) (`iou_threshold=0.52`), hợp nhất cụm đồng sở chỉ (vd `child` + `boy`) nhưng chặn gộp hai đối tượng có cạnh trực tiếp, mâu thuẫn thuộc tính hoặc cùng nhãn hẹp tách biệt.
-- **Content Selection (`selection_mode='salience'`, `max_relations=3`):** Phân tầng tầm quan trọng vị từ (`dynamic_action` > `posture` > `apparel` > `spatial/possessive`), cân bằng thưởng chủ thể chính và đa dạng hóa quan hệ trong [content_selection.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_selection.py).
-- **Grammar & Attribute Redundancy Fixes (`grammar_fix=True`, `age_diminutive_filter=True`):** Bảo vệ danh từ *pluralia tantum* (`shorts, pants, jeans, trousers, sunglasses, scissors...`) trong [rule_generator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/rule_generator.py), lọc lặp tuổi/kích thước (`young`/`little`/`small`), lọc nhiễu bộ phận cơ thể sau dedup, đồng thời giữ nguyên provenance trong `dropped_attributes`; hỗ trợ dồn cặp cùng vị từ liền kề trong [content_aggregator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_aggregator.py).
+Cấu hình **K1 cuối cùng (`K1_final`)** được chọn dựa trên kết quả thực nghiệm ablation `E0–E4` (chi tiết trong [ablation_e0_e4_report.md](../../reports/k1/ablation_e0_e4_report.md)):
+- **Object Ranking (`OR5I`):** Trọng số `(area_salience=0.15, center=0.15, relative_degree=0.40, fg_prior=0.30)`. Giữ nguyên `OR0–OR5` trong [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py) để tái lập `E0_baseline`.
+- **Entity Deduplication (`dedup=True`):** Triển khai trong [entity_dedup.py](../../src/kg_captioning/graph/entity_dedup.py) (`iou_threshold=0.52`), hợp nhất cụm đồng sở chỉ (vd `child` + `boy`) nhưng chặn gộp hai đối tượng có cạnh trực tiếp, mâu thuẫn thuộc tính hoặc cùng nhãn hẹp tách biệt.
+- **Content Selection (`selection_mode='salience'`, `max_relations=3`):** Phân tầng tầm quan trọng vị từ (`dynamic_action` > `posture` > `apparel` > `spatial/possessive`), cân bằng thưởng chủ thể chính và đa dạng hóa quan hệ trong [content_selection.py](../../src/kg_captioning/selection/content_selection.py).
+- **Grammar & Attribute Redundancy Fixes (`grammar_fix=True`, `age_diminutive_filter=True`):** Bảo vệ danh từ *pluralia tantum* (`shorts, pants, jeans, trousers, sunglasses, scissors...`) trong [rule_generator.py](../../src/kg_captioning/generation/rule_generator.py), lọc lặp tuổi/kích thước (`young`/`little`/`small`), lọc nhiễu bộ phận cơ thể sau dedup, đồng thời giữ nguyên provenance trong `dropped_attributes`; hỗ trợ dồn cặp cùng vị từ liền kề trong [content_aggregator.py](../../src/kg_captioning/generation/content_aggregator.py).
 
 ---
 
@@ -60,22 +60,22 @@ Cả `K1_final` (`2,456 / 2,456 facts`) và `first_100_final` (`542 / 542 facts`
 
 ### Các file mã nguồn & báo cáo chính
 - **Tạo mới:**
-  - [entity_dedup.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/entity_dedup.py) — Module gom cụm thực thể đồng sở chỉ bảo thủ và bảo toàn provenance.
-  - [evaluate_k1_ablation.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/evaluate_k1_ablation.py) — Bộ đánh giá 11 chỉ số chẩn đoán không đọc COCO.
-  - [test_k1_improvements.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/test_k1_improvements.py) — 5 unit/regression tests mới (`2410647`, người đứng gần không gộp, provenance khi gộp, *pluralia tantum* + lặp thuộc tính, ảnh phong cảnh & đồ thị biên).
-  - [ablation_e0_e4_report.md](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/ablation_e0_e4_report.md), [final_error_analysis.md](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/final_error_analysis.md), [final_implementation_report.md](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/reports/k1/final_implementation_report.md).
+  - [entity_dedup.py](../../src/kg_captioning/graph/entity_dedup.py) — Module gom cụm thực thể đồng sở chỉ bảo thủ và bảo toàn provenance.
+  - [evaluate_k1_ablation.py](../../experiments/ablation/evaluate_k1_ablation.py) — Bộ đánh giá 11 chỉ số chẩn đoán không đọc COCO.
+  - [test_k1_improvements.py](../../tests/test_k1_improvements.py) — 5 unit/regression tests mới (`2410647`, người đứng gần không gộp, provenance khi gộp, *pluralia tantum* + lặp thuộc tính, ảnh phong cảnh & đồ thị biên).
+  - [ablation_e0_e4_report.md](../../reports/k1/ablation_e0_e4_report.md), [final_error_analysis.md](../../reports/k1/final_error_analysis.md), [final_implementation_report.md](../../reports/k1/final_implementation_report.md).
 - **Cập nhật:**
-  - [kg_ranking.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/kg_ranking.py) (`OR5I`, giữ nguyên `OR0–OR5`).
-  - [content_selection.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_selection.py) (`selection_mode='salience'`, `age_diminutive_filter`).
-  - [rule_generator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/rule_generator.py) (`grammar_fix` cho *pluralia tantum* không làm hỏng noun-adjunct như *jean jacket*).
-  - [content_aggregator.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_aggregator.py) (dồn cặp liền kề cùng `(subject_id, predicate)` trước phối hợp).
-  - [run_k1_pipeline.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/run_k1_pipeline.py) (cờ `--method`, `--dedup`, `--selection-mode`, `--grammar-fix`).
-  - [demo_service.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/demo_service.py) & [demo_app.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/demo_app.py) (cấu hình chính thức `K1_final` + giao diện thử nghiệm `OR5I`, `Dedup`, `Salience`, `OR0–OR5` in-memory).
-  - [test_k1_pipeline.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/test_k1_pipeline.py) & [test_demo.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/test_demo.py).
+  - [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py) (`OR5I`, giữ nguyên `OR0–OR5`).
+  - [content_selection.py](../../src/kg_captioning/selection/content_selection.py) (`selection_mode='salience'`, `age_diminutive_filter`).
+  - [rule_generator.py](../../src/kg_captioning/generation/rule_generator.py) (`grammar_fix` cho *pluralia tantum* không làm hỏng noun-adjunct như *jean jacket*).
+  - [content_aggregator.py](../../src/kg_captioning/generation/content_aggregator.py) (dồn cặp liền kề cùng `(subject_id, predicate)` trước phối hợp).
+  - [run_k1_pipeline.py](../../src/kg_captioning/pipeline.py) (cờ `--method`, `--dedup`, `--selection-mode`, `--grammar-fix`).
+  - [demo_service.py](../../demo/demo_service.py) & [demo_app.py](../../demo/app.py) (cấu hình chính thức `K1_final` + giao diện thử nghiệm `OR5I`, `Dedup`, `Salience`, `OR0–OR5` in-memory).
+  - [test_k1_pipeline.py](../../tests/test_k1_pipeline.py) & [test_demo.py](../../tests/test_demo.py).
 
 ### Tổng kết kiểm thử
-- **Unit & Regression Test Suite (`unittest discover -s scripts -p "test*.py"`):** **39/39 tests đạt** (`test_alignment.py`: 9, `test_kg_ranking.py`: 8, `test_k1_pipeline.py`: 13, `test_k1_improvements.py`: 5, `test_demo.py`: 4).
-- **Streamlit UI Smoke Test (`AppTest`):** Không có ngoại lệ trên [demo_app.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/demo_app.py).
+- **Unit & Regression Test Suite (`unittest discover -s tests -p "test*.py"`):** **39/39 tests đạt** (`test_alignment.py`: 9, `test_kg_ranking.py`: 8, `test_k1_pipeline.py`: 13, `test_k1_improvements.py`: 5, `test_demo.py`: 4).
+- **Streamlit UI Smoke Test (`AppTest`):** Không có ngoại lệ trên [demo_app.py](../../demo/app.py).
 - **Đối chiếu dữ liệu & Provenance:** `verify_dataset_alignment.py` (`50,918` ảnh, `254,733` captions) và `prepare_alignment.py --check` đều đạt; `E0_baseline` giữ nguyên SHA-256 `52F4848AFCD6570542C8E21C62CCA56B2CAB1959F6AB5EF9586F98490172E2AA`.
 
 ---

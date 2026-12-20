@@ -30,7 +30,7 @@ $$\text{FinalScore}(r \mid S) = \text{BaseScore}(r) + \text{AdaptivePrimaryBonus
 
 Trong đó `BaseScore(r)` tách hoàn toàn phần thưởng `primary_object_id` để tránh cộng trùng.
 
-1. **`S1` — Canonical Semantic Redundancy Penalty (`_sem_redundancy_pen` trong [content_selection.py](../../scripts/content_selection.py)):**
+1. **`S1` — Canonical Semantic Redundancy Penalty (`_sem_redundancy_pen` trong [content_selection.py](../../src/kg_captioning/selection/content_selection.py)):**
    - Sử dụng khóa ngữ nghĩa quy chuẩn không nhúng thuộc tính:
      - Nhánh 1 — Cùng `(subject_id, canon_pred, canon_obj_label)` (ví dụ `stove --with--> burner` & `gas burner`): phạt `-3.5` nếu `IoU(obj_1, obj_2) >= 0.45`; `-2.8` nếu thuộc tính bao hàm nhau (`∅ ⊆ {gas}`); chỉ phạt nhẹ `-0.7` nếu box rời (`IoU < 0.45`) và có thuộc tính phân biệt trái nghĩa/khác biệt thực sự (`walking small bear` vs `standing dark brown bear` trên `2414669`).
      - Nhánh 2 — Cùng `(canon_subj_label, loose_pred, object_id)` (`2370718` `cable box on tv`): phạt `-3.2` (`IoU >= 0.45`), `-2.2` (bao hàm thuộc tính), hoặc `-0.6` (phân biệt thuộc tính).
@@ -44,7 +44,7 @@ Trong đó `BaseScore(r)` tách hoàn toàn phần thưởng `primary_object_id`
 4. **`S4` — Entity Diversity & Information Gain (`diversity_gain=True`):**
    - Chỉ thưởng Information Gain khi cạnh đủ giá trị mô tả (`cat_base >= 2.2` và không phải `part_whole`): tối đa `+0.50` cho thực thể nền-trước chưa xuất hiện (`+0.30` nếu Top-10, `+0.15` ngoài Top-10) + `+0.35` khi mở ra `canonical_entity_type` mới.
    - Giữ điều kiện chống lạc hướng (ngắt kết nối ngoài Top-5 trừ `-3.0` cho non-dynamic), không double-count phạt `-1.2` cho `(sid, canon_p)` khi `sem_pen > 0`, và đặt ngưỡng utility `< 1.2` để không ép đủ 3 cạnh khi phần còn lại là dư thừa.
-5. **`S5` — Coordinated `with` Aggregation & Grounded Lexical Fix ([content_aggregator.py](../../scripts/content_aggregator.py), [rule_generator.py](../../scripts/rule_generator.py)):**
+5. **`S5` — Coordinated `with` Aggregation & Grounded Lexical Fix ([content_aggregator.py](../../src/kg_captioning/generation/content_aggregator.py), [rule_generator.py](../../src/kg_captioning/generation/rule_generator.py)):**
    - Cho phép `_try_merge_pair` gộp các fragment `special_mode='with'`: (a) phối hợp hai thực thể phân biệt cùng chủ thể (`"There is a large brown bear with a walking small bear and a standing dark brown bear."` qua `TR_AGG_SHARED_PRED_COORD`), (b) gắn modifier tiền/hậu danh từ cho chủ thể (`"Cabinets with silver handles are under a white ceramic sink."` qua `TR_2REL_SUBJ_MOD_ACTION`), và (c) mở rộng bổ ngữ cho tân ngữ (`"A tv is above a black piano with white keys."` qua `TR_2REL_OBJ_LOC_EXT`), kèm sắp xếp 3 mảnh để không bỏ sót câu `"is with"`.
    - **Tách riêng Lexical Fix (`lexical_fix=True`):** Chỉ áp dụng trên chuỗi hiển thị tiếng Anh tại `format_np`/`resolve_surface_label` (`halfeaten` → `half-eaten`, `camoflaged` → `camouflaged`, bỏ dấu chấm thừa cuối thuộc tính như `white.`), giữ nguyên 100% giá trị trong `selected_attributes` để không phát sinh `unsupported_facts`.
 

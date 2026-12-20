@@ -10,9 +10,9 @@ Báo cáo này trình bày nguyên nhân gốc của các lỗi trong Object Ran
 ## 1. Bảo vệ dữ liệu gốc, Split phát triển và Baseline E0
 
 - **Nhánh Git & Bảo toàn baseline:** Hệ thống chạy trên nhánh `feat/dataset-exploration` (commit gốc `e43b936544653c28cb66967c318a00d760aced7e`). Dữ liệu gốc Visual Genome và MS COCO được giữ nguyên hoàn toàn (`prepare_alignment.py --check` xác nhận toàn vẹn).
-- **Đóng băng `E0_baseline/`:** Đã sao chép nguyên trạng kết quả K1 OR5 ban đầu sang [E0_baseline/](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/data/processed/k1/E0_baseline/k1_captions.jsonl) với mã băm SHA-256:
+- **Đóng băng `E0_baseline/`:** Đã sao chép nguyên trạng kết quả K1 OR5 ban đầu sang [E0_baseline/](../../data/processed/k1/E0_baseline/k1_captions.jsonl) với mã băm SHA-256:
   `52F4848AFCD6570542C8E21C62CCA56B2CAB1959F6AB5EF9586F98490172E2AA`.
-- **Tập phát triển (`dev_500`):** Sử dụng danh sách cố định 500 ID thuộc tập `val2014` trong [dev_vg_ids.json](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/data/manifests/dev_vg_ids.json). Ảnh kiểm thử bắt buộc VG `2410647` **không nằm trong `dev_500`** (và không có cặp VG–COCO duy nhất tương ứng), nên hoàn toàn độc lập dùng cho kiểm thử hồi quy.
+- **Tập phát triển (`dev_500`):** Sử dụng danh sách cố định 500 ID thuộc tập `val2014` trong [dev_vg_ids.json](../../data/manifests/dev_vg_ids.json). Ảnh kiểm thử bắt buộc VG `2410647` **không nằm trong `dev_500`** (và không có cặp VG–COCO duy nhất tương ứng), nên hoàn toàn độc lập dùng cho kiểm thử hồi quy.
 
 ---
 
@@ -21,7 +21,7 @@ Báo cáo này trình bày nguyên nhân gốc của các lỗi trong Object Ran
 Từ phân tích trực tiếp trên `dev_500` và ảnh hồi quy VG `2410647`, thuật toán `E0` tồn tại 4 nguyên nhân gốc kết hợp nhau:
 
 1. **Thiên lệch bối cảnh và chuẩn hóa bậc đồ thị yếu (`OR5` trong `E0`):**
-   - Trong [kg_ranking.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/kg_ranking.py), `OR5` (với `α = 0.5`) gán trọng số `area = 0.25`, `center = 0.25`, `graph_score = 0.50`, trong đó `graph_score = degree / max(1, N - 1)`.
+   - Trong [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py), `OR5` (với `α = 0.5`) gán trọng số `area = 0.25`, `center = 0.25`, `graph_score = 0.50`, trong đó `graph_score = degree / max(1, N - 1)`.
    - Khi đồ thị có nhiều nút (`N = 40` trên `2410647`), `graph_score` bị co nhỏ xuống mức `0.05–0.13`, khiến tổng điểm bị chi phối bởi `area` và `center`. Hậu quả trên `2410647`: `stadium` (`area=0.8519`, `center=0.9321`, chỉ có `in_degree=2`) đạt hạng **#1 (`0.4716`)**, bỏ xa `man` (**#2**, `0.2927`), `boy` (**#3**, `0.2888`), `child` (**#4**, `0.2740`) và `hotdog` (**#19**, `0.1586` dù `in_degree=5, out_degree=1`).
    - Trên toàn `dev_500`, `E0` chọn đối tượng nền (*stuff/scene/surface*) làm thực thể chính trên **`186/497` ảnh có caption (`37.42%`)**.
 2. **Đánh giá quan hệ phẳng theo nhóm thô & thưởng neo vào đối tượng hạng 1 quá lớn (`Content Selection` trong `E0`):**
@@ -30,7 +30,7 @@ Từ phân tích trực tiếp trên `dev_500` và ảnh hồi quy VG `2410647`,
 3. **Phân mảnh thực thể qua nhiều bounding box (`Entity Split`):**
    - Trong Visual Genome, cùng một thực thể thường được chú thích chồng lấn bằng nhiều box (như `boy` `#212746` gắn thuộc tính `young, little` và `child` `#212727` thực hiện cạnh `eating -> hotdog` trên `2410647`, `IoU = 0.5642`). Khi không gom cụm đồng sở chỉ, bậc đồ thị và thuộc tính bị chia đôi khiến đối tượng chính tụt hạng hoặc thiếu thông tin.
 4. **Lỗi hình thái danh từ *pluralia tantum* và lặp ngữ nghĩa thuộc tính:**
-   - Chuẩn hóa singular trong [normalize_graph.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/normalize_graph.py) có thể giữ dạng số ít cho danh từ luôn ở số nhiều (ví dụ `raw_names=['short', 'shorts']` → `label="short"`), sinh `"a white short"` hoặc `"A khaki pant"`.
+   - Chuẩn hóa singular trong [normalize_graph.py](../../src/kg_captioning/graph/normalize_graph.py) có thể giữ dạng số ít cho danh từ luôn ở số nhiều (ví dụ `raw_names=['short', 'shorts']` → `label="short"`), sinh `"a white short"` hoặc `"A khaki pant"`.
    - Thuộc tính VG chứa cặp đồng nghĩa kích thước/tuổi (`young` + `little` trên `boy`/`child`/`girl`), hoặc gán trùng bộ phận/vai trò người (`hand`, `head`) sau khi gom cụm box.
 
 ---
@@ -38,7 +38,7 @@ Từ phân tích trực tiếp trên `dev_500` và ảnh hồi quy VG `2410647`,
 ## 3. Thiết kế các thành phần cải tiến (E1–E4)
 
 ### 3.1. E1 — Object Ranking cải tiến (`OR5I`)
-Giữ nguyên `OR0–OR5` để tái lập `E0`; bổ sung phương pháp `OR5I` trong [kg_ranking.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/kg_ranking.py) gồm 4 đặc trưng:
+Giữ nguyên `OR0–OR5` để tái lập `E0`; bổ sung phương pháp `OR5I` trong [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py) gồm 4 đặc trưng:
 $$\text{OR5I}(v) = w_{\text{area}} \cdot \text{area\_salience}(v) + w_{\text{center}} \cdot \text{center}(v) + w_{\text{deg}} \cdot \text{relative\_degree}(v) + w_{\text{fg}} \cdot \text{fg\_prior}(v)$$
 Với cấu hình khởi tạo có giải thích cơ sở vật lý–đồ thị: `(0.15, 0.15, 0.40, 0.30)`:
 - **`area_salience(v)` (biến đổi bão hòa):** Khuyến khích vật thể có kích thước hợp lý (đỉnh `1.0` quanh vùng `area ∈ [0.18, 0.45]`) và bão hòa giảm nhẹ cho box nền chiếm gần toàn ảnh (`area > 0.50`, ví dụ `stadium` `area=0.8519` → `area_salience=0.6383`) thay vì thưởng tuyến tính.
@@ -46,7 +46,7 @@ Với cấu hình khởi tạo có giải thích cơ sở vật lý–đồ th�
 - **`fg_prior(v)` (tiền nghiệm *Things vs. Stuff* có kiểm soát):** Gán `1.0` cho *Things* (người, động vật, vật thể cầm nắm/tương tác), `0.40` cho bề mặt/nội thất trung gian (`SURFACE_FURNITURE_LABELS`), và `0.15` cho bối cảnh/chất liệu (`SCENE_STUFF_LABELS` như `stadium, sky, wall, ground, water, grass`). Không gán `0` và không loại bỏ đối tượng nền — nếu ảnh chỉ có cảnh vật, các đối tượng cảnh quan vẫn được xếp hạng bình thường theo độ nổi bật đồ thị và không gian.
 
 ### 3.2. E2 — Relationship Importance & Action-aware Content Selection
-Bổ sung `selection_mode='salience'` trong [content_selection.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/content_selection.py):
+Bổ sung `selection_mode='salience'` trong [content_selection.py](../../src/kg_captioning/selection/content_selection.py):
 - **Phân tầng vị từ (`classify_predicate_salience`):**
   - `dynamic_action` (trọng số `6.9` cho động từ tương tác trực tiếp như `eating, riding, playing, hitting, throwing, nudging...`; `6.5` cho động từ V-ing chuẩn tắc; `6.0` cho `hold/holding`).
   - `posture` (`4.4`: `sitting, standing, lying, kneeling...`).
@@ -57,7 +57,7 @@ Bổ sung `selection_mode='salience'` trong [content_selection.py](file:///d:/KL
 - **Chọn lặp đa dạng (`Diversity-aware Selection`):** Tối đa 3 quan hệ; giảm điểm lặp cùng mẫu câu/cùng cặp đối tượng nếu đồ thị còn hành động khác nổi bật. Vẫn giữ nguyên 100% chiều `(subject_id, predicate, object_id)` và hỗ trợ ảnh không cạnh (`TR_EXIST_PAIR`, `TR_EXIST_SINGLE`).
 
 ### 3.3. E3 — Entity Deduplication bảo thủ
-Triển khai trong [entity_dedup.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/entity_dedup.py) với hàng rào kiểm chứng chặt:
+Triển khai trong [entity_dedup.py](../../src/kg_captioning/graph/entity_dedup.py) với hàng rào kiểm chứng chặt:
 - Hai nút `(u, v)` chỉ được xét cùng cụm nếu `IoU(bbox_u, bbox_v) >= 0.52` và tương thích nhãn ngữ nghĩa (cùng nhóm `COMPATIBLE_GROUPS` như `{child, boy, kid}` hoặc bao hàm cụm từ).
 - **Chặn gộp nhầm tuyệt đối khi:** (a) giữa `u` và `v` có cạnh trực tiếp trong KG; (b) có thuộc tính xung đột (màu sắc/giới tính/tuổi khác nhau); (c) lệch số ít/nhiều không phải biến thể đồng sở chỉ; (d) cùng nhãn hẹp với `IoU < 0.72` mà không có cạnh chung.
 - Khi hợp nhất: giữ `canonical_id`, lưu toàn bộ `alias_object_ids[]`, remap quan hệ về `canonical_id`, nối toàn bộ `sources[]` gốc, giữ 100% nguồn gốc. Trên toàn bộ `dev_500`, có **`1,518` cụm được hợp nhất (loại bỏ `2,154` box trùng lặp)** với **`0` ca gộp hai nút có cạnh nối trực tiếp** (`dedup_unsafe_merges = 0`).
@@ -66,7 +66,7 @@ Triển khai trong [entity_dedup.py](file:///d:/KLTN%202026-2027/vietnamese-kg-c
 
 ## 4. Kết quả định lượng E0–E4 & K1_final trên dev_500
 
-Đánh giá bằng [evaluate_k1_ablation.py](file:///d:/KLTN%202026-2027/vietnamese-kg-captioning/scripts/evaluate_k1_ablation.py) trên cùng 500 ảnh `dev_vg_ids.json` (497 ảnh sinh thành công + 3 ảnh đồ thị rỗng `empty_graph` = 500):
+Đánh giá bằng [evaluate_k1_ablation.py](../../experiments/ablation/evaluate_k1_ablation.py) trên cùng 500 ảnh `dev_vg_ids.json` (497 ảnh sinh thành công + 3 ảnh đồ thị rỗng `empty_graph` = 500):
 
 | Metric | Phương pháp tính & Mẫu số | E0 Baseline | E1 (`OR5I`) | E2 (Salience) | E3 (Dedup) | E4 Combined | **K1_final** (+Grammar Fix) |
 |---|---|---|---|---|---|---|---|

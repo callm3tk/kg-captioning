@@ -7,5 +7,5 @@ if not exist ".venv\Scripts\python.exe" (
     exit /b 1
 )
 echo Dang khoi dong KG Captioning Research Demo (Streamlit)...
-".venv\Scripts\python.exe" -B -X utf8 -m streamlit run scripts\demo_app.py --server.headless false
+".venv\Scripts\python.exe" -B -X utf8 -m streamlit run demo\app.py --server.headless false %*
 endlocal
