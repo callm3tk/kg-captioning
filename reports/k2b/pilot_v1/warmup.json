@@ -1,0 +1,85 @@
+{
+  "image_id": 61512,
+  "k1_caption": "A dark brown spotted horse is nudging a standing brown horse. The horse is wearing a bridle. The horse has a mane.",
+  "raw_response": "A dark brown spotted horse is nudging a standing brown horse. The brown horse is wearing a bridle and has a mane.",
+  "status": "success",
+  "error": null,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "prompt_version": "k2b-v1",
+  "generation_config": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 2048,
+      "num_predict": 96,
+      "seed": 42
+    }
+  },
+  "done_reason": "stop",
+  "wall_clock_duration_ms": 26942.40499999796,
+  "tokens_per_second": 8.31421832952573,
+  "prompt_eval_count": 368,
+  "prompt_eval_cached_count": 0,
+  "eval_count": 27,
+  "total_duration_ms": 26925.0017,
+  "load_duration_ms": 20301.7789,
+  "prompt_eval_duration_ms": 3362.011,
+  "eval_duration_ms": 3247.449,
+  "structured_facts": {
+    "entities": {
+      "E1": [
+        "horse",
+        "dark brown",
+        "spotted"
+      ],
+      "E2": [
+        "horse",
+        "standing",
+        "brown"
+      ],
+      "E3": [
+        "bridle"
+      ],
+      "E4": [
+        "mane"
+      ]
+    },
+    "relationships": [
+      [
+        "E1",
+        "nudging",
+        "E2"
+      ],
+      [
+        "E2",
+        "wear",
+        "E3"
+      ],
+      [
+        "E2",
+        "has",
+        "E4"
+      ]
+    ]
+  },
+  "entity_mapping": {
+    "E1": 1072846,
+    "E2": 1072844,
+    "E3": 1072847,
+    "E4": 1072859
+  },
+  "covered_fact_ids": [
+    "F_REL_1",
+    "F_REL_2",
+    "F_REL_3",
+    "F_ATTR_1072846",
+    "F_ATTR_1072844"
+  ],
+  "method": "k2b",
+  "k2b_caption": "A dark brown spotted horse is nudging a standing brown horse. The brown horse is wearing a bridle and has a mane.",
+  "input_token_upper_bound": 1834,
+  "generation_tokens_per_second": 8.31421832952573
+}

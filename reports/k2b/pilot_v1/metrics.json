@@ -1,0 +1,476 @@
+{
+  "evaluation_version": "1.1",
+  "inventory_version": "1.1",
+  "input_checksums": {
+    "reports/k2/pilot_v1/manifest.json": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+    "reports/k2/pilot_v1/k1.jsonl": "2120b1eff17e952552c787a23309647ed5c526bd54fd08bf10452261ab7eedb0",
+    "reports/k2/pilot_v1/results.jsonl": "5e25b5038f3fff19ec0b8b1699272690cc4d305263dd949488e5a03b6d5e3062",
+    "reports/k2/evaluation_v1_1/inventory_review.json": "4af9113fa16dbcc04b16660fa8f69f8ff89390d2859cb28a12f3503c5dce0119",
+    "reports/k2/evaluation_v1_1/agent_review.jsonl": "14237a7a3012c1ededb76caa6e11640ad06d295ef3028d5cea1cc457543f3f6c",
+    "runs/k2b_pilot_20/results.jsonl": "bd3a8dea24d1b3e257487d9dc38204ef98b79873572e7ec0def3ddc3af85cfd7",
+    "runs/k2b_pilot_20/config.json": "d5b51f1e7ecfdf0b028f1e2c3143fd1f37028feb21f074304eb9a00bf829cf55",
+    "k2b_review": "6c023b8644f7837a495637a00fa4e8a8172457646798d272d601b2ba5a911251"
+  },
+  "review_source": "coding_agent",
+  "evaluation_config": {
+    "seed": 42,
+    "ambiguous_in_denominator": true,
+    "review_unit": "K1 reference fact",
+    "unsupported_denominator": "all reviewed new claims",
+    "blind": false,
+    "blind_human_template": true
+  },
+  "timestamp": "2026-12-21T08:45:08.204254+00:00",
+  "git_commit": "af4974c31183649ccec7e3d54dd632593308bbc0",
+  "working_tree_status": "dirty",
+  "source_sha256": {
+    "src/kg_captioning/evaluation/__init__.py": "64ae16d73060e0a495edc1713972af544d3dd914a6dd62f7864024de42dec092",
+    "src/kg_captioning/evaluation/audit_v1_1.py": "6d742184ce54786fbd864eca2c3a5b8f9dd70bb2e12238552102f976248667f0",
+    "src/kg_captioning/evaluation/fact_inventory.py": "53ba416d286b3dd4f2a6ce8bba19bb83698aa79e05f53cdd7800af8decf03d3c",
+    "src/kg_captioning/evaluation/preservation_metrics.py": "2dfb8a44ba027d058ec167ac3aac81cbc16b6fe40ecc19d1eadd96882f1aa96d",
+    "src/kg_captioning/evaluation/semantic_diagnostics.py": "8dffb2edbf359fcd03bc432e6733008d9e5091fd93babc9426645b2a470f9e12",
+    "experiments/evaluation/__init__.py": "dbc05b27b1ac102cba9cf796d444e6697aaac0c1c71fa69ca8bdab06d5d80c69",
+    "experiments/evaluation/audit_semantic_preservation.py": "173347e20deeba2a4a221102d82716cc000048fed16814f5876a751da28b0b9b",
+    "experiments/evaluation/compare_k2b.py": "473a4c02d5c2325db7cf7ba07a55c5f62e3f7a12b5ef5c6a1404ddb4cc3b7920",
+    "experiments/evaluation/evaluate_semantic_preservation.py": "55eee2e0ee2f1eeb3186ac04677c6bee953d7ba29c1d26615096258051132ae5"
+  },
+  "coverage": {
+    "paired": 20,
+    "failures": [],
+    "total": 20
+  },
+  "full_inventory": {
+    "relation": 54,
+    "object": 94,
+    "attribute": 63,
+    "number": 9
+  },
+  "automatic": {
+    "flags": {
+      "LEXICAL_MATCH": 203,
+      "LEXICAL_GAP": 5,
+      "ENTITY_AMBIGUITY": 11,
+      "POSSIBLE_REVERSAL": 2
+    },
+    "captions_with_novel_terms": 4
+  },
+  "baseline_automatic": {
+    "flags": {
+      "LEXICAL_MATCH": 179,
+      "POSSIBLE_REVERSAL": 3,
+      "LEXICAL_GAP": 11,
+      "ENTITY_AMBIGUITY": 28,
+      "NUMBER_CHANGE": 2
+    },
+    "captions_with_novel_terms": 12
+  },
+  "runtime": {
+    "K2": {
+      "mean_ms": 3513.1263850000323,
+      "median_ms": 3494.7685499992076,
+      "p95_ms": 4939.767299998493,
+      "tokens_per_second": 9.101444077947733,
+      "unchanged": 2,
+      "mean_words": 17.85,
+      "unchanged_rate": 0.1,
+      "wall_seconds": 70.26252770000065,
+      "prompt_eval_count": 3432,
+      "prompt_eval_cached_count": 2876,
+      "eval_count": 442
+    },
+    "K2b": {
+      "mean_ms": 4325.98848500038,
+      "median_ms": 4589.22800000073,
+      "p95_ms": 5254.999199998565,
+      "tokens_per_second": 8.498783731592622,
+      "unchanged": 6,
+      "mean_words": 19.25,
+      "unchanged_rate": 0.3,
+      "wall_seconds": 86.5197697000076,
+      "prompt_eval_count": 7309,
+      "prompt_eval_cached_count": 5376,
+      "eval_count": 478
+    }
+  },
+  "coding_agent": {
+    "object_preservation": {
+      "numerator": 91,
+      "denominator": 94,
+      "micro": 0.9680851063829787,
+      "macro": 0.9716666666666667,
+      "macro_captions": 20
+    },
+    "attribute_preservation": {
+      "numerator": 62,
+      "denominator": 63,
+      "micro": 0.9841269841269841,
+      "macro": 0.9894736842105263,
+      "macro_captions": 19
+    },
+    "relation_preservation": {
+      "numerator": 53,
+      "denominator": 54,
+      "micro": 0.9814814814814815,
+      "macro": 0.9824561403508771,
+      "macro_captions": 19
+    },
+    "number_preservation": {
+      "numerator": 9,
+      "denominator": 9,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 7
+    },
+    "fact_preservation": {
+      "numerator": 215,
+      "denominator": 220,
+      "micro": 0.9772727272727273,
+      "macro": 0.9796153846153847,
+      "macro_captions": 20
+    },
+    "omission": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "contradiction": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "ambiguity": {
+      "numerator": 5,
+      "denominator": 220,
+      "micro": 0.022727272727272728,
+      "macro": 0.020384615384615386,
+      "macro_captions": 20
+    },
+    "unsupported": {
+      "numerator": 3,
+      "denominator": 6,
+      "micro": 0.5,
+      "macro": 0.375,
+      "macro_captions": 4
+    },
+    "new_ambiguity": {
+      "numerator": 3,
+      "denominator": 6,
+      "micro": 0.5,
+      "macro": 0.625,
+      "macro_captions": 4
+    },
+    "caption_preservation": {
+      "numerator": 16,
+      "denominator": 20,
+      "micro": 0.8,
+      "macro": 0.8,
+      "macro_captions": 20
+    },
+    "caption_counts": {
+      "PASS": 16,
+      "FAIL": 2,
+      "AMBIGUOUS": 2
+    },
+    "error_captions": {
+      "OBJECT_OMISSION": 0,
+      "ATTRIBUTE_OMISSION": 0,
+      "RELATION_OMISSION": 0,
+      "OBJECT_ADDITION": 0,
+      "ATTRIBUTE_ADDITION": 0,
+      "RELATION_ADDITION": 1,
+      "RELATION_DRIFT": 1,
+      "RELATION_REVERSAL": 0,
+      "ENTITY_MERGING": 2,
+      "ENTITY_SPLITTING": 0,
+      "NUMBER_DRIFT": 0,
+      "ATTRIBUTE_DRIFT": 0,
+      "UNSUPPORTED_INFERENCE": 2,
+      "AMBIGUOUS_ALIGNMENT": 3
+    },
+    "entity_merging": {
+      "numerator": 2,
+      "denominator": 20,
+      "micro": 0.1,
+      "macro": 0.1,
+      "macro_captions": 20
+    },
+    "coding_agent_review_coverage": {
+      "numerator": 220,
+      "denominator": 220,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 20
+    },
+    "human_verified_review_coverage": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "known_fact_preservation": {
+      "numerator": 215,
+      "denominator": 215,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 20
+    },
+    "unsupported_claim_caption": {
+      "numerator": 2,
+      "denominator": 20,
+      "micro": 0.1,
+      "macro": 0.1,
+      "macro_captions": 20
+    },
+    "confirmed_failure": {
+      "numerator": 2,
+      "denominator": 20,
+      "micro": 0.1,
+      "macro": 0.1,
+      "macro_captions": 20
+    },
+    "ambiguous_caption": {
+      "numerator": 2,
+      "denominator": 20,
+      "micro": 0.1,
+      "macro": 0.1,
+      "macro_captions": 20
+    }
+  },
+  "baseline": {
+    "object_preservation": {
+      "numerator": 85,
+      "denominator": 94,
+      "micro": 0.9042553191489362,
+      "macro": 0.915,
+      "macro_captions": 20
+    },
+    "attribute_preservation": {
+      "numerator": 61,
+      "denominator": 63,
+      "micro": 0.9682539682539683,
+      "macro": 0.9789473684210527,
+      "macro_captions": 19
+    },
+    "relation_preservation": {
+      "numerator": 45,
+      "denominator": 54,
+      "micro": 0.8333333333333334,
+      "macro": 0.8421052631578947,
+      "macro_captions": 19
+    },
+    "number_preservation": {
+      "numerator": 7,
+      "denominator": 9,
+      "micro": 0.7777777777777778,
+      "macro": 0.7857142857142857,
+      "macro_captions": 7
+    },
+    "fact_preservation": {
+      "numerator": 198,
+      "denominator": 220,
+      "micro": 0.9,
+      "macro": 0.9037484737484738,
+      "macro_captions": 20
+    },
+    "omission": {
+      "numerator": 3,
+      "denominator": 220,
+      "micro": 0.013636363636363636,
+      "macro": 0.015,
+      "macro_captions": 20
+    },
+    "contradiction": {
+      "numerator": 1,
+      "denominator": 220,
+      "micro": 0.004545454545454545,
+      "macro": 0.0035714285714285713,
+      "macro_captions": 20
+    },
+    "ambiguity": {
+      "numerator": 18,
+      "denominator": 220,
+      "micro": 0.08181818181818182,
+      "macro": 0.07768009768009768,
+      "macro_captions": 20
+    },
+    "unsupported": {
+      "numerator": 6,
+      "denominator": 12,
+      "micro": 0.5,
+      "macro": 0.5,
+      "macro_captions": 9
+    },
+    "new_ambiguity": {
+      "numerator": 6,
+      "denominator": 12,
+      "micro": 0.5,
+      "macro": 0.5,
+      "macro_captions": 9
+    },
+    "caption_preservation": {
+      "numerator": 8,
+      "denominator": 20,
+      "micro": 0.4,
+      "macro": 0.4,
+      "macro_captions": 20
+    },
+    "caption_counts": {
+      "PASS": 8,
+      "FAIL": 7,
+      "AMBIGUOUS": 5
+    },
+    "error_captions": {
+      "OBJECT_OMISSION": 1,
+      "ATTRIBUTE_OMISSION": 0,
+      "RELATION_OMISSION": 1,
+      "OBJECT_ADDITION": 0,
+      "ATTRIBUTE_ADDITION": 0,
+      "RELATION_ADDITION": 2,
+      "RELATION_DRIFT": 6,
+      "RELATION_REVERSAL": 0,
+      "ENTITY_MERGING": 5,
+      "ENTITY_SPLITTING": 0,
+      "NUMBER_DRIFT": 2,
+      "ATTRIBUTE_DRIFT": 0,
+      "UNSUPPORTED_INFERENCE": 5,
+      "AMBIGUOUS_ALIGNMENT": 9
+    },
+    "entity_merging": {
+      "numerator": 5,
+      "denominator": 20,
+      "micro": 0.25,
+      "macro": 0.25,
+      "macro_captions": 20
+    },
+    "coding_agent_review_coverage": {
+      "numerator": 220,
+      "denominator": 220,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 20
+    },
+    "human_verified_review_coverage": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "known_fact_preservation": {
+      "numerator": 198,
+      "denominator": 202,
+      "micro": 0.9801980198019802,
+      "macro": 0.974025974025974,
+      "macro_captions": 20
+    },
+    "unsupported_claim_caption": {
+      "numerator": 5,
+      "denominator": 20,
+      "micro": 0.25,
+      "macro": 0.25,
+      "macro_captions": 20
+    },
+    "confirmed_failure": {
+      "numerator": 7,
+      "denominator": 20,
+      "micro": 0.35,
+      "macro": 0.35,
+      "macro_captions": 20
+    },
+    "ambiguous_caption": {
+      "numerator": 5,
+      "denominator": 20,
+      "micro": 0.25,
+      "macro": 0.25,
+      "macro_captions": 20
+    }
+  },
+  "transition": {
+    "PASS": {
+      "PASS": 8,
+      "FAIL": 0,
+      "AMBIGUOUS": 0
+    },
+    "FAIL": {
+      "PASS": 5,
+      "FAIL": 1,
+      "AMBIGUOUS": 1
+    },
+    "AMBIGUOUS": {
+      "PASS": 3,
+      "FAIL": 1,
+      "AMBIGUOUS": 1
+    }
+  },
+  "language_means": {
+    "K1": {
+      "grammar": 4.4,
+      "fluency": 3,
+      "coherence": 3.25,
+      "non_redundancy": 3.2,
+      "naturalness": 2.85
+    },
+    "K2": {
+      "grammar": 4.75,
+      "fluency": 4.1,
+      "coherence": 4.1,
+      "non_redundancy": 4.1,
+      "naturalness": 3.8
+    },
+    "K2b": {
+      "grammar": 4.65,
+      "fluency": 3.75,
+      "coherence": 3.7,
+      "non_redundancy": 3.75,
+      "naturalness": 3.4
+    }
+  },
+  "edit_groups": {
+    "Articles only": {
+      "total": 4,
+      "K2": 1,
+      "K2b": 4,
+      "image_ids": [
+        2379999,
+        2321918,
+        1592091,
+        2334766
+      ]
+    },
+    "Other changes": {
+      "total": 10,
+      "K2": 3,
+      "K2b": 6,
+      "image_ids": [
+        2322916,
+        1159610,
+        2390803,
+        2340944,
+        2335426,
+        2326018,
+        2390384,
+        2384007,
+        2408011,
+        1591845
+      ]
+    },
+    "Verbatim": {
+      "total": 6,
+      "K2": 4,
+      "K2b": 6,
+      "image_ids": [
+        2337651,
+        2369863,
+        2320187,
+        2374433,
+        2357082,
+        2320800
+      ]
+    }
+  }
+}
