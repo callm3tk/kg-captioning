@@ -1,0 +1,34 @@
+{
+  "image_id": 61512,
+  "k1_caption": "A dark brown spotted horse is nudging a standing brown horse. The horse is wearing a bridle. The horse has a mane.",
+  "raw_response": "A dark brown spotted horse is nudging a standing brown horse that is wearing a bridle and has a mane.",
+  "status": "success",
+  "error": null,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "prompt_version": "k2a-v1",
+  "generation_config": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 2048,
+      "num_predict": 96,
+      "seed": 42
+    }
+  },
+  "done_reason": "stop",
+  "wall_clock_duration_ms": 13503.345100001752,
+  "tokens_per_second": 8.865415239427161,
+  "prompt_eval_count": 227,
+  "prompt_eval_cached_count": 0,
+  "eval_count": 24,
+  "total_duration_ms": 13499.2334,
+  "load_duration_ms": 8365.1631,
+  "prompt_eval_duration_ms": 2414.826,
+  "eval_duration_ms": 2707.149,
+  "method": "k2a",
+  "k2a_caption": "A dark brown spotted horse is nudging a standing brown horse that is wearing a bridle and has a mane.",
+  "input_token_upper_bound": 1182
+}

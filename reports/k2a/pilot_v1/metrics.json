@@ -1,0 +1,204 @@
+{
+  "automatic": {
+    "flags": {
+      "LEXICAL_MATCH": 199,
+      "LEXICAL_GAP": 11,
+      "ENTITY_AMBIGUITY": 11,
+      "POSSIBLE_REVERSAL": 1
+    },
+    "captions_with_novel_terms": 9
+  },
+  "k1_uncovered": 0,
+  "coding_agent": {
+    "object_preservation": {
+      "numerator": 91,
+      "denominator": 94,
+      "micro": 0.9680851063829787,
+      "macro": 0.9716666666666667,
+      "macro_captions": 20
+    },
+    "attribute_preservation": {
+      "numerator": 59,
+      "denominator": 63,
+      "micro": 0.9365079365079365,
+      "macro": 0.9614035087719298,
+      "macro_captions": 19
+    },
+    "relation_preservation": {
+      "numerator": 49,
+      "denominator": 54,
+      "micro": 0.9074074074074074,
+      "macro": 0.9122807017543859,
+      "macro_captions": 19
+    },
+    "number_preservation": {
+      "numerator": 9,
+      "denominator": 9,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 7
+    },
+    "fact_preservation": {
+      "numerator": 208,
+      "denominator": 220,
+      "micro": 0.9454545454545454,
+      "macro": 0.9497374847374848,
+      "macro_captions": 20
+    },
+    "omission": {
+      "numerator": 2,
+      "denominator": 220,
+      "micro": 0.00909090909090909,
+      "macro": 0.007142857142857143,
+      "macro_captions": 20
+    },
+    "contradiction": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "ambiguity": {
+      "numerator": 10,
+      "denominator": 220,
+      "micro": 0.045454545454545456,
+      "macro": 0.04311965811965812,
+      "macro_captions": 20
+    },
+    "unsupported": {
+      "numerator": 5,
+      "denominator": 9,
+      "micro": 0.5555555555555556,
+      "macro": 0.5,
+      "macro_captions": 7
+    },
+    "new_ambiguity": {
+      "numerator": 4,
+      "denominator": 9,
+      "micro": 0.4444444444444444,
+      "macro": 0.5,
+      "macro_captions": 7
+    },
+    "caption_preservation": {
+      "numerator": 11,
+      "denominator": 20,
+      "micro": 0.55,
+      "macro": 0.55,
+      "macro_captions": 20
+    },
+    "caption_counts": {
+      "PASS": 11,
+      "FAIL": 5,
+      "AMBIGUOUS": 4
+    },
+    "error_captions": {
+      "OBJECT_OMISSION": 0,
+      "ATTRIBUTE_OMISSION": 1,
+      "RELATION_OMISSION": 0,
+      "OBJECT_ADDITION": 0,
+      "ATTRIBUTE_ADDITION": 0,
+      "RELATION_ADDITION": 2,
+      "RELATION_DRIFT": 3,
+      "RELATION_REVERSAL": 0,
+      "ENTITY_MERGING": 2,
+      "ENTITY_SPLITTING": 0,
+      "NUMBER_DRIFT": 0,
+      "ATTRIBUTE_DRIFT": 0,
+      "UNSUPPORTED_INFERENCE": 4,
+      "AMBIGUOUS_ALIGNMENT": 6
+    },
+    "entity_merging": {
+      "numerator": 2,
+      "denominator": 20,
+      "micro": 0.1,
+      "macro": 0.1,
+      "macro_captions": 20
+    },
+    "coding_agent_review_coverage": {
+      "numerator": 220,
+      "denominator": 220,
+      "micro": 1.0,
+      "macro": 1.0,
+      "macro_captions": 20
+    },
+    "human_verified_review_coverage": {
+      "numerator": 0,
+      "denominator": 220,
+      "micro": 0.0,
+      "macro": 0.0,
+      "macro_captions": 20
+    },
+    "known_fact_preservation": {
+      "numerator": 208,
+      "denominator": 210,
+      "micro": 0.9904761904761905,
+      "macro": 0.9928571428571429,
+      "macro_captions": 20
+    },
+    "unsupported_claim_caption": {
+      "numerator": 4,
+      "denominator": 20,
+      "micro": 0.2,
+      "macro": 0.2,
+      "macro_captions": 20
+    },
+    "confirmed_failure": {
+      "numerator": 5,
+      "denominator": 20,
+      "micro": 0.25,
+      "macro": 0.25,
+      "macro_captions": 20
+    },
+    "ambiguous_caption": {
+      "numerator": 4,
+      "denominator": 20,
+      "micro": 0.2,
+      "macro": 0.2,
+      "macro_captions": 20
+    }
+  },
+  "evaluation_version": "1.1",
+  "inventory_version": "1.1",
+  "input_checksums": {
+    "reports/k2/pilot_v1/k1.jsonl": "2120b1eff17e952552c787a23309647ed5c526bd54fd08bf10452261ab7eedb0",
+    "reports/k2/pilot_v1/manifest.json": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+    "reports/k2/evaluation_v1_1/inventory_review.json": "4af9113fa16dbcc04b16660fa8f69f8ff89390d2859cb28a12f3503c5dce0119",
+    "runs/k2a_pilot_20/config.json": "f78022c267838f0010289b4f2f8446b0d52f7e2f1a845be18a0dba42566b28a1",
+    "runs/k2a_pilot_20/results.jsonl": "433a4cc078cd80b77e4ca33061462011a13dfc263a53164357c3bb721afaede6"
+  },
+  "review_source": "coding_agent",
+  "evaluation_config": {
+    "seed": 42,
+    "ambiguous_in_denominator": true,
+    "review_unit": "K1 reference fact",
+    "unsupported_denominator": "all reviewed new claims",
+    "blind": false
+  },
+  "timestamp": "2026-12-21T09:58:47.652565+00:00",
+  "git_commit": "4d073341d892da73558df949665239f9e6644a45",
+  "working_tree_status": "dirty",
+  "source_sha256": {
+    "src/kg_captioning/evaluation/__init__.py": "64ae16d73060e0a495edc1713972af544d3dd914a6dd62f7864024de42dec092",
+    "src/kg_captioning/evaluation/audit_v1_1.py": "6d742184ce54786fbd864eca2c3a5b8f9dd70bb2e12238552102f976248667f0",
+    "src/kg_captioning/evaluation/fact_inventory.py": "53ba416d286b3dd4f2a6ce8bba19bb83698aa79e05f53cdd7800af8decf03d3c",
+    "src/kg_captioning/evaluation/preservation_metrics.py": "2dfb8a44ba027d058ec167ac3aac81cbc16b6fe40ecc19d1eadd96882f1aa96d",
+    "src/kg_captioning/evaluation/semantic_diagnostics.py": "8dffb2edbf359fcd03bc432e6733008d9e5091fd93babc9426645b2a470f9e12",
+    "experiments/evaluation/__init__.py": "dbc05b27b1ac102cba9cf796d444e6697aaac0c1c71fa69ca8bdab06d5d80c69",
+    "experiments/evaluation/audit_semantic_preservation.py": "173347e20deeba2a4a221102d82716cc000048fed16814f5876a751da28b0b9b",
+    "experiments/evaluation/compare_k2b.py": "473a4c02d5c2325db7cf7ba07a55c5f62e3f7a12b5ef5c6a1404ddb4cc3b7920",
+    "experiments/evaluation/evaluate_k2a.py": "d5ea68dd31effb0360ee55cace25ca72ead3867817aabbd7ad88dcd45856452a",
+    "experiments/evaluation/evaluate_semantic_preservation.py": "55eee2e0ee2f1eeb3186ac04677c6bee953d7ba29c1d26615096258051132ae5"
+  },
+  "method": "K2a",
+  "reference_inventory": {
+    "relation": 54,
+    "object": 94,
+    "attribute": 63,
+    "number": 9
+  },
+  "generation_failures": [],
+  "successful": 20,
+  "pilot_sha256": "433a4cc078cd80b77e4ca33061462011a13dfc263a53164357c3bb721afaede6",
+  "review_sha256": "3e58a5a484c3dd87e4a467489218f6c21036305200e505a3cf9df99b42ffe9df"
+}

@@ -1,0 +1,328 @@
+{
+  "evaluation_version": "1.1",
+  "inventory_version": "1.1",
+  "review_source": "coding_agent",
+  "evaluation_config": {
+    "seed": 42,
+    "ambiguous_in_denominator": true,
+    "review_unit": "K1 reference fact",
+    "unsupported_denominator": "all reviewed new claims",
+    "blind": false,
+    "blind_human_template": true
+  },
+  "timestamp": "2026-12-21T10:05:28.736698+00:00",
+  "git_commit": "4d073341d892da73558df949665239f9e6644a45",
+  "working_tree_status": "dirty",
+  "source_sha256": {
+    "src/kg_captioning/evaluation/__init__.py": "64ae16d73060e0a495edc1713972af544d3dd914a6dd62f7864024de42dec092",
+    "src/kg_captioning/evaluation/audit_v1_1.py": "6d742184ce54786fbd864eca2c3a5b8f9dd70bb2e12238552102f976248667f0",
+    "src/kg_captioning/evaluation/fact_inventory.py": "53ba416d286b3dd4f2a6ce8bba19bb83698aa79e05f53cdd7800af8decf03d3c",
+    "src/kg_captioning/evaluation/preservation_metrics.py": "2dfb8a44ba027d058ec167ac3aac81cbc16b6fe40ecc19d1eadd96882f1aa96d",
+    "src/kg_captioning/evaluation/semantic_diagnostics.py": "8dffb2edbf359fcd03bc432e6733008d9e5091fd93babc9426645b2a470f9e12",
+    "experiments/evaluation/__init__.py": "dbc05b27b1ac102cba9cf796d444e6697aaac0c1c71fa69ca8bdab06d5d80c69",
+    "experiments/evaluation/audit_semantic_preservation.py": "173347e20deeba2a4a221102d82716cc000048fed16814f5876a751da28b0b9b",
+    "experiments/evaluation/compare_k2_ablation.py": "a080de0aa8c7ded98c4953057ce7a2e035b75b04a9acbd027d99b581a985e5d6",
+    "experiments/evaluation/compare_k2b.py": "473a4c02d5c2325db7cf7ba07a55c5f62e3f7a12b5ef5c6a1404ddb4cc3b7920",
+    "experiments/evaluation/evaluate_k2a.py": "d5ea68dd31effb0360ee55cace25ca72ead3867817aabbd7ad88dcd45856452a",
+    "experiments/evaluation/evaluate_semantic_preservation.py": "55eee2e0ee2f1eeb3186ac04677c6bee953d7ba29c1d26615096258051132ae5"
+  },
+  "full_inventory": {
+    "relation": 54,
+    "object": 94,
+    "attribute": 63,
+    "number": 9
+  },
+  "paired_ids": [
+    2379999,
+    2322916,
+    1159610,
+    2390803,
+    2340944,
+    2337651,
+    2335426,
+    2326018,
+    2390384,
+    2321918,
+    2384007,
+    2408011,
+    2369863,
+    2320187,
+    2374433,
+    2357082,
+    1592091,
+    1591845,
+    2320800,
+    2334766
+  ],
+  "generation_failures": [],
+  "language": {
+    "K1": {
+      "grammar": 4.4,
+      "fluency": 3,
+      "coherence": 3.25,
+      "non_redundancy": 3.2,
+      "naturalness": 2.85
+    },
+    "K2": {
+      "grammar": 4.75,
+      "fluency": 4.1,
+      "coherence": 4.1,
+      "non_redundancy": 4.1,
+      "naturalness": 3.8
+    },
+    "K2a": {
+      "grammar": 4.8,
+      "fluency": 3.85,
+      "coherence": 3.9,
+      "non_redundancy": 3.8,
+      "naturalness": 3.5
+    },
+    "K2b": {
+      "grammar": 4.65,
+      "fluency": 3.75,
+      "coherence": 3.7,
+      "non_redundancy": 3.75,
+      "naturalness": 3.4
+    }
+  },
+  "runtime": {
+    "K2": {
+      "mean_ms": 3513.1263850000323,
+      "median_ms": 3494.7685499992076,
+      "p95_ms": 4939.767299998493,
+      "tokens_per_second": 9.101444077947733,
+      "unchanged": 2,
+      "mean_words": 17.85,
+      "unchanged_rate": 0.1,
+      "wall_seconds": 70.26252770000065,
+      "prompt_eval_count": 3432,
+      "prompt_eval_cached_count": 2876,
+      "eval_count": 442,
+      "total": 20
+    },
+    "K2a": {
+      "mean_ms": 3828.59712999998,
+      "median_ms": 3959.4369000005827,
+      "p95_ms": 5052.449099999649,
+      "tokens_per_second": 8.680886243971464,
+      "unchanged": 5,
+      "mean_words": 18.7,
+      "unchanged_rate": 0.25,
+      "wall_seconds": 76.5719425999996,
+      "prompt_eval_count": 4472,
+      "prompt_eval_cached_count": 3916,
+      "eval_count": 466,
+      "total": 20
+    },
+    "K2b": {
+      "mean_ms": 4325.98848500038,
+      "median_ms": 4589.22800000073,
+      "p95_ms": 5254.999199998565,
+      "tokens_per_second": 8.498783731592622,
+      "unchanged": 6,
+      "mean_words": 19.25,
+      "unchanged_rate": 0.3,
+      "wall_seconds": 86.5197697000076,
+      "prompt_eval_count": 7309,
+      "prompt_eval_cached_count": 5376,
+      "eval_count": 478,
+      "total": 20
+    }
+  },
+  "transitions": {
+    "K2a-K2": {
+      "PASS": {
+        "PASS": 7,
+        "FAIL": 1,
+        "AMBIGUOUS": 0
+      },
+      "FAIL": {
+        "PASS": 3,
+        "FAIL": 3,
+        "AMBIGUOUS": 1
+      },
+      "AMBIGUOUS": {
+        "PASS": 1,
+        "FAIL": 1,
+        "AMBIGUOUS": 3
+      }
+    },
+    "K2b-K2a": {
+      "PASS": {
+        "PASS": 11,
+        "FAIL": 0,
+        "AMBIGUOUS": 0
+      },
+      "FAIL": {
+        "PASS": 3,
+        "FAIL": 2,
+        "AMBIGUOUS": 0
+      },
+      "AMBIGUOUS": {
+        "PASS": 2,
+        "FAIL": 0,
+        "AMBIGUOUS": 2
+      }
+    },
+    "K2b-K2": {
+      "PASS": {
+        "PASS": 8,
+        "FAIL": 0,
+        "AMBIGUOUS": 0
+      },
+      "FAIL": {
+        "PASS": 5,
+        "FAIL": 1,
+        "AMBIGUOUS": 1
+      },
+      "AMBIGUOUS": {
+        "PASS": 3,
+        "FAIL": 1,
+        "AMBIGUOUS": 1
+      }
+    }
+  },
+  "edits": {
+    "K2": {
+      "unchanged": {
+        "total": 2,
+        "ids": [
+          2337651,
+          2369863
+        ],
+        "passed": 2
+      },
+      "article_only": {
+        "total": 0,
+        "ids": [],
+        "passed": 0
+      },
+      "other": {
+        "total": 18,
+        "ids": [
+          2379999,
+          2322916,
+          1159610,
+          2390803,
+          2340944,
+          2335426,
+          2326018,
+          2390384,
+          2321918,
+          2384007,
+          2408011,
+          2320187,
+          2374433,
+          2357082,
+          1592091,
+          1591845,
+          2320800,
+          2334766
+        ],
+        "passed": 6
+      }
+    },
+    "K2a": {
+      "unchanged": {
+        "total": 5,
+        "ids": [
+          2337651,
+          2369863,
+          2357082,
+          1592091,
+          2320800
+        ],
+        "passed": 5
+      },
+      "article_only": {
+        "total": 1,
+        "ids": [
+          2334766
+        ],
+        "passed": 1
+      },
+      "other": {
+        "total": 14,
+        "ids": [
+          2379999,
+          2322916,
+          1159610,
+          2390803,
+          2340944,
+          2335426,
+          2326018,
+          2390384,
+          2321918,
+          2384007,
+          2408011,
+          2320187,
+          2374433,
+          1591845
+        ],
+        "passed": 5
+      }
+    },
+    "K2b": {
+      "unchanged": {
+        "total": 6,
+        "ids": [
+          2337651,
+          2369863,
+          2320187,
+          2374433,
+          2357082,
+          2320800
+        ],
+        "passed": 6
+      },
+      "article_only": {
+        "total": 4,
+        "ids": [
+          2379999,
+          2321918,
+          1592091,
+          2334766
+        ],
+        "passed": 4
+      },
+      "other": {
+        "total": 10,
+        "ids": [
+          2322916,
+          1159610,
+          2390803,
+          2340944,
+          2335426,
+          2326018,
+          2390384,
+          2384007,
+          2408011,
+          1591845
+        ],
+        "passed": 6
+      }
+    }
+  },
+  "input_checksums": {
+    "reports/k2/pilot_v1/k1.jsonl": "2120b1eff17e952552c787a23309647ed5c526bd54fd08bf10452261ab7eedb0",
+    "reports/k2/pilot_v1/results.jsonl": "5e25b5038f3fff19ec0b8b1699272690cc4d305263dd949488e5a03b6d5e3062",
+    "reports/k2/pilot_v1/manifest.json": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+    "reports/k2/evaluation_v1_1/agent_review.jsonl": "14237a7a3012c1ededb76caa6e11640ad06d295ef3028d5cea1cc457543f3f6c",
+    "reports/k2/evaluation_v1_1/inventory_review.json": "4af9113fa16dbcc04b16660fa8f69f8ff89390d2859cb28a12f3503c5dce0119",
+    "reports/k2b/pilot_v1/sha256.json": "c26290edd576ac879696f8d1790df2c88846831c9a5cd4660de87a37ee5298bf",
+    "reports/k2b/pilot_v1/agent_review.jsonl": "6c023b8644f7837a495637a00fa4e8a8172457646798d272d601b2ba5a911251",
+    "reports/k2b/pilot_v1/results.jsonl": "bd3a8dea24d1b3e257487d9dc38204ef98b79873572e7ec0def3ddc3af85cfd7",
+    "reports/k2b/pilot_v1/metrics.json": "20ce3fb1f8a5285018682ead1daf279eac45b81efcfdb2b5aa25ca2848ba3a2f",
+    "reports/k2/pilot_v1_config_portable.json": "be24133edc87b192027c2b2f4104ab10c11dc3445995c9a230ed732ae66073d4",
+    "reports/k2b/pilot_v1/config.json": "d5b51f1e7ecfdf0b028f1e2c3143fd1f37028feb21f074304eb9a00bf829cf55",
+    "reports/k2a/pilot_v1/agent_review.jsonl": "3e58a5a484c3dd87e4a467489218f6c21036305200e505a3cf9df99b42ffe9df",
+    "reports/k2a/pilot_v1/metrics.json": "a95f2de8405e8b6b5e3222a8d6bd6b7827a0738333b9cbb5d99d250fe04e4829",
+    "reports/k2a/pilot_v1/config.json": "f78022c267838f0010289b4f2f8446b0d52f7e2f1a845be18a0dba42566b28a1",
+    "reports/k2a/pilot_v1/results.jsonl": "433a4cc078cd80b77e4ca33061462011a13dfc263a53164357c3bb721afaede6"
+  },
+  "score_sources": {
+    "K2": "reports/k2b/pilot_v1/metrics.json#/baseline",
+    "K2a": "reports/k2a/pilot_v1/metrics.json#/coding_agent",
+    "K2b": "reports/k2b/pilot_v1/metrics.json#/coding_agent"
+  }
+}

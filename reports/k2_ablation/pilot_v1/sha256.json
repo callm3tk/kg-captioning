@@ -1,0 +1,10 @@
+{
+  "experiments/evaluation/compare_k2_ablation.py": "a080de0aa8c7ded98c4953057ce7a2e035b75b04a9acbd027d99b581a985e5d6",
+  "reports/k2/pilot_v1/manifest.json": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+  "reports/k2/pilot_v1/results.jsonl": "5e25b5038f3fff19ec0b8b1699272690cc4d305263dd949488e5a03b6d5e3062",
+  "reports/k2_ablation/pilot_v1/metrics.csv": "ad6a59cdb172bf987298d8429cae9d3b29c32a874356dd5f8666817d79f12ad7",
+  "reports/k2_ablation/pilot_v1/metrics.json": "f45f4e6473764887259140401a23fe69b36c7e38cb3e87cf982b5e0eb3013ff2",
+  "reports/k2_ablation/pilot_v1/paired_transitions.csv": "c4fb3b003faf7b0bfea76ccfaafcec3b3b1b1f26c1517931e2fad5d82c575c54",
+  "reports/k2a/pilot_v1/sha256.json": "ce7d15eb8ba2ddf80ff84926ed6e173a55d960376745d915c43c8d154f1271d0",
+  "reports/k2b/pilot_v1/sha256.json": "c26290edd576ac879696f8d1790df2c88846831c9a5cd4660de87a37ee5298bf"
+}

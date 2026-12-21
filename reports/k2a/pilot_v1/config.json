@@ -1,0 +1,31 @@
+{
+  "method": "k2a",
+  "prompt_version": "k2a-v1",
+  "system": "You are an image caption refinement assistant.\n\nRewrite the provided image caption into natural,\ngrammatically correct and fluent English.\n\nRequirements:\n- Preserve every original object, attribute,\n  quantity and relationship.\n- Preserve the original meaning and spatial relations.\n- Do not introduce new information.\n- Do not infer actions, emotions, locations or context.\n- Do not remove existing facts.\n- Do not change the subject or object of a relationship.\n- Correct grammatical and spelling errors.\n- Reduce redundant wording only when no information\n  is lost.\n- Keep the caption concise and natural.\n- Return only the rewritten caption.\n- Do not provide explanations, comments or alternatives.\n\nPreserve the direction and meaning of relationships.\nDo not infer a more specific action, ownership,\nlocation or relationship than the original caption states.\n\nPreserve explicit singular and plural distinctions.\n\nDo not include explanations in the final answer.\n\nReturn only the rewritten English caption.",
+  "user_template": "Caption: {k1_caption}",
+  "extension": "Preserve the direction and meaning of relationships.\nDo not infer a more specific action, ownership,\nlocation or relationship than the original caption states.\n\nPreserve explicit singular and plural distinctions.\n\nDo not include explanations in the final answer.\n\nReturn only the rewritten English caption.",
+  "endpoint": "http://127.0.0.1:11434/api/generate",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "generation_config": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 2048,
+      "num_predict": 96,
+      "seed": 42
+    }
+  },
+  "seed": 42,
+  "timeout": 120,
+  "parallel_requests": 1,
+  "k1_sha256": "2120b1eff17e952552c787a23309647ed5c526bd54fd08bf10452261ab7eedb0",
+  "manifest_sha256": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+  "source_sha256": {
+    "run_k2a.py": "e44e80b5a64d323e06f040c234ef72675ea51d105c510adaef277f3b0000c30c",
+    "k2a_refiner.py": "1868cea18ddb977fed207076c82c404389cfbfe6245e7c8431d43437d50c31a0"
+  },
+  "git_commit": "4d073341d892da73558df949665239f9e6644a45",
+  "ollama_version": "0.40.25"
+}

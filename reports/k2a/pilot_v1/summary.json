@@ -1,0 +1,18 @@
+{
+  "total": 20,
+  "success": 20,
+  "changed": 15,
+  "unchanged": 5,
+  "failed": 0,
+  "truncated": 0,
+  "skipped": 0,
+  "k1_mean_words": 19.7,
+  "mean_ms": 3828.59712999998,
+  "median_ms": 3959.4369000005827,
+  "p95_ms": 5052.449099999649,
+  "tokens_per_second": 8.680886243971464,
+  "k2a_mean_words": 18.7,
+  "prompt_eval_count": 4472,
+  "prompt_eval_cached_count": 3916,
+  "eval_count": 466
+}

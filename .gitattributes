@@ -12,3 +12,7 @@
 /scripts/run_k2b.py text eol=lf
 /reports/k2b/pilot_v1/*.json -text
 /reports/k2b/pilot_v1/*.jsonl -text
+/reports/k2a/pilot_v1/*.json -text whitespace=cr-at-eol
+/reports/k2a/pilot_v1/*.jsonl -text whitespace=cr-at-eol
+/reports/k2_ablation/pilot_v1/*.csv -text whitespace=cr-at-eol
+/reports/k2_ablation/pilot_v1/*.json text eol=lf
