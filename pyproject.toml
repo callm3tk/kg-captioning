@@ -16,7 +16,7 @@ dependencies = [
 [tool.setuptools]
 package-dir = {kg_captioning = "src/kg_captioning"}
 packages = [
-    "kg_captioning.refinement",
+    "kg_captioning.refinement", "kg_captioning.evaluation", "experiments.evaluation",
     "kg_captioning", "kg_captioning.graph", "kg_captioning.selection", "kg_captioning.generation",
     "demo", "experiments", "experiments.dataset", "experiments.ranking",
     "experiments.ablation", "experiments.diagnostics",
