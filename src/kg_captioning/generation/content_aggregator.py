@@ -159,7 +159,8 @@ def _render_single_fragment(frag, mentioned_entities):
     return format_sentence(f"{subj} {frag['verb_phrase']} {obj}.")
 
 
-def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, processing_time=None, *, coord_with_fix=False):
+def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, processing_time=None, *,
+                      coord_with_fix=False, reorder_fragments=True):
     """Aggregate rule-generated fragments into a coherent, non-redundant Complete K1 caption."""
     image_id = plan['image_id']
     ranked_objects = [
@@ -229,13 +230,13 @@ def aggregate_content(plan, fragments, applied_rules, ranked_graph=None, process
         primary_tid = None
         # Reorder fragments safely so mergeable pairs sharing primary/anchor subject sit adjacent.
         ordered = list(fragments)
-        if coord_with_fix and len(ordered) >= 3 and ordered[2]['special_mode'] == 'with':
+        if reorder_fragments and coord_with_fix and len(ordered) >= 3 and ordered[2]['special_mode'] == 'with':
             # Prevent stranding a trailing 'with' fragment when it can merge with fragment 0 before fragment 1.
             if _try_merge_pair(ordered[0], ordered[2], set(), coord_with_fix=True) is not None:
                 ordered[1], ordered[2] = ordered[2], ordered[1]
 
         idx_scan = 0
-        while idx_scan < len(ordered):
+        while reorder_fragments and idx_scan < len(ordered):
             if idx_scan + 2 < len(ordered):
                 f_cur = ordered[idx_scan]
                 # If f_cur cannot merge with idx_scan+1, check if a later fragment shares (subject_id, safe_pred) or modifier role.

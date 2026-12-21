@@ -251,7 +251,8 @@ def _attr_group(attr):
     return 'other'
 
 
-def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_diminutive_filter=False, lexical_fix=False):
+def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_diminutive_filter=False,
+                      lexical_fix=False, *, expand_predicate_stems=True):
     """Select up to max_attrs clean, non-redundant, non-contradictory modifiers."""
     lbl_lower = label.lower().strip()
     lbl_tokens = set(re.findall(r'[a-z]+', lbl_lower))
@@ -260,7 +261,7 @@ def select_attributes(label, raw_attributes, blocked_words=(), max_attrs=2, age_
         if w:
             wl = w.lower().strip()
             blocked.add(wl)
-            if wl in PREDICATE_STEM_SYNONYMS:
+            if expand_predicate_stems and wl in PREDICATE_STEM_SYNONYMS:
                 blocked.add(PREDICATE_STEM_SYNONYMS[wl])
 
     selected = []
@@ -504,6 +505,7 @@ def select_content(
     adaptive_primary_bonus=False,
     diversity_gain=False,
     lexical_fix=False,
+    expand_predicate_stems=True,
 ):
     """Select ranked objects, multiple non-duplicate relations, and clean attributes with fact IDs."""
     image_id = ranked_graph['image_id']
@@ -641,6 +643,7 @@ def select_content(
                 s_lbl,
                 obj_map[sid].get('attributes', []),
                 blocked_words=[edge['predicate']],
+                expand_predicate_stems=expand_predicate_stems,
                 age_diminutive_filter=age_diminutive_filter,
                 lexical_fix=lexical_fix,
             )
@@ -648,6 +651,7 @@ def select_content(
                 o_lbl,
                 obj_map[oid].get('attributes', []),
                 blocked_words=[edge['predicate']],
+                expand_predicate_stems=expand_predicate_stems,
                 age_diminutive_filter=age_diminutive_filter,
                 lexical_fix=lexical_fix,
             )
@@ -1130,6 +1134,7 @@ def select_content(
                 obj['label'],
                 obj.get('attributes', []),
                 blocked_words=blocked_preds,
+                expand_predicate_stems=expand_predicate_stems,
                 age_diminutive_filter=age_diminutive_filter,
                 lexical_fix=lexical_fix,
             )

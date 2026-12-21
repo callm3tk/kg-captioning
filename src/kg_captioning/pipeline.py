@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 
+from kg_captioning import ROOT
 from kg_captioning.generation.content_aggregator import aggregate_content
 from kg_captioning.selection.content_selection import select_content
 from kg_captioning.graph.entity_dedup import deduplicate_entities
@@ -26,6 +27,10 @@ from kg_captioning.generation.template_rules import export_library
 
 
 def run_pipeline(args):
+    frozen = ROOT / 'data/processed/k1/E0_baseline'
+    if frozen.exists() and args.output.resolve().is_relative_to(frozen.resolve()):
+        raise ValueError("The historical E0 directory is protected. Choose a fresh --output.")
+    historical_e0 = args.preset_config == 'E0'
     sizes = dimensions(args.meta)
     id_filter = _load_id_filter(args.image_ids) if args.image_ids else None
     custom_weights = None
@@ -81,6 +86,7 @@ def run_pipeline(args):
                     ranked,
                     max_relations=args.max_relations,
                     selection_mode=args.selection_mode,
+                    expand_predicate_stems=not historical_e0,
                     age_diminutive_filter=args.grammar_fix,
                     semantic_redundancy_penalty=args.semantic_redundancy_penalty,
                     part_whole_penalty=args.part_whole_penalty,
@@ -101,6 +107,7 @@ def run_pipeline(args):
                     ranked_graph=ranked,
                     processing_time=elapsed,
                     coord_with_fix=args.coord_with_fix,
+                    reorder_fragments=not historical_e0,
                 )
 
                 f_rank.write(json.dumps(ranked, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -148,6 +155,8 @@ def run_pipeline(args):
             rule_usage=rules_used.most_common(),
             error_reasons=dict(errors),
         )
+        if historical_e0:
+            summary['preset_config'] = 'E0'
         (stage / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         for name in ('ranked_graphs.jsonl', 'selected_facts.jsonl', 'k1_captions.jsonl', 'summary.json'):
             (stage / name).replace(args.output / name)
@@ -172,13 +181,27 @@ def main(argv=None):
     parser.add_argument('--diversity-gain', action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument('--coord-with-fix', action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument('--lexical-fix', action=argparse.BooleanOptionalAction, default=False)
-    parser.add_argument('--preset-config', choices=('S0', 'S1', 'S2', 'S3', 'S4', 'S5'))
+    parser.add_argument('--preset-config', choices=('E0', 'S0', 'S1', 'S2', 'S3', 'S4', 'S5'))
     parser.add_argument('--image-ids', type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--limit', type=int)
     mode.add_argument('--full', action='store_true')
     args = parser.parse_args(argv)
-    if args.preset_config:
+    if args.preset_config == 'E0':
+        if args.weights is not None or args.alpha != 0.5:
+            parser.error('E0 requires standard OR5 weights and alpha=0.5')
+        args.method = 'OR5'
+        args.dedup = False
+        args.selection_mode = 'baseline'
+        args.max_relations = 3
+        args.grammar_fix = False
+        args.semantic_redundancy_penalty = False
+        args.part_whole_penalty = False
+        args.adaptive_primary_bonus = False
+        args.diversity_gain = False
+        args.coord_with_fix = False
+        args.lexical_fix = False
+    elif args.preset_config:
         lvl = int(args.preset_config[1:])
         args.method = 'OR5I'
         args.dedup = True

@@ -78,7 +78,11 @@ python -m experiments.diagnostics.audit_semantic_redundancy --output runs/report
 
 The runner skips existing complete directories. It builds E0–E4, K1_final, S0–S5 and the aggregation-only control on dev, and S0 and S5 on validation. The selection evaluator compares these runs. For an isolated rerun, pass `--output runs/reproduction` to the runner, set `$k` to that directory, add `--base-graphs "$k/E0_baseline/ranked_graphs.jsonl"` to the E evaluator and `--runs $k` to both other evaluators.
 
-**Historical E0** was frozen before the current generator. Recomputing OR5 with baseline selection, deduplication off and grammar fixes off differs from the frozen text on 13 of 500 images, including at the pre-refactor checkpoint. Use the preserved [E0 artifact and checksum](reports/k1/ablation_e0_e4_report.md) for exact historical comparisons. The large run directories are local and excluded from Git.
+**Historical E0** uses literal predicate filtering and merges adjacent fragments in their original order. Use the E0 preset for reproduction. Ordinary OR5 baseline flags keep the later rules and differ on 13 images. The preset reproduced all 500 dev outcomes, including three empty graphs. See the [caption comparison and controlled experiments](reports/k1/e0_reproducibility.md). The runner skips existing directories, so choose a fresh path when repeating the experiment.
+
+```powershell
+python scripts/run_k1.py --preset-config E0 --full --image-ids data/manifests/dev_vg_ids.json --output runs/e0_reproduction
+```
 
 ## Web demo and tests
 

@@ -9,7 +9,6 @@ from kg_captioning.graph.kg_ranking import GRAPH
 from kg_captioning.pipeline import main as generate
 
 TREATMENTS = {
-    "E0_baseline": ("OR5", "baseline", "--no-dedup"),
     "E1_ranking": ("OR5I", "baseline", "--no-dedup"),
     "E2_relationship": ("OR5", "salience", "--no-dedup"),
     "E3_entity_dedup": ("OR5", "baseline", "--dedup"),
@@ -22,7 +21,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "data/processed/k1")
     args = parser.parse_args()
     selection = args.output / "selection_ablation"
-    jobs = [(args.output / name, "dev", ["--method", method, "--selection-mode", mode,
+    jobs = [(args.output / "E0_baseline", "dev", ["--preset-config", "E0"])]
+    jobs += [(args.output / name, "dev", ["--method", method, "--selection-mode", mode,
                                          dedup, "--no-grammar-fix"])
             for name, (method, mode, dedup) in TREATMENTS.items()]
     jobs.append((args.output / "K1_final", "dev", ["--preset-config", "S0"]))
@@ -39,8 +39,6 @@ def main():
                                         "k1_captions.jsonl", "summary.json")):
             raise FileExistsError(f"Incomplete run at {folder}. Choose a fresh --output path.")
     jobs = [job for job in jobs if not job[0].exists()]
-    if any(folder.name == "E0_baseline" for folder, _, _ in jobs):
-        print("Recomputing OR5 with current rules. See README for historical E0 differences.")
     if not jobs:
         print("All run directories exist. Use --output with a fresh path to regenerate.")
         return
