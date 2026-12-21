@@ -1,0 +1,878 @@
+{
+  "grouping_dev500": {
+    "counts": {
+      "valid_graph": 497,
+      "edged_graph": 484,
+      "salience_dynamic_237_def": 237,
+      "raw_salience_dynamic_no_placeholder_filter": 238,
+      "narrow_action_verbs_subset": 157,
+      "non_salience_dynamic": 260,
+      "multi_same_type_raw": 449,
+      "multi_same_type_after_dedup": 443,
+      "multi_same_pred": 464,
+      "multi_part_whole_ge2": 322,
+      "no_edge_graph": 13,
+      "nondyn_with_semantic_posture_or_action_cues": 125,
+      "multi_part_whole_ge4": 217,
+      "empty_graph": 3
+    },
+    "empty_ids": [
+      2331582,
+      2392218,
+      2399515
+    ],
+    "nondyn_with_semantic_cues_samples": [
+      [
+        712952,
+        [
+          "rel:laying flat on(posture_action)",
+          "rel:laying on(posture_action)"
+        ]
+      ],
+      [
+        1159450,
+        [
+          "attr:woman:standing"
+        ]
+      ],
+      [
+        1159610,
+        [
+          "attr:dog:walking"
+        ]
+      ],
+      [
+        1592360,
+        [
+          "rel:hanging on(posture_action)",
+          "rel:lying inside(posture_action)"
+        ]
+      ],
+      [
+        2315818,
+        [
+          "attr:man/hill:walking"
+        ]
+      ],
+      [
+        2316226,
+        [
+          "attr:jets:flying",
+          "attr:jet:flying"
+        ]
+      ],
+      [
+        2316800,
+        [
+          "rel:displayed in a(passive_participle)",
+          "rel:displayed on a(passive_participle)"
+        ]
+      ],
+      [
+        2317764,
+        [
+          "rel:sitting in(posture_action)",
+          "rel:laying in(posture_action)",
+          "attr:cat:sitting"
+        ]
+      ],
+      [
+        2318532,
+        [
+          "rel:stopped at(passive_participle)",
+          "rel:parked on(posture_action)",
+          "rel:parked on(posture_action)"
+        ]
+      ],
+      [
+        2318978,
+        [
+          "rel:standing behind(posture_action)",
+          "rel:standing behind(posture_action)"
+        ]
+      ]
+    ]
+  },
+  "variants": {
+    "E0_baseline": {
+      "variant": "E0_baseline",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 30,
+        "B_rate": 0.0604,
+        "B_same_subj_same_pred_obj_lbl": 4,
+        "B_same_pred_obj_id_diff_subj_lbl": 20,
+        "B_dup_high_iou_annot": 3,
+        "B_dup_distinct_physical_boxes": 1,
+        "B_dyn_rate": 0.0633,
+        "B_nondyn_rate": 0.0577,
+        "C_repeated_pattern": 143,
+        "C_rate": 0.2877,
+        "C_dyn_rate": 0.2321,
+        "C_nondyn_rate": 0.3385,
+        "D_attr_redundancy": 7,
+        "D_rate": 0.0141,
+        "E_sentence_redundancy": 5,
+        "E_rate": 0.0101,
+        "F_part_whole_multi": 17,
+        "F_part_whole_overdesc": 14,
+        "F_overdesc_rate": 0.0282,
+        "F_dyn_multi_rate": 0.0127,
+        "F_nondyn_multi_rate": 0.0538
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.3642,
+        "mean_unique_entity_type_count": 3.996,
+        "mean_unique_predicate_count": 2.1777,
+        "mean_selected_rel_diversity": 0.7896,
+        "mean_primary_object_rel_ratio": 0.7045,
+        "mean_non_primary_rel_ratio": 0.2955,
+        "mean_top3_object_coverage": 0.6026,
+        "mean_top5_object_coverage": 0.5087,
+        "all_primary_only_count": 222,
+        "all_primary_only_rate": 0.4587,
+        "all_prim_dyn_rate": 0.4346,
+        "all_prim_nondyn_rate": 0.4577,
+        "missed_rank2_3_with_edge_count": 247,
+        "missed_rank2_3_rate": 0.5103,
+        "repeated_object_label_count": 147,
+        "repeated_object_label_rate": 0.3037,
+        "repeated_subj_pred_count": 59,
+        "repeated_subj_pred_rate": 0.1219,
+        "rep_sp_dyn_rate": 0.1308,
+        "rep_sp_nondyn_rate": 0.1077,
+        "improvable_diversity_count": 88,
+        "improvable_diversity_rate": 0.1818
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.0816,
+        "mean_primary_bonus_share": 0.0884,
+        "top1_edge_changed_without_bonus": 229,
+        "top1_edge_changed_rate": 0.4731,
+        "top3_edgeset_changed_without_bonus": 284,
+        "top3_edgeset_changed_rate": 0.5868,
+        "non_prim_displaced_from_top3": 350
+      },
+      "top_repeated_patterns": [
+        [
+          "person -> wear -> apparel",
+          23
+        ],
+        [
+          "object -> on -> object",
+          13
+        ],
+        [
+          "object -> on -> scene",
+          9
+        ],
+        [
+          "scene -> in -> scene",
+          6
+        ],
+        [
+          "object -> in -> object",
+          5
+        ],
+        [
+          "part -> on -> vehicle",
+          5
+        ],
+        [
+          "person -> wear -> object",
+          5
+        ],
+        [
+          "object -> on -> furniture",
+          5
+        ],
+        [
+          "person -> hold -> object",
+          4
+        ],
+        [
+          "object -> in -> scene",
+          4
+        ],
+        [
+          "object -> on -> part",
+          3
+        ],
+        [
+          "vehicle -> on -> scene",
+          3
+        ],
+        [
+          "object -> on -> animal",
+          2
+        ],
+        [
+          "animal -> in -> scene",
+          2
+        ],
+        [
+          "person -> has -> object",
+          2
+        ]
+      ]
+    },
+    "E1_ranking": {
+      "variant": "E1_ranking",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 32,
+        "B_rate": 0.0644,
+        "B_same_subj_same_pred_obj_lbl": 6,
+        "B_same_pred_obj_id_diff_subj_lbl": 22,
+        "B_dup_high_iou_annot": 2,
+        "B_dup_distinct_physical_boxes": 4,
+        "B_dyn_rate": 0.0675,
+        "B_nondyn_rate": 0.0615,
+        "C_repeated_pattern": 146,
+        "C_rate": 0.2938,
+        "C_dyn_rate": 0.2447,
+        "C_nondyn_rate": 0.3385,
+        "D_attr_redundancy": 10,
+        "D_rate": 0.0201,
+        "E_sentence_redundancy": 7,
+        "E_rate": 0.0141,
+        "F_part_whole_multi": 25,
+        "F_part_whole_overdesc": 20,
+        "F_overdesc_rate": 0.0402,
+        "F_dyn_multi_rate": 0.0253,
+        "F_nondyn_multi_rate": 0.0731
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.3602,
+        "mean_unique_entity_type_count": 4.0241,
+        "mean_unique_predicate_count": 2.2149,
+        "mean_selected_rel_diversity": 0.7662,
+        "mean_primary_object_rel_ratio": 0.7944,
+        "mean_non_primary_rel_ratio": 0.2056,
+        "mean_top3_object_coverage": 0.6191,
+        "mean_top5_object_coverage": 0.5075,
+        "all_primary_only_count": 287,
+        "all_primary_only_rate": 0.593,
+        "all_prim_dyn_rate": 0.5992,
+        "all_prim_nondyn_rate": 0.5577,
+        "missed_rank2_3_with_edge_count": 363,
+        "missed_rank2_3_rate": 0.75,
+        "repeated_object_label_count": 132,
+        "repeated_object_label_rate": 0.2727,
+        "repeated_subj_pred_count": 85,
+        "repeated_subj_pred_rate": 0.1756,
+        "rep_sp_dyn_rate": 0.211,
+        "rep_sp_nondyn_rate": 0.1346,
+        "improvable_diversity_count": 114,
+        "improvable_diversity_rate": 0.2355
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.1573,
+        "mean_primary_bonus_share": 0.1148,
+        "top1_edge_changed_without_bonus": 228,
+        "top1_edge_changed_rate": 0.4711,
+        "top3_edgeset_changed_without_bonus": 327,
+        "top3_edgeset_changed_rate": 0.6756,
+        "non_prim_displaced_from_top3": 332
+      },
+      "top_repeated_patterns": [
+        [
+          "person -> wear -> apparel",
+          23
+        ],
+        [
+          "object -> on -> object",
+          17
+        ],
+        [
+          "object -> in -> object",
+          7
+        ],
+        [
+          "person -> wear -> object",
+          6
+        ],
+        [
+          "part -> on -> vehicle",
+          6
+        ],
+        [
+          "object -> on -> scene",
+          4
+        ],
+        [
+          "part -> on -> object",
+          3
+        ],
+        [
+          "object -> on -> part",
+          3
+        ],
+        [
+          "object -> on -> furniture",
+          3
+        ],
+        [
+          "person -> has -> object",
+          3
+        ],
+        [
+          "animal -> on -> object",
+          3
+        ],
+        [
+          "person -> hold -> object",
+          3
+        ],
+        [
+          "part -> on -> animal",
+          3
+        ],
+        [
+          "object -> on -> animal",
+          3
+        ],
+        [
+          "object -> wear -> apparel",
+          3
+        ]
+      ]
+    },
+    "E2_relationship": {
+      "variant": "E2_relationship",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 31,
+        "B_rate": 0.0624,
+        "B_same_subj_same_pred_obj_lbl": 6,
+        "B_same_pred_obj_id_diff_subj_lbl": 7,
+        "B_dup_high_iou_annot": 3,
+        "B_dup_distinct_physical_boxes": 3,
+        "B_dyn_rate": 0.0759,
+        "B_nondyn_rate": 0.05,
+        "C_repeated_pattern": 121,
+        "C_rate": 0.2435,
+        "C_dyn_rate": 0.1857,
+        "C_nondyn_rate": 0.2962,
+        "D_attr_redundancy": 6,
+        "D_rate": 0.0121,
+        "E_sentence_redundancy": 9,
+        "E_rate": 0.0181,
+        "F_part_whole_multi": 29,
+        "F_part_whole_overdesc": 26,
+        "F_overdesc_rate": 0.0523,
+        "F_dyn_multi_rate": 0.0211,
+        "F_nondyn_multi_rate": 0.0923
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.6579,
+        "mean_unique_entity_type_count": 4.1569,
+        "mean_unique_predicate_count": 2.3698,
+        "mean_selected_rel_diversity": 0.8413,
+        "mean_primary_object_rel_ratio": 0.5937,
+        "mean_non_primary_rel_ratio": 0.4063,
+        "mean_top3_object_coverage": 0.5386,
+        "mean_top5_object_coverage": 0.4744,
+        "all_primary_only_count": 135,
+        "all_primary_only_rate": 0.2789,
+        "all_prim_dyn_rate": 0.1983,
+        "all_prim_nondyn_rate": 0.3385,
+        "missed_rank2_3_with_edge_count": 264,
+        "missed_rank2_3_rate": 0.5455,
+        "repeated_object_label_count": 180,
+        "repeated_object_label_rate": 0.3719,
+        "repeated_subj_pred_count": 55,
+        "repeated_subj_pred_rate": 0.1136,
+        "rep_sp_dyn_rate": 0.0759,
+        "rep_sp_nondyn_rate": 0.1423,
+        "improvable_diversity_count": 81,
+        "improvable_diversity_rate": 0.1674
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.0816,
+        "mean_primary_bonus_share": 0.0522,
+        "top1_edge_changed_without_bonus": 106,
+        "top1_edge_changed_rate": 0.219,
+        "top3_edgeset_changed_without_bonus": 142,
+        "top3_edgeset_changed_rate": 0.2934,
+        "non_prim_displaced_from_top3": 256
+      },
+      "top_repeated_patterns": [
+        [
+          "person -> hold -> object",
+          12
+        ],
+        [
+          "object -> on -> object",
+          12
+        ],
+        [
+          "person -> wear -> apparel",
+          9
+        ],
+        [
+          "object -> in -> object",
+          4
+        ],
+        [
+          "vehicle -> has -> part",
+          3
+        ],
+        [
+          "object -> on -> furniture",
+          3
+        ],
+        [
+          "object -> says -> object",
+          3
+        ],
+        [
+          "vehicle -> has -> object",
+          3
+        ],
+        [
+          "object -> on -> part",
+          2
+        ],
+        [
+          "object -> on -> scene",
+          2
+        ],
+        [
+          "person -> has -> object",
+          2
+        ],
+        [
+          "animal -> on -> object",
+          2
+        ],
+        [
+          "object -> has -> object",
+          2
+        ],
+        [
+          "object -> on top of -> object",
+          2
+        ],
+        [
+          "object -> wear -> apparel",
+          2
+        ]
+      ]
+    },
+    "E3_entity_dedup": {
+      "variant": "E3_entity_dedup",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 39,
+        "B_rate": 0.0785,
+        "B_same_subj_same_pred_obj_lbl": 3,
+        "B_same_pred_obj_id_diff_subj_lbl": 32,
+        "B_dup_high_iou_annot": 2,
+        "B_dup_distinct_physical_boxes": 1,
+        "B_dyn_rate": 0.0759,
+        "B_nondyn_rate": 0.0808,
+        "C_repeated_pattern": 150,
+        "C_rate": 0.3018,
+        "C_dyn_rate": 0.2321,
+        "C_nondyn_rate": 0.3654,
+        "D_attr_redundancy": 9,
+        "D_rate": 0.0181,
+        "E_sentence_redundancy": 10,
+        "E_rate": 0.0201,
+        "F_part_whole_multi": 16,
+        "F_part_whole_overdesc": 12,
+        "F_overdesc_rate": 0.0241,
+        "F_dyn_multi_rate": 0.0169,
+        "F_nondyn_multi_rate": 0.0462
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.2998,
+        "mean_unique_entity_type_count": 3.9899,
+        "mean_unique_predicate_count": 2.2107,
+        "mean_selected_rel_diversity": 0.7855,
+        "mean_primary_object_rel_ratio": 0.7311,
+        "mean_non_primary_rel_ratio": 0.2689,
+        "mean_top3_object_coverage": 0.6033,
+        "mean_top5_object_coverage": 0.5129,
+        "all_primary_only_count": 231,
+        "all_primary_only_rate": 0.4773,
+        "all_prim_dyn_rate": 0.4641,
+        "all_prim_nondyn_rate": 0.4654,
+        "missed_rank2_3_with_edge_count": 265,
+        "missed_rank2_3_rate": 0.5475,
+        "repeated_object_label_count": 128,
+        "repeated_object_label_rate": 0.2645,
+        "repeated_subj_pred_count": 62,
+        "repeated_subj_pred_rate": 0.1281,
+        "rep_sp_dyn_rate": 0.135,
+        "rep_sp_nondyn_rate": 0.1154,
+        "improvable_diversity_count": 100,
+        "improvable_diversity_rate": 0.2066
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.089,
+        "mean_primary_bonus_share": 0.0992,
+        "top1_edge_changed_without_bonus": 226,
+        "top1_edge_changed_rate": 0.4669,
+        "top3_edgeset_changed_without_bonus": 304,
+        "top3_edgeset_changed_rate": 0.6281,
+        "non_prim_displaced_from_top3": 331
+      },
+      "top_repeated_patterns": [
+        [
+          "person -> wear -> apparel",
+          24
+        ],
+        [
+          "object -> on -> object",
+          14
+        ],
+        [
+          "object -> on -> scene",
+          8
+        ],
+        [
+          "object -> on -> furniture",
+          7
+        ],
+        [
+          "object -> in -> scene",
+          6
+        ],
+        [
+          "scene -> in -> scene",
+          6
+        ],
+        [
+          "person -> wear -> object",
+          4
+        ],
+        [
+          "object -> in -> object",
+          4
+        ],
+        [
+          "part -> on -> vehicle",
+          4
+        ],
+        [
+          "person -> hold -> object",
+          3
+        ],
+        [
+          "object -> on -> part",
+          3
+        ],
+        [
+          "object -> on -> vehicle",
+          2
+        ],
+        [
+          "object -> on -> animal",
+          2
+        ],
+        [
+          "vehicle -> parked on -> scene",
+          2
+        ],
+        [
+          "animal -> in -> scene",
+          2
+        ]
+      ]
+    },
+    "E4_combined": {
+      "variant": "E4_combined",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 30,
+        "B_rate": 0.0604,
+        "B_same_subj_same_pred_obj_lbl": 8,
+        "B_same_pred_obj_id_diff_subj_lbl": 14,
+        "B_dup_high_iou_annot": 4,
+        "B_dup_distinct_physical_boxes": 4,
+        "B_dyn_rate": 0.0759,
+        "B_nondyn_rate": 0.0462,
+        "C_repeated_pattern": 120,
+        "C_rate": 0.2414,
+        "C_dyn_rate": 0.1772,
+        "C_nondyn_rate": 0.3,
+        "D_attr_redundancy": 6,
+        "D_rate": 0.0121,
+        "E_sentence_redundancy": 11,
+        "E_rate": 0.0221,
+        "F_part_whole_multi": 25,
+        "F_part_whole_overdesc": 20,
+        "F_overdesc_rate": 0.0402,
+        "F_dyn_multi_rate": 0.0127,
+        "F_nondyn_multi_rate": 0.0846
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.5573,
+        "mean_unique_entity_type_count": 4.169,
+        "mean_unique_predicate_count": 2.4008,
+        "mean_selected_rel_diversity": 0.8271,
+        "mean_primary_object_rel_ratio": 0.6636,
+        "mean_non_primary_rel_ratio": 0.3364,
+        "mean_top3_object_coverage": 0.6446,
+        "mean_top5_object_coverage": 0.536,
+        "all_primary_only_count": 169,
+        "all_primary_only_rate": 0.3492,
+        "all_prim_dyn_rate": 0.2869,
+        "all_prim_nondyn_rate": 0.3885,
+        "missed_rank2_3_with_edge_count": 340,
+        "missed_rank2_3_rate": 0.7025,
+        "repeated_object_label_count": 150,
+        "repeated_object_label_rate": 0.3099,
+        "repeated_subj_pred_count": 61,
+        "repeated_subj_pred_rate": 0.126,
+        "rep_sp_dyn_rate": 0.0802,
+        "rep_sp_nondyn_rate": 0.1615,
+        "improvable_diversity_count": 83,
+        "improvable_diversity_rate": 0.1715
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.1702,
+        "mean_primary_bonus_share": 0.0656,
+        "top1_edge_changed_without_bonus": 99,
+        "top1_edge_changed_rate": 0.2045,
+        "top3_edgeset_changed_without_bonus": 169,
+        "top3_edgeset_changed_rate": 0.3492,
+        "non_prim_displaced_from_top3": 214
+      },
+      "top_repeated_patterns": [
+        [
+          "object -> on -> object",
+          18
+        ],
+        [
+          "person -> hold -> object",
+          10
+        ],
+        [
+          "person -> wear -> apparel",
+          9
+        ],
+        [
+          "object -> in -> object",
+          5
+        ],
+        [
+          "object -> on -> furniture",
+          5
+        ],
+        [
+          "object -> next to -> object",
+          4
+        ],
+        [
+          "object -> says -> object",
+          4
+        ],
+        [
+          "object -> on -> vehicle",
+          3
+        ],
+        [
+          "vehicle -> has -> object",
+          3
+        ],
+        [
+          "object -> on front of -> vehicle",
+          2
+        ],
+        [
+          "person -> wear -> object",
+          2
+        ],
+        [
+          "object -> on top of -> object",
+          2
+        ],
+        [
+          "object -> wear -> apparel",
+          2
+        ],
+        [
+          "part -> on -> vehicle",
+          2
+        ],
+        [
+          "object -> on top of -> apparel",
+          1
+        ]
+      ]
+    },
+    "K1_final": {
+      "variant": "K1_final",
+      "ok_images": 497,
+      "edged_ok": 484,
+      "empty_or_error": 3,
+      "groups": {
+        "dynamic": 237,
+        "non_dynamic": 260
+      },
+      "redundancy": {
+        "A_exact_rel_dup": 0,
+        "A_rate": 0.0,
+        "B_semantic_rel_dup": 30,
+        "B_rate": 0.0604,
+        "B_same_subj_same_pred_obj_lbl": 8,
+        "B_same_pred_obj_id_diff_subj_lbl": 14,
+        "B_dup_high_iou_annot": 4,
+        "B_dup_distinct_physical_boxes": 4,
+        "B_dyn_rate": 0.0759,
+        "B_nondyn_rate": 0.0462,
+        "C_repeated_pattern": 120,
+        "C_rate": 0.2414,
+        "C_dyn_rate": 0.1772,
+        "C_nondyn_rate": 0.3,
+        "D_attr_redundancy": 4,
+        "D_rate": 0.008,
+        "E_sentence_redundancy": 10,
+        "E_rate": 0.0201,
+        "F_part_whole_multi": 25,
+        "F_part_whole_overdesc": 20,
+        "F_overdesc_rate": 0.0402,
+        "F_dyn_multi_rate": 0.0127,
+        "F_nondyn_multi_rate": 0.0846
+      },
+      "diversity": {
+        "mean_unique_entity_count": 4.5573,
+        "mean_unique_entity_type_count": 4.169,
+        "mean_unique_predicate_count": 2.4008,
+        "mean_selected_rel_diversity": 0.8271,
+        "mean_primary_object_rel_ratio": 0.6636,
+        "mean_non_primary_rel_ratio": 0.3364,
+        "mean_top3_object_coverage": 0.6446,
+        "mean_top5_object_coverage": 0.5356,
+        "all_primary_only_count": 169,
+        "all_primary_only_rate": 0.3492,
+        "all_prim_dyn_rate": 0.2869,
+        "all_prim_nondyn_rate": 0.3885,
+        "missed_rank2_3_with_edge_count": 340,
+        "missed_rank2_3_rate": 0.7025,
+        "repeated_object_label_count": 150,
+        "repeated_object_label_rate": 0.3099,
+        "repeated_subj_pred_count": 61,
+        "repeated_subj_pred_rate": 0.126,
+        "rep_sp_dyn_rate": 0.0802,
+        "rep_sp_nondyn_rate": 0.1615,
+        "improvable_diversity_count": 83,
+        "improvable_diversity_rate": 0.1715
+      },
+      "primary_bias_counterfactual": {
+        "mean_rank1_rank2_margin": 0.1702,
+        "mean_primary_bonus_share": 0.0656,
+        "top1_edge_changed_without_bonus": 99,
+        "top1_edge_changed_rate": 0.2045,
+        "top3_edgeset_changed_without_bonus": 169,
+        "top3_edgeset_changed_rate": 0.3492,
+        "non_prim_displaced_from_top3": 215
+      },
+      "top_repeated_patterns": [
+        [
+          "object -> on -> object",
+          18
+        ],
+        [
+          "person -> hold -> object",
+          10
+        ],
+        [
+          "person -> wear -> apparel",
+          9
+        ],
+        [
+          "object -> in -> object",
+          5
+        ],
+        [
+          "object -> on -> furniture",
+          5
+        ],
+        [
+          "object -> next to -> object",
+          4
+        ],
+        [
+          "object -> says -> object",
+          4
+        ],
+        [
+          "object -> on -> vehicle",
+          3
+        ],
+        [
+          "vehicle -> has -> object",
+          3
+        ],
+        [
+          "object -> on front of -> vehicle",
+          2
+        ],
+        [
+          "person -> wear -> object",
+          2
+        ],
+        [
+          "object -> on top of -> object",
+          2
+        ],
+        [
+          "object -> wear -> apparel",
+          2
+        ],
+        [
+          "part -> on -> vehicle",
+          2
+        ],
+        [
+          "object -> on top of -> apparel",
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -57,7 +57,7 @@ Cả ba đặc trưng đầu vào `(area, center, graph_score)` đều được 
 
 ## 3. Thiết kế OR0–OR5 và khảo sát độ ổn định
 
-Công thức tổng quát (trọng số cấu hình được trong [kg_ranking.py](../../scripts/kg_ranking.py)):
+Công thức tổng quát (trọng số cấu hình được trong [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py)):
 - **OR0:** $w = (0, 0, 0)$ — đồng điểm `0.0`, sắp theo `object_id` (đối chứng xác định).
 - **OR1:** $w = (1, 0, 0) \Rightarrow A$ (kích thước).
 - **OR2:** $w = (0, 1, 0) \Rightarrow C$ (gần tâm).

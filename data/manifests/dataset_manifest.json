@@ -15,7 +15,7 @@
     "data/processed/normalized/full/graphs.jsonl": {
       "bytes": 1041167325,
       "sha256": "dfbd6a4e2f99e14e9afd902f13dce305ec8555c325a571ea5e79ce0a4a4f51eb",
-      "source": "scripts/normalize_graph.py",
+      "source": "src/kg_captioning/graph/normalize_graph.py",
       "version": "local VG normalized full"
     },
     "data/raw/coco/annotations_trainval2014.zip": {

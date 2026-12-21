@@ -241,7 +241,9 @@ Thumbs.db
 *.tmp
 *.bak
 
-# Python
-.venv/
-__pycache__/
-*.pyc
+# Local research runs and credentials
+/runs/
+/outputs/
+*.pem
+*.key
+secrets.json

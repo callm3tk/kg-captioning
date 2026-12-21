@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kg-captioning"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "ijson>=3.2,<4.0",
+    "pandas>=2.0,<4.0",
+    "pillow>=10.0,<14.0",
+    "streamlit>=1.35,<2.0",
+]
+
+[tool.setuptools]
+package-dir = {kg_captioning = "src/kg_captioning"}
+packages = [
+    "kg_captioning", "kg_captioning.graph", "kg_captioning.selection", "kg_captioning.generation",
+    "demo", "experiments", "experiments.dataset", "experiments.ranking",
+    "experiments.ablation", "experiments.diagnostics",
+]

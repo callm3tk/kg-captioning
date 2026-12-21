@@ -9,7 +9,7 @@
 Trên ảnh VG `2410647` (`500×375`, 40 objects, 31 relationships), đồ thị chứa chuỗi sự kiện trung tâm `child → eating → hotdog`, `child → hold → hotdog`, `boy → chewing → hotdog`, nhưng K1 lại sinh:
 > *"Spectators are sitting in a stadium. A young little boy is at the stadium. A man is wearing a white short."*
 
-Qua truy vết toàn bộ pipeline (`OR0–OR5` trong [kg_ranking.py](../../scripts/kg_ranking.py), `select_content` trong [content_selection.py](../../scripts/content_selection.py), `noun_number` trong [rule_generator.py](../../scripts/rule_generator.py)), lỗi này **không phải lỗi đơn lẻ** mà là kết quả cộng hưởng của **5 lỗ hổng mang tính hệ thống**:
+Qua truy vết toàn bộ pipeline (`OR0–OR5` trong [kg_ranking.py](../../src/kg_captioning/graph/kg_ranking.py), `select_content` trong [content_selection.py](../../src/kg_captioning/selection/content_selection.py), `noun_number` trong [rule_generator.py](../../src/kg_captioning/generation/rule_generator.py)), lỗi này **không phải lỗi đơn lẻ** mà là kết quả cộng hưởng của **5 lỗ hổng mang tính hệ thống**:
 
 1. **Thiên lệch kích thước-tâm hình học & bất cân xứng thang đo trong `OR5` (`Background Container Bias`):**
    - Trong `OR5` ($\alpha = 0{,}5 \Rightarrow w = (0{,}25, 0{,}25, 0{,}50)$), `area` ($A$) và `center` ($C$) cùng nằm trên $[0, 1]$ với giá trị rất cao cho vùng nền/không gian bao trùm (`stadium`: $A = 0{,}8519$, $C = 0{,}9321$). Một hộp chiếm $>80\%$ khung hình tự động ép tâm hộp gần tâm ảnh ($r_{\text{Pearson}}(A, C) = 0{,}4119$ trên toàn VG).
