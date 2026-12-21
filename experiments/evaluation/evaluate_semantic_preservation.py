@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from kg_captioning import ROOT
+from kg_captioning.evaluation.audit_v1_1 import audited_inventory, audited_metrics
 from kg_captioning.evaluation.fact_inventory import inventory
 from kg_captioning.evaluation.semantic_diagnostics import diagnose
 from kg_captioning.evaluation.preservation_metrics import ERRORS, caption_status, metrics
@@ -74,7 +75,7 @@ def review_pair(pair, facts, diagnostic, review):
     return claims
 
 
-def evaluate(pilot, k1, output, review_path=None):
+def evaluate(pilot, k1, output, review_path=None, *, audit=None):
     ids = read(pilot / "manifest.json")["vg_image_ids"]
     pairs = list(lines(pilot / "results.jsonl"))
     if not ids or len(set(ids)) != len(ids) or [p["image_id"] for p in pairs] != ids:
@@ -96,7 +97,11 @@ def evaluate(pilot, k1, output, review_path=None):
         if (row["status"] != "success" or not row["k2_caption"].strip()
                 or base["aggregated_caption"] != row["k1_caption"]):
             raise ValueError("Invalid pair or changed K1")
-        facts = inventory(base)
+        if audit is None:
+            facts = inventory(base)
+        else:
+            patch = audit.get(str(row["image_id"]), {})
+            facts = audited_inventory(base, patch.get("modifiers", []), patch.get("excluded", []))
         diag = diagnose(facts, row["k1_caption"], row["k2_caption"])
         inventories.append(dict(pair, facts=facts))
         diagnostics.append(dict(pair, **diag))
@@ -118,7 +123,7 @@ def evaluate(pilot, k1, output, review_path=None):
         k1_uncovered=sum(c["label"] == "K1_UNCOVERED" for c in claims),
         inputs={p.name: digest(p) for p in [pilot / "manifest.json", pilot / "results.jsonl", k1]})
     if review_path:
-        summary[source] = metrics(groups)
+        summary[source] = metrics(groups) if audit is None else audited_metrics(groups)
         summary["inputs"][review_path.name] = digest(review_path)
     output.mkdir(parents=True, exist_ok=False)
     write_lines(output / "fact_inventory.jsonl", inventories)
@@ -126,16 +131,18 @@ def evaluate(pilot, k1, output, review_path=None):
     write_csv(output / "caption_review.csv", captions, list(captions[0]))
     fields = ("image_id k1_caption k2_caption fact_id kind subject_id subject predicate object_id "
               "object sources covered diagnostic label errors source evidence").split()
+    if audit is not None:
+        fields.extend(["group", "evidence_types", "text_evidence", "original_subject", "original_object"])
     for c in claims:
         for key in ("sources", "diagnostic", "errors"):
             c[key] = json.dumps(c.get(key), ensure_ascii=False)
     write_csv(output / "fact_review.csv", claims, fields)
     write_csv(output / "error_analysis.csv", [c for c in claims if c["errors"] != "[]"], fields)
     (output / "metrics.json").write_text(json.dumps(summary, indent=2), encoding="utf8")
-    report = [f"# K1 fidelity ? {source}", "", "??i chi?u v?i K1. Kh?ng ch?m ?nh, COCO hay v?n phong.",
-              "C? t? ??ng ch? d?ng ?? r? so?t. Xem fact_review.csv v? metrics.json.", ""]
+    report = [f"# K1 fidelity · {source}", "", "Đối chiếu với K1. Không chấm ảnh, COCO hay văn phong.",
+              "Cờ tự động chỉ dùng để rà soát. Xem fact_review.csv và metrics.json.", ""]
     if reviews:
-        report.extend(["| Ch? s? | T? / m?u | Micro | Macro |", "|---|---|---|---|"])
+        report.extend(["| Chỉ số | Tử / mẫu | Micro | Macro |", "|---|---|---|---|"])
         for name, value in summary[source].items():
             if "micro" in value:
                 scores = [f"{value[k]:.2%}" if value[k] is not None else "NA" for k in ("micro", "macro")]
