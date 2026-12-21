@@ -1,0 +1,20 @@
+{
+  "runs/k2_pilot_20/comparison.csv": "b27bf6ed46e66e6a33427f4efcc4a94b4c4236f24ebaa0909fad7b03c7914c8e",
+  "runs/k2_pilot_20/config.json": "73a15ac1aa2555aa72c033b6e68b8bf541254230b4989b6908df427a9596436b",
+  "runs/k2_pilot_20/manifest.json": "0cd2c7976300f4380cd3dc8fbba9c7a8386424c1dd0a9b9d0eb18e333bd54edf",
+  "runs/k2_pilot_20/report.md": "63c18ad7591b8aa63e07a6af1a0dffd4feaa5a0ae569836c93183ec896ac78eb",
+  "runs/k2_pilot_20/results.jsonl": "5e25b5038f3fff19ec0b8b1699272690cc4d305263dd949488e5a03b6d5e3062",
+  "runs/k2_pilot_20/summary.json": "f4bb1fe0e613316d77c5dfc32cf77d0b29071c5be9d8fae567fa11b56c8638f7",
+  "runs/k2_pilot_20/warmup.json": "7ff59f7a5325339b159551c7ffc98c7f720e98dfd8037dfc882c05a73607c893",
+  "data/processed/k1/selection_ablation/S5/k1_captions.jsonl": "7ca1c9b38e14c07db9a41777bbbf0d3b344cd295cc2f2aa82b4cb9575693bcea",
+  "data/processed/k1/selection_ablation/S5/ranked_graphs.jsonl": "be9524cde76cd5b4f06889b9fe966ea5f6eebe51ef6382fcc60c6dcbb83811e3",
+  "data/processed/k1/selection_ablation/S5/selected_facts.jsonl": "87334e74fbc8088fa47473fd16643205bd650d5a3386bd4af2eb72f0e8defb58",
+  "data/processed/k1/selection_ablation/S5/summary.json": "e8933ee8e56a0d8bf5527ef5be115c2256d36ee6763d400ecfb8240e2e8fdc82",
+  "data/processed/k1/selection_ablation/S5/template_library.json": "b3737ef64c95eea27404aedddcd5b17de9bf2e3926b843b2077fab6e0ca03d53",
+  "src/kg_captioning/refinement/k2_refiner.py": "4059f3dc0c36a7baf3cda5ddec7b6d00f3510a7abc2fcc89508e64becf389fd0",
+  "src/kg_captioning/refinement/ollama_client.py": "191b99b77d4895d9f02946cc0dc4c31de6fa8cba1d13ba2cd947777b03992d47",
+  "src/kg_captioning/refinement/prompts.py": "f286a709316ac129e8e5d357d7fd75f3ac0754c47a70aecb4c74c829029bc908",
+  "src/kg_captioning/refinement/__init__.py": "2f9adbd677814e74b4363ea04fa9257529764653e9fd380ecbb46c45ab79939e",
+  "scripts/run_k2.py": "995eaf8d62aa0d4dffbef9919621809c903dc8760691bec8f0696a9710375bb4",
+  "reports/k2/pilot_v1/k1.jsonl": "2120b1eff17e952552c787a23309647ed5c526bd54fd08bf10452261ab7eedb0"
+}

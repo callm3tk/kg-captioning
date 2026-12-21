@@ -247,3 +247,7 @@ Thumbs.db
 *.pem
 *.key
 secrets.json
+
+# Original machine-specific metadata. Version only the portable copies.
+/reports/k2/pilot_v1/config.json
+/reports/k2/pilot_v1/sha256.json

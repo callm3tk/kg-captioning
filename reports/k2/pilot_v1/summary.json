@@ -1,0 +1,16 @@
+{
+  "total": 20,
+  "success": 20,
+  "changed": 18,
+  "unchanged": 2,
+  "failed": 0,
+  "truncated": 0,
+  "skipped": 0,
+  "k1_mean_words": 19.7,
+  "k2_mean_words": 17.85,
+  "mean_ms": 3513.1263850000323,
+  "median_ms": 3494.7685499992076,
+  "p95_ms": 4939.767299998493,
+  "tokens_per_second": 9.101444077947733,
+  "estimated_dev_seconds": 1746.023813345016
+}

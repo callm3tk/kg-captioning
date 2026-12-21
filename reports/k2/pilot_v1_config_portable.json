@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "vg_image_ids": [
+    2379999,
+    2322916,
+    1159610,
+    2390803,
+    2340944,
+    2337651,
+    2335426,
+    2326018,
+    2390384,
+    2321918,
+    2384007,
+    2408011,
+    2369863,
+    2320187,
+    2374433,
+    2357082,
+    1592091,
+    1591845,
+    2320800,
+    2334766
+  ],
+  "split": "dev_500",
+  "source": "data/processed/k1/selection_ablation/S5",
+  "k1_sha256": "7ca1c9b38e14c07db9a41777bbbf0d3b344cd295cc2f2aa82b4cb9575693bcea",
+  "preset": "S5",
+  "eligible": 497,
+  "endpoint": "http://127.0.0.1:11434/api/generate",
+  "generation_config": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "keep_alive": "10m",
+    "options": {
+      "temperature": 0,
+      "num_ctx": 2048,
+      "num_predict": 96,
+      "seed": 42
+    }
+  },
+  "timeout": 120,
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "ollama_version": "0.40.25",
+  "prompt_version": "k2-v1",
+  "system": "You are an image caption refinement assistant.\n\nRewrite the provided image caption into natural,\ngrammatically correct and fluent English.\n\nRequirements:\n- Preserve every original object, attribute,\n  quantity and relationship.\n- Preserve the original meaning and spatial relations.\n- Do not introduce new information.\n- Do not infer actions, emotions, locations or context.\n- Do not remove existing facts.\n- Do not change the subject or object of a relationship.\n- Correct grammatical and spelling errors.\n- Reduce redundant wording only when no information\n  is lost.\n- Keep the caption concise and natural.\n- Return only the rewritten caption.\n- Do not provide explanations, comments or alternatives.",
+  "user_template": "Caption: {k1_caption}",
+  "git_commit": "712c5a87d77e8786c4f96398ecd7cbbb1ccfe963"
+}
